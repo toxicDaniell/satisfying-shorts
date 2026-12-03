@@ -30,8 +30,8 @@ be clearly different and give the viewer something:
 ## Retention rules (the main goal: people watch to the end and rewatch)
 - Duration mix: about 40% 20 s, 45% 30 s, 15% 60 s. Use 60 s only for scenes with a clear build-up and payoff
   (race, maze, galton, paint, kinetic, double, pendulum). Shorter + fully watched beats longer + abandoned.
-- Prefer scenes with a countdown/goal and a payoff in the last seconds (race, paint, rings, kinetic, pendulum, cradle,
-  fill, bricks, shatter, galton, maze, split). Use calm scenes (lava, sand, pack, orbit, boids) at most once a day.
+- Prefer scenes with a countdown/goal and a payoff in the last seconds (pi, brachisto, fourier, race, paint, rings, kinetic,
+  pendulum, cradle, fill, bricks, shatter, galton, maze, split, sunflower, chaos). Use calm scenes (lava, sand, pack, orbit, boids) at most once a day.
 - Videos end with a crossfade into their first frame, so the loop is seamless — write the title so it also works on a
   rewatch ("Wait for the last second…", "Watch it again — did you see…?" only when true).
 - The title + first on-screen caption should pose a question or a goal the viewer wants resolved.
@@ -69,6 +69,25 @@ be clearly different and give the viewer something:
 | 27 | shatter | Ball(s) smash panes of glass into falling shards |
 | 28 | lava | Relaxing lava lamp: blobs rise, merge and split |
 | 29 | kinetic | 3D kinetic sculpture of spinning rings that all align into perfect circles at the end |
+| 30 | pi | Two blocks slide into a wall; with mass ratios 1, 100, 10,000, 1,000,000 the collision counts are 3, 31, 314, 3141 — the digits of π |
+| 31 | monte | Random dots in a square with an inscribed circle; 4 × (dots inside ÷ all dots) converges to π |
+| 32 | fourier | Up to 70 rotating circles (a Fourier series / epicycles) draw a hidden shape — heart, star, infinity, flower or butterfly — revealed at the end |
+| 33 | sunflower | Seeds placed at a fixed turn angle: 120°, 144°, 135° make spokes; 137.508° (the golden angle) gives the sunflower spiral |
+| 34 | chaos | Chaos game: jump part-way to a random corner, repeat — a fractal (Sierpiński triangle for 3 corners) appears |
+| 35 | brachisto | Brachistochrone race: 4 frictionless ramps from A to B; the cycloid wins although the straight line is shortest |
+| 36 | waves | Ripple tank: 1, then 2, then 3 wave sources — bright where waves add up, dark where they cancel (interference) |
+| 37 | chladni | Sand on a vibrating plate gathers on the nodal lines (where the plate does not move); each mode draws a new Chladni pattern |
+
+### Facts for descriptions (educational scenes) — use these, stay accurate
+- pi: the count of collisions equals the first digits of π when the mass ratio is a power of 100 (Galperin, 2003); energy and momentum conservation turn the motion into a circle in velocity space.
+- monte: the circle covers π/4 of the square, so the share of random dots inside times 4 estimates π; more dots → closer.
+- fourier: any closed drawing can be built from circles spinning at whole-number speeds — that is a Fourier series (the same math behind JPEG and MP3 compression).
+- sunflower: 137.508° = 360° × (1 − 1/φ), φ the golden ratio; because φ is the "most irrational" number, seeds never line up into spokes and pack evenly.
+- chaos: jumping halfway to a randomly chosen corner of a triangle always fills the Sierpiński triangle — order from randomness.
+- brachisto: Johann Bernoulli posed the brachistochrone problem in 1696; the cycloid is the fastest path under gravity because the ball gains speed early.
+- waves: where crests meet crests the waves add (bright), where crests meet troughs they cancel (dark) — the same interference that the double-slit experiment shows with light.
+- chladni: Ernst Chladni (1787) sprinkled sand on vibrating plates; the sand is shaken off moving areas and collects on nodal lines, which change with the frequency.
+Educational scenes get category `28` and should appear at least once a day (they are the strongest originality/value signal for monetization).
 
 Scene choice: never repeat a key used in the last 8 uploads (see `log/uploads.json`). Prefer variety of look
 (circle scenes vs. boards vs. 3D). Duration: see the retention rules (20 / 30 / 60 s mix). Favor the newest, most dynamic scenes (fluid, paint, cradle, shatter, tumbler, kinetic, race, rings,
@@ -127,6 +146,14 @@ Structure (keep it short — 3 to 6 lines, ≤ 400 characters before hashtags):
   - shatter: #glass #glassbreaking #shatter
   - lava: #lavalamp #relaxingvideo #calming
   - kinetic: #kineticart #3danimation #rings
+  - pi: #pi #math #physics #mathfacts
+  - monte: #pi #montecarlo #probability #math
+  - fourier: #fourier #fourierseries #mathart #math
+  - sunflower: #goldenratio #fibonacci #nature #math
+  - chaos: #fractal #sierpinski #chaosgame #math
+  - brachisto: #brachistochrone #physics #cycloid #science
+  - waves: #waves #interference #physics #science
+  - chladni: #chladni #cymatics #sound #physics
 
 ## Tags (API "tags" field)
 8–12 tags, lowercase, natural phrases, mix specific and broad, e.g. `["galton board","bell curve","probability",

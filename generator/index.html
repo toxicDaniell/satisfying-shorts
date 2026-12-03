@@ -3009,7 +3009,175 @@ function sKinetic(r,T,P){
  return S;
 }
 
-const SCENES=[sFill,sRays,sEllipse,sRings,sParticles,sPend,sSplit,sPoly,sGalton,sBowl,sSpiro,sDomino,sDouble,sRace,sSand,sBricks,sOrbit,sPack,sMaze,sSort,sBoids,sIllusion,sCradle,sFluid,sJelly,sTumbler,sPaint,sShatter,sLava,sKinetic];
+/* ---------- colliding blocks count pi ---------- */
+function sPi(r,T,P){
+ const S={key:'pi',maxPer:2,minGap:.02,timFixed:1,tim:'marimba',bloom:.4};
+ const nph=T>=30?4:3,ph=[],wallX=130,floorY=1380,sc=330,end=T-2.4,len=end/nph;
+ for(let d=0;d<nph;d++){const m2=Math.pow(100,d),ev=[];let x1=1,x2=2,v1=0,v2=-1,t=0;
+  ev.push([0,x1,x2,v1,v2,0]);let n=0;
+  for(let g=0;g<20000;g++){const tb=v1>v2?(x2-x1)/(v1-v2):Infinity,tw=v1<0?-x1/v1:Infinity,dt=Math.min(tb,tw);if(!isFinite(dt))break;
+   t+=dt;x1+=v1*dt;x2+=v2*dt;if(tb<=tw){const a=((1-m2)*v1+2*m2*v2)/(1+m2),b=((m2-1)*v2+2*v1)/(1+m2);v1=a;v2=b;x1=x2}else{v1=-v1;x1=0}n++;ev.push([t,x1,x2,v1,v2,n])}
+  ph.push({m2,ev,n,simEnd:Math.max(ev[ev.length-1][0]*1.35,2.2)})}
+ const at=(p,st)=>{const e=p.ev;let lo=0,hi=e.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(e[m][0]<=st)lo=m;else hi=m-1}const q=e[lo],dt=st-q[0];return[Math.max(0,q[1]+q[3]*dt),q[2]+q[4]*dt,q[5]]};
+ let cur=-1,lastN=0;const sim=t=>{const k=Math.min(nph-1,Math.floor(t/len)),u=clamp((t-k*len-.5)/(len*.72-.5));return[k,u*ph[k].simEnd]};
+ S.step=(dt,t,snd)=>{const[k,st]=sim(t+dt);if(k!==cur){cur=k;lastN=0;S.kick(.02);snd(0,0,.5)}const n=at(ph[k],st)[2];
+  for(let c=lastN+1;c<=n&&c<=lastN+3;c++)snd((c%5)+5+Math.floor(c/20)%5,-.3,.55);if(n>lastN&&ph[k].n===n){S.kick(.035,.3);snd(12,0,.7,.05)}lastN=n};
+ const label=d=>['1 : 1','1 : 100','1 : 10,000','1 : 1,000,000'][d];
+ S.draw=(g,t)=>{const[k,st]=sim(t),p=ph[k],[x1,x2,n]=at(p,st),w1=56,w2=56+k*34;
+  g.save();g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=6;g.beginPath();g.moveTo(wallX,floorY-520);g.lineTo(wallX,floorY);g.lineTo(980,floorY);g.stroke();
+  g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.35)';for(let y=floorY-500;y<floorY;y+=28){g.beginPath();g.moveTo(wallX,y);g.lineTo(wallX-24,y+24);g.stroke()}
+  const bx1=wallX+3+x1*sc,bx2=wallX+3+x2*sc+w1,c1=P.col(.15),c2=P.col(.8);
+  const blk=(x,w,c,lab)=>{const gr=g.createLinearGradient(x,floorY-w,x,floorY);gr.addColorStop(0,rgba(c.map(v=>Math.min(255,v+60))));gr.addColorStop(1,rgba(c.map(v=>v*.6)));g.fillStyle=gr;g.fillRect(x,floorY-w,w,w);
+   g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2;g.strokeRect(x,floorY-w,w,w);g.fillStyle='#fff';g.font=`700 ${w>80?24:18}px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.fillText(lab,x+w/2,floorY-w/2)};
+  if(bx2<1100)blk(bx2,w2,c2,k?'100'+(k>1?['','','²','³'][k]:'')+' kg':'1 kg');blk(bx1,w1,c1,'1 kg');
+  g.fillStyle='rgba(255,255,255,.95)';g.font=`800 190px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.fillText(String(n),CX,floorY-420);
+  g.font=`600 34px ${FONT}`;g.fillStyle='rgba(255,255,255,.55)';g.fillText(`mass ratio ${label(k)}`,CX,floorY-300);g.restore()};
+ S.stat=t=>{const[k]=sim(t);return[`ROUND ${k+1} OF ${nph}`,'count the collisions']};
+ S.cap={hook:pick(r,['These blocks secretly calculate π 🤯','Count the collisions…','Why does this count π? 🤯']),mid:pick(r,['Now 100× heavier… watch the counter','Look at the digits 👀']),end:pick(r,['3.141… = π from bouncing blocks 🤯','Physics computed π 🤯'])};
+ return S;
+}
+
+/* ---------- Monte Carlo pi ---------- */
+function sMonte(r,T,P){
+ const S={key:'monte',maxPer:1,minGap:.09,bloom:.35};
+ const A=760,ox=CX-A/2,oy=CY-A/2+40,layer=mk(W,H),lg=layer.getContext('2d'),Nmax=T>=30?200000:120000,ci=P.col(.2),co=P.col(.85);
+ let n=0,inn=0,hit=0;const want=t=>Math.floor(Math.pow(10,1+Math.log10(Nmax/10)*Math.pow(clamp((t-.3)/(T-3)),1.3)));
+ const PI_S='3.14159';
+ S.step=(dt,t,snd)=>{const w=Math.min(Nmax,want(t+dt)),k=w-n,sz=Math.max(2.2,9-Math.log10(n+10)*1.6);
+  for(let i=0;i<k;i++){const x=r(),y=r(),ins=(x-.5)**2+(y-.5)**2<=.25;n++;if(ins)inn++;lg.fillStyle=rgba(ins?ci:co,.85);lg.beginPath();lg.arc(ox+x*A,oy+y*A,sz/2,0,TAU);lg.fill()}
+  if(k>0&&k<6)snd(Math.floor(r()*8)+4,(r()-.5),.35);else if(k>0&&Math.floor(t*4)!==Math.floor((t-dt)*4))snd(Math.floor(r()*5)+8,0,.25);
+  const est=(4*inn/Math.max(1,n)).toFixed(5);let m=0;while(m<PI_S.length&&est[m]===PI_S[m])m++;if(m>hit&&n>50&&m>=3){hit=m;snd(0,0,.6);snd(4,0,.5,.05);snd(7,0,.5,.1);S.kick(.02)}};
+ S.draw=g=>{g.drawImage(layer,0,0,W,H);g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=4;g.strokeRect(ox,oy,A,A);g.beginPath();g.arc(CX,oy+A/2,A/2,0,TAU);g.stroke()};
+ S.stat=()=>[`π ≈ ${(4*inn/Math.max(1,n)).toFixed(5)}`,`${n.toLocaleString('en-US')} random dots`];
+ S.cap={hook:pick(r,['Random dots can calculate π 🎯','Throw darts at random… get π','Can randomness find π?']),mid:pick(r,['More dots, more digits…','Watch the digits lock in 👀']),end:pick(r,['π from pure randomness 🎯','Monte Carlo magic ✨'])};
+ return S;
+}
+
+/* ---------- Fourier epicycles draw a shape ---------- */
+function sFourier(r,T,P){
+ const S={key:'fourier',maxPer:2,minGap:.12,bloom:.6};
+ const shapes={heart:u=>{const t=u*TAU;return[16*Math.pow(Math.sin(t),3),-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))]},
+  star:u=>{const k=Math.floor(u*10),f=u*10-k,a0=k*TAU/10-Math.PI/2,a1=(k+1)*TAU/10-Math.PI/2,r0=k%2?7:17,r1=k%2?17:7;return[(r0*Math.cos(a0))*(1-f)+(r1*Math.cos(a1))*f,(r0*Math.sin(a0))*(1-f)+(r1*Math.sin(a1))*f]},
+  infinity:u=>{const t=u*TAU,d=1+Math.sin(t)**2;return[17*Math.cos(t)/d,17*Math.sin(t)*Math.cos(t)/d]},
+  flower:u=>{const t=u*TAU,rr=10+6*Math.cos(5*t);return[rr*Math.cos(t),rr*Math.sin(t)]},
+  butterfly:u=>{const t=u*TAU*2,e=Math.exp(Math.cos(t))-2*Math.cos(4*t)-Math.pow(Math.sin(t/12),5);return[4.2*Math.sin(t)*e,-4.2*Math.cos(t)*e]}};
+ const names={heart:'a heart ❤️',star:'a star ⭐',infinity:'infinity ∞',flower:'a flower 🌸',butterfly:'a butterfly 🦋'};
+ const key=pick(r,Object.keys(shapes)),N=256,K=T>=30?70:50,pts=[];for(let i=0;i<N;i++)pts.push(shapes[key](i/N));
+ const sc=19,coef=[];for(let k=-N/2;k<N/2;k++){let re=0,im=0;for(let i=0;i<N;i++){const a=-TAU*k*i/N;re+=pts[i][0]*Math.cos(a)-pts[i][1]*Math.sin(a);im+=pts[i][0]*Math.sin(a)+pts[i][1]*Math.cos(a)}coef.push({k,re:re/N*sc,im:im/N*sc,a:Math.hypot(re,im)/N*sc})}
+ coef.sort((a,b)=>b.a-a.a);const C=coef.slice(0,K),D=T-2.6,cy=CY+30,layer=mk(W,H),lg=layer.getContext('2d'),wg=glow([255,255,255],96);
+ const eval_=u=>{let x=CX,y=cy;const j=[[x,y]];for(const c of C){const a=TAU*c.k*u,cs=Math.cos(a),sn=Math.sin(a);x+=c.re*cs-c.im*sn;y+=c.re*sn+c.im*cs;j.push([x,y])}return j};
+ let lu=0;
+ S.step=(dt,t,snd)=>{const u=clamp(t/D);if(u<=lu)return;const st=Math.max(1,Math.ceil((u-lu)*2400));let p=eval_(lu).pop();lg.lineCap='round';lg.globalCompositeOperation='lighter';
+  for(let i=1;i<=st;i++){const uu=lu+(u-lu)*i/st,q=eval_(uu).pop(),c=P.col(uu);lg.strokeStyle=rgba(c,.12);lg.lineWidth=14;lg.beginPath();lg.moveTo(p[0],p[1]);lg.lineTo(q[0],q[1]);lg.stroke();lg.strokeStyle=rgba(c);lg.lineWidth=4;lg.stroke();p=q}
+  if(Math.floor(u*16)>Math.floor(lu*16))snd(Math.floor(u*16)%15,0,.4);if(u>=1&&lu<1){S.kick(.04,.2);snd(0,0,.7);snd(4,0,.6,.06);snd(7,0,.6,.12)}lu=u};
+ S.draw=(g,t)=>{g.drawImage(layer,0,0,W,H);if(lu>=1)return;const j=eval_(lu);g.save();
+  for(let i=0;i<j.length-1;i++){const R=C[i].a;if(R<1.2)continue;g.strokeStyle=`rgba(255,255,255,${i<3?.22:.12})`;g.lineWidth=1.5;g.beginPath();g.arc(j[i][0],j[i][1],R,0,TAU);g.stroke()}
+  g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=2;g.beginPath();j.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
+  const e=j[j.length-1];g.globalCompositeOperation='lighter';g.drawImage(wg,e[0]-40,e[1]-40,80,80);g.restore()};
+ S.stat=t=>[`${K} SPINNING CIRCLES`,`${Math.min(100,Math.floor(clamp(t/D)*100))}% drawn`];
+ S.cap={hook:pick(r,['Only spinning circles. Guess the shape 👀','Circles can draw anything ✨',`${K} circles are drawing something…`]),mid:pick(r,['Guess what it is 👇','Can you see it yet?']),end:`It’s ${names[key]} — Fourier series`};
+ return S;
+}
+
+/* ---------- golden angle sunflower ---------- */
+function sSunflower(r,T,P){
+ const S={key:'sunflower',maxPer:2,minGap:.08,bloom:.45};
+ const N=T>=30?1400:1100,G=137.50776,kf=[[0,120],[.17,144],[.34,135],[.5,137.0],[.66,137.3],[.8,G]].map(([u,a])=>[u*(T-2.5),a]),cs=13.2;
+ const ang=t=>{for(let i=kf.length-1;i>=0;i--){if(t>=kf[i][0]){if(i===kf.length-1)return G;const a=kf[i],b=kf[i+1],hold=1.1,u=clamp((t-a[0]-hold)/(b[0]-a[0]-hold));return a[1]+(b[1]-a[1])*ease(u)}}return kf[0][1]};
+ let ki=-1,sz=[];for(let i=0;i<N;i++)sz.push(5+5*Math.sqrt(i/N));
+ S.step=(dt,t,snd)=>{let k=0;for(let i=0;i<kf.length;i++)if(t+dt>=kf[i][0]+1.1*(i>0))k=i;if(k!==ki){ki=k;if(k>0){snd(k*2,0,.5);snd(k*2+4,0,.4,.06);S.kick(k===kf.length-1?.04:.015)}}
+  if(Math.floor(t*2)!==Math.floor((t-dt)*2))snd(Math.floor(r()*5)+8,(r()-.5)*.6,.2)};
+ S.draw=(g,t)=>{const a=ang(t)*Math.PI/180;g.save();
+  for(let i=0;i<N;i++){const rr=cs*Math.sqrt(i+.5),th=i*a,x=CX+rr*Math.cos(th),y=CY+rr*Math.sin(th);g.fillStyle=rgba(P.col(i/N));g.beginPath();g.arc(x,y,sz[i],0,TAU);g.fill()}g.restore()};
+ S.stat=t=>[`ANGLE: ${ang(t).toFixed(t>kf[kf.length-1][0]?3:1)}°`,ang(t)>137.5?'the golden angle':'each seed turns by this angle'];
+ S.cap={hook:pick(r,['Why do sunflowers use 137.5°? 🌻','Watch what 0.5° changes…','Nature’s favorite angle 🌻']),mid:pick(r,['Almost… keep watching','Tiny change, huge difference 👀']),end:pick(r,['137.5° — the golden angle 🌻','Perfect packing. That’s why. 🌻'])};
+ return S;
+}
+
+/* ---------- chaos game fractal ---------- */
+function sChaos(r,T,P){
+ const S={key:'chaos',maxPer:2,minGap:.06,bloom:.4};
+ const mode=pick(r,['tri','tri','penta','square']),nv=mode==='tri'?3:mode==='penta'?5:4,frac=mode==='penta'?.618:mode==='square'?.5:.5,R=430,cy=CY+40;
+ const V=[];for(let i=0;i<nv;i++){const a=-Math.PI/2+i*TAU/nv+(mode==='square'?Math.PI/4:0);V.push([CX+Math.cos(a)*R,cy+Math.sin(a)*R*(mode==='tri'?1.02:1)])}
+ const layer=mk(W,H),lg=layer.getContext('2d');let x=CX,y=cy,n=0,last=-1,jumps=[];
+ const rate=t=>t<T*.22?2.2:Math.floor(Math.pow(10,.6+3.4*clamp((t-T*.22)/(T*.6))));let acc=0;
+ S.step=(dt,t,snd)=>{acc+=rate(t)*dt*(t<T*.22?1:60);let k=Math.floor(acc);acc-=k;
+  for(let i=0;i<k;i++){let v;do v=Math.floor(r()*nv);while(mode==='square'&&v===last);last=v;const nx=x+(V[v][0]-x)*frac,ny=y+(V[v][1]-y)*frac;
+   if(t<T*.22){jumps.push([x,y,nx,ny,t,v]);snd(v*3+2,(V[v][0]-CX)/R*.6,.45)}x=nx;y=ny;n++;const c=P.col(v/(nv-1));lg.fillStyle=rgba(c,t<T*.22?1:.75);const s=t<T*.22?7:2.4;lg.fillRect(x-s/2,y-s/2,s,s)}
+  if(k>0&&t>=T*.22&&Math.floor(t*5)!==Math.floor((t-dt)*5))snd(Math.floor(r()*nv)*3+2,0,.25);while(jumps.length&&t-jumps[0][4]>1.2)jumps.shift()};
+ S.draw=(g,t)=>{g.save();g.fillStyle='rgba(255,255,255,.9)';for(const v of V){g.beginPath();g.arc(v[0],v[1],12,0,TAU);g.fill()}
+  g.drawImage(layer,0,0,W,H);for(const j of jumps){const a=clamp(1-(t-j[4])/1.2);g.strokeStyle=`rgba(255,255,255,${.7*a})`;g.lineWidth=3;g.setLineDash([10,8]);g.beginPath();g.moveTo(j[0],j[1]);g.lineTo(j[2],j[3]);g.stroke()}g.setLineDash([]);
+  g.fillStyle='#fff';g.beginPath();g.arc(x,y,9,0,TAU);g.fill();g.restore()};
+ S.stat=()=>[`POINTS: ${n.toLocaleString('en-US')}`,mode==='penta'?`jump ${Math.round(frac*100)}% toward a random corner`:'jump halfway to a random corner'];
+ S.cap={hook:pick(r,['Pick a random corner. Jump halfway. Repeat.','Pure randomness… or a hidden pattern?','Random jumps. Watch what appears 👀']),mid:pick(r,['Now 1,000× faster…','See it yet? 👀']),end:mode==='tri'?'The Sierpiński triangle — from chance 🤯':'A perfect fractal — from pure chance 🤯'};
+ return S;
+}
+
+/* ---------- brachistochrone race ---------- */
+function sBrachisto(r,T,P){
+ const S={key:'brachisto',maxPer:2,minGap:.05,bloom:.5};
+ const Ax=170,Ay=620,Bx=900,By=1180,dx=Bx-Ax,dy=By-Ay;
+ let th=Math.PI;for(let i=0;i<60;i++){const f=(th-Math.sin(th))/(1-Math.cos(th))-dx/dy,df=((1-Math.cos(th))**2-(th-Math.sin(th))*Math.sin(th))/(1-Math.cos(th))**2;th-=f/df}
+ const Rc=dy/(1-Math.cos(th)),M=400,paths=[
+  {n:'STRAIGHT LINE',f:u=>[Ax+dx*u,Ay+dy*u]},
+  {n:'CYCLOID',f:u=>{const q=th*u;return[Ax+Rc*(q-Math.sin(q)),Ay+Rc*(1-Math.cos(q))]}},
+  {n:'GENTLE CURVE',f:u=>[Ax+dx*u,Ay+dy*Math.sqrt(u)]},
+  {n:'STEEP DROP',f:u=>{const a=Math.PI/2*u;return[Ax+dx*(1-Math.cos(a)),Ay+dy*Math.sin(a)]}}];
+ for(let i=paths.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[paths[i],paths[j]]=[paths[j],paths[i]]}
+ paths.forEach((p,i)=>{p.c=P.rb?hsl(i/4,.9,.6):P.col(i/3);p.pts=[];for(let k=0;k<=M;k++)p.pts.push(p.f(k/M))});
+ const g0=1;paths.forEach(p=>{const tt=[0];for(let k=1;k<=M;k++){const a=p.pts[k-1],b=p.pts[k],ds=Math.hypot(b[0]-a[0],b[1]-a[1]),v1=Math.sqrt(2*g0*Math.max(a[1]-Ay,.0001)),v2=Math.sqrt(2*g0*(b[1]-Ay));tt.push(tt[k-1]+2*ds/(v1+v2))}p.tt=tt;p.T=tt[M]});
+ const best=Math.min(...paths.map(p=>p.T)),t0=1.6,race=T*.5,scale=best/race,order=[];let done=0;
+ const pos=(p,t)=>{const st=(t-t0)*scale;if(st<=0)return p.pts[0];if(st>=p.T)return p.pts[M];let lo=0,hi=M;while(hi-lo>1){const m=(lo+hi)>>1;if(p.tt[m]<=st)lo=m;else hi=m}const f=(st-p.tt[lo])/(p.tt[hi]-p.tt[lo]);return[p.pts[lo][0]+(p.pts[hi][0]-p.pts[lo][0])*f,p.pts[lo][1]+(p.pts[hi][1]-p.pts[lo][1])*f]};
+ const wg=glow([255,255,255],96);
+ S.step=(dt,t,snd)=>{paths.forEach((p,i)=>{const a=(t-t0)*scale,b=(t+dt-t0)*scale;if(!p.done&&b>=p.T*(1-1e-9)){p.done=1;order.push(i);snd(order.length===1?0:order.length*3,0,order.length===1?.8:.5);if(order.length===1)S.kick(.04,.3)}
+  const ka=Math.floor(a/p.T*8),kb=Math.floor(b/p.T*8);if(b>0&&b<p.T&&kb>ka)snd(i*2+5+kb%3,(pos(p,t)[0]-CX)/400,.3)});if(t<t0&&t+dt>=t0)snd(10,0,.6)};
+ S.draw=(g,t)=>{g.save();g.lineCap='round';g.lineJoin='round';
+  for(const p of paths){g.strokeStyle=rgba(p.c,.25);g.lineWidth=16;g.beginPath();p.pts.forEach((q,k)=>k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();g.strokeStyle=rgba(p.c,.9);g.lineWidth=4;g.stroke()}
+  g.fillStyle='#fff';g.beginPath();g.arc(Ax,Ay,10,0,TAU);g.arc(Bx,By,10,0,TAU);g.fill();g.font=`800 30px ${FONT}`;g.fillText('A',Ax-40,Ay+10);g.fillText('B',Bx+20,By+40);
+  const rv=order.length===4||t>T-2.4;
+  paths.forEach((p,i)=>{const q=pos(p,t);g.globalCompositeOperation='lighter';g.drawImage(wg,q[0]-50,q[1]-50,100,100);g.globalCompositeOperation='source-over';g.fillStyle=rgba(p.c);g.beginPath();g.arc(q[0],q[1],20,0,TAU);g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.stroke();
+   const lx=170+ (i%2)*400,ly=1330+Math.floor(i/2)*60;g.fillStyle=rgba(p.c);g.beginPath();g.arc(lx,ly,14,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.85)';g.font=`700 30px ${FONT}`;g.textAlign='left';g.textBaseline='middle';
+   const place=order.indexOf(i);g.fillText((place>=0?`#${place+1} `:'')+(rv?p.n:['Path A','Path B','Path C','Path D'][i]),lx+28,ly)});g.restore()};
+ S.stat=t=>{if(!order.length)return[t<t0?'GET READY…':'RACING…','frictionless, same gravity'];const w=paths[order[0]];return[`WINNER: ${t>T-2.4||order.length===4?w.n:'PATH '+'ABCD'[order[0]]}`,'fastest ≠ shortest',w.c]};
+ S.cap={hook:pick(r,['Which ball reaches B first? 👇','4 ramps. Same drop. Guess the winner 👇','Shortest path = fastest? 🤔']),mid:pick(r,['Not the shortest one…','Did you guess right? 👀']),end:pick(r,['The cycloid wins — the brachistochrone 🤯','Fastest path isn’t the shortest 🤯'])};
+ return S;
+}
+
+/* ---------- wave interference ---------- */
+function sWaves(r,T,P){
+ const S={key:'waves',maxPer:2,minGap:.18,bloom:.45};
+ const gw=216,gh=320,cs=5,ox=0,oy=H/2-gh*cs/2+40,small=mk(gw,gh),sg=small.getContext('2d'),img=sg.createImageData(gw,gh),px=new Uint32Array(img.data.buffer),lut=new Uint32Array(256);
+ for(let k=0;k<256;k++){const v=k/255,c=P.col(v),b=Math.pow(v,1.6);lut[k]=((255<<24)|(Math.round(c[2]*b)<<16)|(Math.round(c[1]*b)<<8)|Math.round(c[0]*b))>>>0}
+ const kk=TAU/62,om=TAU*1.1,srcs=t=>{const u=t/T,sep=u<.22?0:u<.5?120+260*ease((u-.22)/.28):380-200*ease(clamp((u-.5)/.25)),three=u>.72;const s=[[CX-sep/2,oy+gh*cs*.5],[CX+sep/2,oy+gh*cs*.5]];if(u<.22)s.length=1;if(three)s.push([CX,oy+gh*cs*.5-260*ease(clamp((u-.72)/.15))]);return s};
+ S.step=(dt,t,snd)=>{const s=srcs(t);if(Math.floor(t*1.1)!==Math.floor((t+dt)*1.1))s.forEach((q,i)=>snd(i*4+3,(q[0]-CX)/400,.35,i*.08));const u=t/T,v=(t+dt)/T;for(const b of[.22,.5,.72])if(u<b&&v>=b){S.kick(.02);snd(12,0,.5)}};
+ S.draw=(g,t)=>{const s=srcs(t),n=s.length;
+  for(let y=0;y<gh;y++){const wy=oy+y*cs+cs/2;for(let x=0;x<gw;x++){const wx=ox+x*cs+cs/2;let v=0;for(const q of s){const d=Math.hypot(wx-q[0],wy-q[1]);v+=Math.sin(kk*d-om*t)/Math.sqrt(1+d*.012)}
+    px[y*gw+x]=lut[Math.floor(clamp(.5+v/(n*2.2))*255)]}}
+  sg.putImageData(img,0,0);g.save();g.imageSmoothingEnabled=true;g.drawImage(small,ox,oy,gw*cs,gh*cs);g.restore();
+  g.fillStyle='#fff';for(const q of s){g.beginPath();g.arc(q[0],q[1],10,0,TAU);g.fill()}};
+ S.stat=t=>{const n=srcs(t).length;return[`SOURCES: ${n}`,n===1?'one wave':'bright = waves add up · dark = they cancel']};
+ S.cap={hook:pick(r,['Add a second wave… watch 🌊','This is how waves interfere 🌊','One wave is boring. Two? 👀']),mid:pick(r,['Now a third one…','Watch the dark lines move']),end:pick(r,['Light and sound do this too 🤯','Wave interference ✨'])};
+ return S;
+}
+
+/* ---------- Chladni plate ---------- */
+function sChladni(r,T,P){
+ const S={key:'chladni',maxPer:2,minGap:.1,bloom:.5};
+ const A=840,ox=CX-A/2,oy=CY-A/2+40,N=T>=30?6000:4500,X=new Float32Array(N),Y=new Float32Array(N);for(let i=0;i<N;i++){X[i]=r();Y[i]=r()}
+ const modes=[[1,2],[2,3],[1,4],[3,5],[2,5],[4,7],[3,7],[5,8],[4,9]],cnt=T>=60?9:T>=30?7:5,seq=modes.slice(0,cnt),seg=(T-1.5)/cnt;
+ const f=(n,m,x,y)=>Math.cos(n*Math.PI*x)*Math.cos(m*Math.PI*y)-Math.cos(m*Math.PI*x)*Math.cos(n*Math.PI*y);let cur=-1;
+ S.step=(dt,t,snd)=>{const k=Math.min(cnt-1,Math.floor(t/seg)),[n,m]=seq[k];if(k!==cur){cur=k;snd(n+m,0,.6);snd(n+m+4,0,.45,.07);snd(n+m+7,0,.4,.14);S.kick(.02,.25)}
+  const amp=(t-k*seg<.25?.04:.016);for(let i=0;i<N;i++){const v=Math.abs(f(n,m,X[i],Y[i]));const s=amp*Math.min(1,v*1.4);X[i]=clamp(X[i]+(r()-.5)*s,0,1);Y[i]=clamp(Y[i]+(r()-.5)*s,0,1)}
+  if(Math.floor(t*3)!==Math.floor((t+dt)*3))snd(Math.floor(r()*4)+n+m+2,(r()-.5)*.6,.18)};
+ S.draw=g=>{g.save();const gr=g.createLinearGradient(ox,oy,ox+A,oy+A);gr.addColorStop(0,'#2a2c33');gr.addColorStop(1,'#16171c');g.fillStyle=gr;g.fillRect(ox,oy,A,A);
+  g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=3;g.strokeRect(ox,oy,A,A);g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.arc(CX,oy+A/2,8,0,TAU);g.fill();
+  const c=P.col(.25);g.fillStyle=rgba(c.map(v=>Math.min(255,v+70)));for(let i=0;i<N;i++)g.fillRect(ox+X[i]*A-1.6,oy+Y[i]*A-1.6,3.2,3.2);g.restore()};
+ S.stat=t=>{const k=Math.min(cnt-1,Math.floor(t/seg));return[`MODE (${seq[k][0]}, ${seq[k][1]})`,`pattern ${k+1} of ${cnt}`]};
+ S.cap={hook:pick(r,['This is what sound looks like 🔊','Sand on a vibrating plate… watch','Every note draws a different pattern 🔊']),mid:pick(r,['Higher note, more lines…','Watch the sand jump 👀']),end:pick(r,['Chladni patterns ✨','Sound made visible 🔊'])};
+ return S;
+}
+
+const SCENES=[sFill,sRays,sEllipse,sRings,sParticles,sPend,sSplit,sPoly,sGalton,sBowl,sSpiro,sDomino,sDouble,sRace,sSand,sBricks,sOrbit,sPack,sMaze,sSort,sBoids,sIllusion,sCradle,sFluid,sJelly,sTumbler,sPaint,sShatter,sLava,sKinetic,sPi,sMonte,sFourier,sSunflower,sChaos,sBrachisto,sWaves,sChladni];
 
 function makeScene(seed,T,type){
  const r=rng(seed),P=palette(r),S=SCENES[type](r,T,P);
