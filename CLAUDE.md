@@ -5,6 +5,11 @@ A scheduled task runs three times a day; each run makes and uploads ONE Short. O
 all YouTube-facing text is English).
 
 ## One run, step by step
+0. **Pending retry first.** If the newest log entry with `"retry":"pending"` has its mp4 still in `videos/`, this run
+   does NOT make a new video: it uploads that file (same title, description, tags, category; the raw URL from the
+   commit that added it) with publish_at = THIS run's slot, then sets that entry's `retry` to `"done"` (or keeps
+   `"pending"` with the new error if it fails again — after 2 failed runs set it to `"dropped"`) and logs this run as
+   a normal entry (`"reupload_of": "<file>"`). Journal + report as usual. Scene rotation counts it as this slot's scene.
 1. **Which slot.** Get the current time (America/New_York). Before 10:00 ET → slot **A** (publish 11:00 ET today);
    10:00–14:00 ET → slot **B** (publish 15:30 ET today); after 14:00 ET → slot **C** (publish 20:30 ET today). If `log/uploads.json` already has a successful upload for this
    date+slot, stop (nothing to do).
@@ -25,7 +30,8 @@ all YouTube-facing text is English).
    privacy_status:"private", publish_at:"<slot time as ISO 8601 with the New York offset>"}` (or `public` without
    publish_at if the slot is < 20 min away / passed).
 8. **Log** the result in `log/uploads.json` (append: date, slot, publish_at, scene key, seed, dur, file, title,
-   hashtags, tags, video_id, url, status, error). Also `git rm` video files older than 3 days. Commit and push.
+   description, category_id, hashtags, tags, video_id, url, status, error). On a failed upload also set `"retry":"pending"`
+   so the next run re-uploads the same file. Also `git rm` video files older than 3 days. Commit and push.
 9. **Journal** (Daniell's single overview page, in Russian): Claude Docs doc
    `fe759922-cd00-4fbf-998c-e285e9fc4e16` (https://claude.ai/artifact/YRTh7MGZJMUJn4jALVTHgH), tab body node
    `7d5162b5-b295`, section «Публикации». Use the Claude Docs tools (load the docs skill / `guide` topic.index and

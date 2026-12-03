@@ -1,69 +1,73 @@
 [
-  {
-    "date": "2026-12-03",
-    "slot": "A",
-    "publish_at": "2026-12-03T13:00:00-05:00",
-    "scene": "race",
-    "seed": 2030438881,
-    "dur": 30,
-    "file": "videos/2026-12-03-A-race.mp4",
-    "title": "7 marbles, one winner — pick yours 👀",
-    "hashtags": [
-      "#marblerace",
-      "#satisfying",
-      "#pickacolor",
-      "#oddlysatisfying",
-      "#simulation"
-    ],
-    "tags": [
-      "marble race",
-      "pick a color",
-      "marble run",
-      "oddly satisfying",
-      "physics simulation",
-      "satisfying video",
-      "relaxing video",
-      "asmr",
-      "which marble wins",
-      "race simulation"
-    ],
-    "video_id": "PcqH86GtYds",
-    "url": "https://www.youtube.com/watch?v=PcqH86GtYds",
-    "status": "scheduled",
-    "error": null
-  },
-  {
-    "date": "2026-12-03",
-    "slot": "C",
-    "publish_at": "2026-12-03T20:30:00-05:00",
-    "scene": "pi",
-    "seed": 1518529090,
-    "dur": 30,
-    "file": "videos/2026-12-03-C-pi.mp4",
-    "title": "Count the collisions — it's π 🤯",
-    "hashtags": [
-      "#pi",
-      "#math",
-      "#physics",
-      "#mathfacts",
-      "#satisfying"
-    ],
-    "tags": [
-      "pi",
-      "digits of pi",
-      "colliding blocks",
-      "math animation",
-      "physics simulation",
-      "elastic collision",
-      "oddly satisfying",
-      "math facts",
-      "satisfying video",
-      "conservation of momentum",
-      "science"
-    ],
-    "video_id": null,
-    "url": null,
-    "status": "failed",
-    "error": "YouTube rate-limited the upload (Windsor execute_action), twice: initial attempt + one retry after ~70 s. Not uploaded."
-  }
+ {
+  "date": "2026-12-03",
+  "slot": "A",
+  "publish_at": "2026-12-03T13:00:00-05:00",
+  "scene": "race",
+  "seed": 2030438881,
+  "dur": 30,
+  "file": "videos/2026-12-03-A-race.mp4",
+  "title": "7 marbles, one winner — pick yours 👀",
+  "hashtags": [
+   "#marblerace",
+   "#satisfying",
+   "#pickacolor",
+   "#oddlysatisfying",
+   "#simulation"
+  ],
+  "tags": [
+   "marble race",
+   "pick a color",
+   "marble run",
+   "oddly satisfying",
+   "physics simulation",
+   "satisfying video",
+   "relaxing video",
+   "asmr",
+   "which marble wins",
+   "race simulation"
+  ],
+  "video_id": "PcqH86GtYds",
+  "url": "https://www.youtube.com/watch?v=PcqH86GtYds",
+  "status": "scheduled",
+  "error": null
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "C",
+  "publish_at": "2026-12-03T20:30:00-05:00",
+  "scene": "pi",
+  "seed": 1518529090,
+  "dur": 30,
+  "file": "videos/2026-12-03-C-pi.mp4",
+  "title": "Count the collisions — it's π 🤯",
+  "hashtags": [
+   "#pi",
+   "#math",
+   "#physics",
+   "#mathfacts",
+   "#satisfying"
+  ],
+  "tags": [
+   "pi",
+   "digits of pi",
+   "colliding blocks",
+   "math animation",
+   "physics simulation",
+   "elastic collision",
+   "oddly satisfying",
+   "math facts",
+   "satisfying video",
+   "conservation of momentum",
+   "science"
+  ],
+  "video_id": null,
+  "url": null,
+  "status": "failed",
+  "error": "YouTube rate-limited the upload (Windsor execute_action), twice: initial attempt + one retry after ~70 s. Not uploaded.",
+  "description": "Two sliding blocks and a wall count out the digits of π: 3, 31, 314, 3141 collisions.\nWhen the heavy block is 100, 10,000 and 1,000,000 times heavier, the number of collisions spells π — a result found by Gregory Galperin in 2003, straight from conservation of energy and momentum.\nDid you expect 3141? 👇\n#pi #math #physics #mathfacts #satisfying",
+  "category_id": "28",
+  "retry": "pending",
+  "note": "Manual retries at 00:28–00:38 Riga also rate-limited. Re-upload this file in the next run's slot (see CLAUDE.md step 0)."
+ }
 ]
