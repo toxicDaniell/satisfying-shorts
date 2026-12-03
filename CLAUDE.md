@@ -1,15 +1,15 @@
 # satisfying-shorts — automatic YouTube Shorts pipeline
 
 This repo holds the video generator, the render script, the metadata rules and the upload log.
-A scheduled task runs twice a day; each run makes and uploads ONE Short. Owner: Daniell (writes in Russian;
+A scheduled task runs three times a day; each run makes and uploads ONE Short. Owner: Daniell (writes in Russian;
 all YouTube-facing text is English).
 
 ## One run, step by step
-1. **Which slot.** Get the current time (America/New_York). Run before 15:00 ET → slot **A** (publish 13:00 ET today).
-   Otherwise → slot **B** (publish 19:00 ET today). If `log/uploads.json` already has a successful upload for this
+1. **Which slot.** Get the current time (America/New_York). Before 10:00 ET → slot **A** (publish 11:00 ET today);
+   10:00–14:00 ET → slot **B** (publish 15:30 ET today); after 14:00 ET → slot **C** (publish 20:30 ET today). If `log/uploads.json` already has a successful upload for this
    date+slot, stop (nothing to do).
-2. **Pick a scene** per `PLAYBOOK.md` (not among the last 6 keys in the log). Pick a random seed (any int < 2^31)
-   and duration (30, or 60 for the scenes listed in the playbook ~1/3 of the time).
+2. **Pick a scene** per `PLAYBOOK.md` (not among the last 8 keys in the log; follow the retention and
+   monetization rules there). Pick a new random seed (any int < 2^31) and a duration of 20, 30 or 60 per the playbook mix.
 3. **Render:** `python3 render.py --scene N --dur D --seed S --out videos/YYYY-MM-DD-<slot>-<key>.mp4`
    (takes 2–12 min — give the command a 15-minute timeout, or run it in the background and wait for it). It prints JSON with the on-screen captions (hook/mid/end) — the title and description must fit
    what is on screen. If it fails, retry once with another seed, then another scene.

@@ -3049,7 +3049,9 @@ function render(g,S,t){g.setTransform(SS,0,0,SS,0,0);g.globalAlpha=1;g.globalCom
  if(S.bloom>0){if(!bloomC){bloomC=document.createElement('canvas');bloomC.width=RW/6;bloomC.height=RH/6;bctx=bloomC.getContext('2d')}
   if('filter'in bctx){bctx.globalCompositeOperation='copy';bctx.filter='blur(3px) brightness(1.15) contrast(1.7)';bctx.drawImage(g.canvas,0,0,bloomC.width,bloomC.height);bctx.filter='none';
    g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='lighter';g.globalAlpha=S.bloom;g.drawImage(bloomC,0,0,RW,RH);g.restore()}}
- drawCaptions(g,S,t)}
+ drawCaptions(g,S,t);
+ if(t===0){const c=document.createElement('canvas');c.width=g.canvas.width;c.height=g.canvas.height;c.getContext('2d').drawImage(g.canvas,0,0);S._first=c}
+ else if(S._first&&t>S.T-.4){g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=clamp((t-(S.T-.4))/.4)*.9;g.drawImage(S._first,0,0);g.restore()}}
 function stepFrame(S,i,out){
  const t0=i/FPS,t1=(i+1)/FPS,c=[];S.step(1/FPS,t0,(idx,pan,vel,delay=0)=>c.push({idx,pan,vel,delay}));S._punch=(S._punch||0)*.9;S._shake=(S._shake||0)*.88;
  let sel=c;if(c.length>S.maxPer){sel=[];const st=c.length/S.maxPer;for(let j=0;j<S.maxPer;j++)sel.push(c[Math.floor(j*st)])}

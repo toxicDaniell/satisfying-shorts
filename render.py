@@ -17,7 +17,7 @@ GEN = ROOT / "generator" / "index.html"
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--scene", type=int, required=True)
-ap.add_argument("--dur", type=int, choices=[30, 60], default=30)
+ap.add_argument("--dur", type=int, choices=[20, 30, 60], default=30)
 ap.add_argument("--seed", type=int, required=True)
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
