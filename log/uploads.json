@@ -31,5 +31,39 @@
     "url": "https://www.youtube.com/watch?v=PcqH86GtYds",
     "status": "scheduled",
     "error": null
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "C",
+    "publish_at": "2026-12-03T20:30:00-05:00",
+    "scene": "pi",
+    "seed": 1518529090,
+    "dur": 30,
+    "file": "videos/2026-12-03-C-pi.mp4",
+    "title": "Count the collisions — it's π 🤯",
+    "hashtags": [
+      "#pi",
+      "#math",
+      "#physics",
+      "#mathfacts",
+      "#satisfying"
+    ],
+    "tags": [
+      "pi",
+      "digits of pi",
+      "colliding blocks",
+      "math animation",
+      "physics simulation",
+      "elastic collision",
+      "oddly satisfying",
+      "math facts",
+      "satisfying video",
+      "conservation of momentum",
+      "science"
+    ],
+    "video_id": null,
+    "url": null,
+    "status": "failed",
+    "error": "YouTube rate-limited the upload (Windsor execute_action), twice: initial attempt + one retry after ~70 s. Not uploaded."
   }
 ]
