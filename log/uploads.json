@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "date": "2026-12-03",
+    "slot": "A",
+    "publish_at": "2026-12-03T13:00:00-05:00",
+    "scene": "race",
+    "seed": 2030438881,
+    "dur": 30,
+    "file": "videos/2026-12-03-A-race.mp4",
+    "title": "7 marbles, one winner — pick yours 👀",
+    "hashtags": [
+      "#marblerace",
+      "#satisfying",
+      "#pickacolor",
+      "#oddlysatisfying",
+      "#simulation"
+    ],
+    "tags": [
+      "marble race",
+      "pick a color",
+      "marble run",
+      "oddly satisfying",
+      "physics simulation",
+      "satisfying video",
+      "relaxing video",
+      "asmr",
+      "which marble wins",
+      "race simulation"
+    ],
+    "video_id": "PcqH86GtYds",
+    "url": "https://www.youtube.com/watch?v=PcqH86GtYds",
+    "status": "scheduled",
+    "error": null
+  }
+]
