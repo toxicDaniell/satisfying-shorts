@@ -26,7 +26,15 @@ all YouTube-facing text is English).
    publish_at if the slot is < 20 min away / passed).
 8. **Log** the result in `log/uploads.json` (append: date, slot, publish_at, scene key, seed, dur, file, title,
    hashtags, tags, video_id, url, status, error). Also `git rm` video files older than 3 days. Commit and push.
-9. **Report** to Daniell with SendUserMessage, in Russian, 2–4 lines: what was uploaded (title + link + publish
+9. **Journal** (Daniell's single overview page, in Russian): Claude Docs doc
+   `fe759922-cd00-4fbf-998c-e285e9fc4e16` (https://claude.ai/artifact/YRTh7MGZJMUJn4jALVTHgH), tab body node
+   `7d5162b5-b295`, section «Публикации». Use the Claude Docs tools (load the docs skill / `guide` topic.index and
+   topic.editing first). Add ONE row at the TOP of the table (just under the header), columns:
+   Дата (DD.MM.YYYY) · Выход (Рига) (HH:MM) · Сцена (key) · Заголовок · Ссылка (YouTube URL as a link) ·
+   Статус (Запланирован / Опубликован / Ошибка) · Заметка (short, Russian; error reason if any).
+   If the placeholder row «Первый запуск в 15:23 … Ожидается» is still there, delete it.
+   Change nothing else in the doc. If the doc is unreachable, skip this step and mention it in the report.
+10. **Report** to Daniell with SendUserMessage, in Russian, 2–4 lines: what was uploaded (title + link + publish
    time in Riga time), or what failed and why.
 
 ## Failure handling
