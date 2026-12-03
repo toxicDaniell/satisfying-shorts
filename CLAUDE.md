@@ -1,0 +1,42 @@
+# satisfying-shorts — automatic YouTube Shorts pipeline
+
+This repo holds the video generator, the render script, the metadata rules and the upload log.
+A scheduled task runs twice a day; each run makes and uploads ONE Short. Owner: Daniell (writes in Russian;
+all YouTube-facing text is English).
+
+## One run, step by step
+1. **Which slot.** Get the current time (America/New_York). Run before 15:00 ET → slot **A** (publish 13:00 ET today).
+   Otherwise → slot **B** (publish 19:00 ET today). If `log/uploads.json` already has a successful upload for this
+   date+slot, stop (nothing to do).
+2. **Pick a scene** per `PLAYBOOK.md` (not among the last 6 keys in the log). Pick a random seed (any int < 2^31)
+   and duration (30, or 60 for the scenes listed in the playbook ~1/3 of the time).
+3. **Render:** `python3 render.py --scene N --dur D --seed S --out videos/YYYY-MM-DD-<slot>-<key>.mp4`
+   (takes 0.5–6 min). It prints JSON with the on-screen captions (hook/mid/end) — the title and description must fit
+   what is on screen. If it fails, retry once with another seed, then another scene.
+4. **Look at the 4 preview frames** (`…-p1.jpg` … `-p4.jpg`) with the Read tool. Re-render if the quality bar in
+   the playbook is not met. Delete the preview jpgs afterwards (never commit them).
+5. **Write metadata** per `PLAYBOOK.md`: title, description (with hashtags on the last line), tags, category.
+   Check against the last 10 log entries so nothing repeats.
+6. **Publish the file:** `git add videos/<file>.mp4 && git commit -m "Add <file>" && git -c push.negotiate=true push`.
+   Use the commit SHA for an immutable public URL:
+   `https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/<sha>/videos/<file>.mp4`
+7. **Upload** with the Windsor.ai connector: `execute_action` connector `youtube`, account `147441`,
+   action `upload_video`, params `{video_url, title, description, tags, category_id, made_for_kids:false,
+   privacy_status:"private", publish_at:"<slot time as ISO 8601 with the New York offset>"}` (or `public` without
+   publish_at if the slot is < 20 min away / passed).
+8. **Log** the result in `log/uploads.json` (append: date, slot, publish_at, scene key, seed, dur, file, title,
+   hashtags, tags, video_id, url, status, error). Also `git rm` video files older than 3 days. Commit and push.
+9. **Report** to Daniell with SendUserMessage, in Russian, 2–4 lines: what was uploaded (title + link + publish
+   time in Riga time), or what failed and why.
+
+## Failure handling
+- Windsor/YouTube quota errors ("quota … used up"): log status `failed`, report it. Do not loop retries; the next
+  scheduled run continues normally.
+- Never upload more than one video per run. Never change or delete videos already on the channel.
+- If the GitHub push is refused or the Windsor connector is missing, report it to Daniell and stop.
+
+## Tech notes
+- Generator: `generator/index.html` (self-contained, deterministic: same scene+seed+duration → same video).
+  Scenes 0–21, see the catalog in `PLAYBOOK.md`.
+- `render.py` needs Python Playwright with the `chrome` channel and ffmpeg (both present in the cloud workspace).
+- Output: 1080×1920, 60 fps, H.264 High (CRF 18) + AAC 192k, faststart; must stay < 95 MB.
