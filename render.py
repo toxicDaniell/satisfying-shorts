@@ -51,7 +51,7 @@ with sync_playwright() as p:
 
 # Re-encode: H.264 High + AAC, constant 60 fps, faststart. Smaller files, maximum compatibility.
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw),
-    "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "14M", "-bufsize", "28M",
+    "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M",
     "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "60",
     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(out)], check=True)
 

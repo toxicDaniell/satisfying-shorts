@@ -36,10 +36,19 @@ Friday gets the strongest scene of the week.
 | 19 | sort | A sorting algorithm (quick/merge/heap/shell/insertion/cocktail) sorts a color wheel or bars, with sound |
 | 20 | boids | 340–420 birds with no leader self-organize into a murmuration |
 | 21 | illusion | Dots that only move in straight lines create a rolling circle (optical illusion) |
+| 22 | cradle | Newton's cradle: 1, then 2, then 3 balls lifted, then both sides at once; every collision clicks |
+| 23 | fluid | Liquid poured into a box that spins, reverses and settles — realistic sloshing |
+| 24 | jelly | Squishy jelly balls drop down ramps, wobble and pile up |
+| 25 | tumbler | Colored balls in layers inside a spinning drum get mixed (MIXED %) |
+| 26 | paint | 4–6 colored balls race to paint the arena; live % per color, winner at the end (pick a color) |
+| 27 | shatter | Ball(s) smash panes of glass into falling shards |
+| 28 | lava | Relaxing lava lamp: blobs rise, merge and split |
+| 29 | kinetic | 3D kinetic sculpture of spinning rings that all align into perfect circles at the end |
 
 Scene choice: never repeat a key used in the last 6 uploads (see `log/uploads.json`). Prefer variety of look
-(circle scenes vs. boards vs. 3D). Duration: 30 s by default; 60 s for race, maze, galton, double, pendulum about
-1 in 3 times.
+(circle scenes vs. boards vs. 3D). Duration: 30 s by default; 60 s for race, maze, galton, double, pendulum, paint, fluid, kinetic about
+1 in 3 times. Favor the newest, most dynamic scenes (fluid, paint, cradle, shatter, tumbler, kinetic, race, rings,
+split) a little more often than calm ones (lava, sand, pack), but keep variety.
 
 ## Title (the most important text)
 - 20–45 characters, 4–7 words. Curiosity or a challenge, but it must be true to the video (no misleading hooks).
@@ -86,6 +95,14 @@ Structure (keep it short — 3 to 6 lines, ≤ 400 characters before hashtags):
   - boids: #murmuration #birds #emergence #flocking
   - illusion: #opticalillusion #illusion #brainteaser
   - particles: #3danimation #particles #mathart
+  - cradle: #newtonscradle #newtonscradlephysics #momentum
+  - fluid: #fluidsimulation #liquid #water
+  - jelly: #jelly #softbody #squishy
+  - tumbler: #mixing #entropy #colors
+  - paint: #pickacolor #colorbattle #paint
+  - shatter: #glass #glassbreaking #shatter
+  - lava: #lavalamp #relaxingvideo #calming
+  - kinetic: #kineticart #3danimation #rings
 
 ## Tags (API "tags" field)
 8–12 tags, lowercase, natural phrases, mix specific and broad, e.g. `["galton board","bell curve","probability",
@@ -93,7 +110,8 @@ Structure (keep it short — 3 to 6 lines, ≤ 400 characters before hashtags):
 Shuffle order; don't copy the previous list.
 
 ## Other upload fields
-- category_id: `28` (Science & Technology) for galton, double, pendulum, orbit, sort, maze, boids, illusion, ellipse;
+- category_id: `28` (Science & Technology) for galton, double, pendulum, orbit, sort, maze, boids, illusion, ellipse,
+  cradle, fluid, tumbler, kinetic;
   `24` (Entertainment) for the rest.
 - made_for_kids: `false`.
 - privacy_status: `private` with `publish_at` = slot time (YouTube publishes it automatically). If the slot time

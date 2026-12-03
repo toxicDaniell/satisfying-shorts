@@ -11,7 +11,7 @@ all YouTube-facing text is English).
 2. **Pick a scene** per `PLAYBOOK.md` (not among the last 6 keys in the log). Pick a random seed (any int < 2^31)
    and duration (30, or 60 for the scenes listed in the playbook ~1/3 of the time).
 3. **Render:** `python3 render.py --scene N --dur D --seed S --out videos/YYYY-MM-DD-<slot>-<key>.mp4`
-   (takes 0.5–6 min). It prints JSON with the on-screen captions (hook/mid/end) — the title and description must fit
+   (takes 2–12 min — give the command a 15-minute timeout, or run it in the background and wait for it). It prints JSON with the on-screen captions (hook/mid/end) — the title and description must fit
    what is on screen. If it fails, retry once with another seed, then another scene.
 4. **Look at the 4 preview frames** (`…-p1.jpg` … `-p4.jpg`) with the Read tool. Re-render if the quality bar in
    the playbook is not met. Delete the preview jpgs afterwards (never commit them).
@@ -45,6 +45,7 @@ all YouTube-facing text is English).
 
 ## Tech notes
 - Generator: `generator/index.html` (self-contained, deterministic: same scene+seed+duration → same video).
-  Scenes 0–21, see the catalog in `PLAYBOOK.md`.
+  Scenes 0–29, see the catalog in `PLAYBOOK.md`.
 - `render.py` needs Python Playwright with the `chrome` channel and ffmpeg (both present in the cloud workspace).
-- Output: 1080×1920, 60 fps, H.264 High (CRF 18) + AAC 192k, faststart; must stay < 95 MB.
+- Output: 1440×2560 (YouTube serves higher-quality streams for 1440p uploads), 60 fps, H.264 High (CRF 18,
+  max 12 Mbps) + AAC 192k, faststart; must stay < 95 MB.
