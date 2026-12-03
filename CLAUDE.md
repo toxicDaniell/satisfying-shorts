@@ -39,6 +39,11 @@ all YouTube-facing text is English).
    Дата (DD.MM.YYYY) · Выход (Рига) (HH:MM) · Сцена (key) · Заголовок · Ссылка (YouTube URL as a link) ·
    Статус (Запланирован / Опубликован / Ошибка) · Заметка (short, Russian; error reason if any).
    If the placeholder row «Первый запуск в 15:23 … Ожидается» is still there, delete it.
+   Status colours (cell background via `set` attrs `background` on the status cell, topic.editing): Ошибка → red
+   `#fbebeb`, Запланирован → yellow `#f9eeda`, Опубликован → green `#e5f4e4`. Every run also walks the existing rows:
+   a «Запланирован» row whose publish time (Riga) has passed → change its text to «Опубликован» and make it green;
+   an «Ошибка» row whose video was re-uploaded successfully → «Опубликован»/«Запланирован» with the new link and the
+   matching colour, and a note «загружен повторно».
    Change nothing else in the doc. If the doc is unreachable, skip this step and mention it in the report.
 10. **Report** to Daniell with SendUserMessage, in Russian, 2–4 lines: what was uploaded (title + link + publish
    time in Riga time), or what failed and why.
