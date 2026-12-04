@@ -30,7 +30,7 @@ be clearly different and give the viewer something:
 ## Retention rules (the main goal: people watch to the end and rewatch)
 - Duration mix: about 40% 20 s, 45% 30 s, 15% 60 s. Use 60 s only for scenes with a clear build-up and payoff
   (race, maze, galton, paint, kinetic, double, pendulum). Shorter + fully watched beats longer + abandoned.
-- Prefer scenes with a countdown/goal and a payoff in the last seconds (pi, brachisto, fourier, race, paint, rings, kinetic,
+- Prefer scenes with a countdown/goal and a payoff in the last seconds (rps, pi, brachisto, fourier, race, paint, rings, kinetic,
   pendulum, cradle, fill, bricks, shatter, galton, maze, split, sunflower, chaos). Use calm scenes (lava, sand, pack, orbit, boids) at most once a day.
 - Videos end with a crossfade into their first frame, so the loop is seamless — write the title so it also works on a
   rewatch ("Wait for the last second…", "Watch it again — did you see…?" only when true).
@@ -77,6 +77,7 @@ be clearly different and give the viewer something:
 | 35 | brachisto | Brachistochrone race: 4 frictionless ramps from A to B; the cycloid wins although the straight line is shortest |
 | 36 | waves | Ripple tank: 1, then 2, then 3 wave sources — bright where waves add up, dark where they cancel (interference) |
 | 37 | chladni | Sand on a vibrating plate gathers on the nodal lines (where the plate does not move); each mode draws a new Chladni pattern |
+| 38 | rps | Elements battle: water vs grass vs fire (or rock vs paper vs scissors) in a shrinking arena; on contact the winner converts the loser; live counts, lead changes, winner at the end (pick a side) |
 
 ### Facts for descriptions (educational scenes) — use these, stay accurate
 - pi: the count of collisions equals the first digits of π when the mass ratio is a power of 100 (Galperin, 2003); energy and momentum conservation turn the motion into a circle in velocity space.
@@ -154,6 +155,7 @@ Structure (keep it short — 3 to 6 lines, ≤ 400 characters before hashtags):
   - brachisto: #brachistochrone #physics #cycloid #science
   - waves: #waves #interference #physics #science
   - chladni: #chladni #cymatics #sound #physics
+  - rps: #rockpaperscissors #pickaside #simulation #battle (water/grass/fire theme: #elements #whowins)
 
 ## Tags (API "tags" field)
 8–12 tags, lowercase, natural phrases, mix specific and broad, e.g. `["galton board","bell curve","probability",

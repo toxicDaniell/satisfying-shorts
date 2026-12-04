@@ -3177,7 +3177,49 @@ function sChladni(r,T,P){
  return S;
 }
 
-const SCENES=[sFill,sRays,sEllipse,sRings,sParticles,sPend,sSplit,sPoly,sGalton,sBowl,sSpiro,sDomino,sDouble,sRace,sSand,sBricks,sOrbit,sPack,sMaze,sSort,sBoids,sIllusion,sCradle,sFluid,sJelly,sTumbler,sPaint,sShatter,sLava,sKinetic,sPi,sMonte,sFourier,sSunflower,sChaos,sBrachisto,sWaves,sChladni];
+/* ---------- elements battle (rock-paper-scissors) ---------- */
+function sRPS(r,T,P){
+ const S={key:'rps',maxPer:2,minGap:.045,bloom:.3,timFixed:1,tim:pick(r,['marimba','kalimba','bell'])};
+ const TH=[{n:['WATER','GRASS','FIRE'],e:['💧','🌿','🔥'],c:['#3fa9ff','#3ddc6b','#ff6a2a']},{n:['ROCK','PAPER','SCISSORS'],e:['🪨','📄','✂️'],c:['#c9c2b8','#f4f4f4','#ff5c8a']}],th=pick(r,TH),beats=[2,0,1];
+ const shape=pick(r,['triangle','square','circle','hexagon','triangle']),ns={triangle:3,square:4,hexagon:6,circle:0}[shape],R0=ns===3?470:430,cy=ns===3?CY+60:CY,rot0=ns===4?Math.PI/4:-Math.PI/2;
+ const per=T>=60?65:T>=30?50:40,br=19,U=[],cols=th.c.map(hex),cnt=[per,per,per];
+ const spr=th.e.map(e=>{const c=mk(80,80),g=c.getContext('2d');g.font=`60px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(e,40,44);return c});
+ const scale=t=>1-.44*ease(clamp((t-T*.28)/(T*.6)));
+ const inside=(x,y,s)=>{const dx=x-CX,dy=y-cy;if(!ns)return Math.hypot(dx,dy)<R0*s-br;const a=R0*s*Math.cos(Math.PI/ns);for(let k=0;k<ns;k++){const f=rot0+(k+.5)*TAU/ns;if(dx*Math.cos(f)+dy*Math.sin(f)>a-br)return false}return true};
+ for(let k=0;k<3;k++){const ang=ns===3?rot0+k*TAU/3:rot0+k*TAU/3+.4;let placed=0,tries=0;while(placed<per){tries++;const rr=R0*(.15+r()*.75),a=ang+(r()-.5)*1.5,x=CX+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;if(!inside(x,y,.95))continue;if(tries<4000&&U.some(o=>(o.x-x)**2+(o.y-y)**2<(2.05*br)**2))continue;const h=r()*TAU;U.push({x,y,vx:Math.cos(h)*150,vy:Math.sin(h)*150,t:k,f:0,cd:0});placed++}}
+ let winner=null,elim=[false,false,false],conv=0;
+ S.step=(dt,t,snd)=>{
+  const s=scale(t),cell=110,m=new Map();U.forEach((u,i)=>{const k=Math.floor(u.x/cell)*1000+Math.floor(u.y/cell);let a=m.get(k);if(!a)m.set(k,a=[]);a.push(i)});
+  const tot0=cnt[0]+cnt[1]+cnt[2],hunt=.12+1.1*Math.pow(clamp(t/(T*.85)),2);
+  for(const u of U){let px=0,py=0,pd=1e9,qx=0,qy=0,qd=1e9;const gx=Math.floor(u.x/cell),gy=Math.floor(u.y/cell);
+   for(let ox=-2;ox<=2;ox++)for(let oy=-2;oy<=2;oy++){const l=m.get((gx+ox)*1000+gy+oy);if(!l)continue;for(const j of l){const v=U[j];if(v.t===u.t)continue;const dx=v.x-u.x,dy=v.y-u.y,d=dx*dx+dy*dy;
+     if(beats[u.t]===v.t){if(d<pd){pd=d;px=dx;py=dy}}else if(d<qd){qd=d;qx=dx;qy=dy}}}
+   const under=cnt[u.t]<tot0*.18&&t<T*.8,boost=under?1.4:1;
+   let ax=(r()-.5)*300,ay=(r()-.5)*300;if(pd<1e9){const d=Math.sqrt(pd)||1;ax+=px/d*200*hunt;ay+=py/d*200*hunt}if(qd<1e9){const d=Math.sqrt(qd)||1,fl=under?2.2:1;ax-=qx/d*200*hunt*fl;ay-=qy/d*200*hunt*fl}
+   u.vx+=ax*dt;u.vy+=ay*dt;const sp=Math.hypot(u.vx,u.vy)||1,c=clamp(sp,90*boost,(150+60*clamp(t/T))*boost)/sp;u.vx*=c;u.vy*=c;u.x+=u.vx*dt;u.y+=u.vy*dt;u.f=Math.max(0,u.f-dt*3);u.cd=Math.max(0,u.cd-dt);
+   const dx=u.x-CX,dy=u.y-cy;if(!ns){const d=Math.hypot(dx,dy),lim=R0*s-br;if(d>lim){const nx=dx/d,ny=dy/d;u.x=CX+nx*lim;u.y=cy+ny*lim;const vn=u.vx*nx+u.vy*ny;if(vn>0){u.vx-=2*vn*nx;u.vy-=2*vn*ny}}}
+   else{const a=R0*s*Math.cos(Math.PI/ns);for(let k=0;k<ns;k++){const f=rot0+(k+.5)*TAU/ns,nx=Math.cos(f),ny=Math.sin(f),d=(u.x-CX)*nx+(u.y-cy)*ny;if(d>a-br){u.x-=nx*(d-a+br);u.y-=ny*(d-a+br);const vn=u.vx*nx+u.vy*ny;if(vn>0){u.vx-=2*vn*nx;u.vy-=2*vn*ny}}}}}
+  for(let i=0;i<U.length;i++){const a=U[i],gx=Math.floor(a.x/cell),gy=Math.floor(a.y/cell);
+   for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){const l=m.get((gx+ox)*1000+gy+oy);if(!l)continue;for(const j of l){if(j<=i)continue;const b=U[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=2*br||d===0)continue;
+    if(a.t!==b.t&&a.cd<=0&&b.cd<=0&&(()=>{const w0=beats[a.t]===b.t?a:b,l0=w0===a?b:a,prot=t<T*.78&&cnt[l0.t]<(cnt[0]+cnt[1]+cnt[2])*.22?.88:0,pc=.3+.7*clamp(t/(T*.8));if(r()<(1-prot)*pc)return true;a.cd=b.cd=.25;return false})()){const w=beats[a.t]===b.t?a:b,l2=w===a?b:a;cnt[l2.t]--;cnt[w.t]++;l2.t=w.t;l2.f=1;l2.cd=.5;w.cd=.12;conv++;snd(w.t*4+(conv%4),(l2.x-CX)/400,.45)}
+    else{const nx=dx/d,ny=dy/d,o=(2*br-d)/2;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;if(a.t!==b.t){const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){a.vx+=rv*nx;a.vy+=rv*ny;b.vx-=rv*nx;b.vy-=rv*ny}}}}}}
+  for(let k=0;k<3;k++)if(!elim[k]&&cnt[k]===0){elim[k]=true;S.kick(.03,.4);snd(0,0,.6);snd(5,0,.5,.06)}
+  const alive=cnt.filter(c=>c>0).length;if(!winner&&(alive===1||t>=T-2.2)){winner=cnt.indexOf(Math.max(...cnt));S.kick(.05,.5);snd(0,0,.8);snd(4,0,.6,.06);snd(7,0,.6,.12);snd(12,0,.5,.18)}
+ };
+ S.draw=(g,t)=>{const s=scale(t),ac=P.col(.35);g.save();g.lineJoin='round';g.beginPath();
+  if(!ns)g.arc(CX,cy,R0*s,0,TAU);else for(let k=0;k<=ns;k++){const f=rot0+k*TAU/ns,Rv=R0*s;g.lineTo(CX+Math.cos(f)*Rv,cy+Math.sin(f)*Rv)}
+  g.strokeStyle=rgba(ac,.18);g.lineWidth=22;g.stroke();g.strokeStyle=rgba(ac);g.lineWidth=5;g.stroke();g.restore();
+  for(const u of U){const z=br*2.5*(1+u.f*.5);g.drawImage(spr[u.t],u.x-z/2,u.y-z/2,z,z)}
+  const by=1520,bw=860,bx=CX-bw/2,tot=cnt[0]+cnt[1]+cnt[2];let x=bx;g.save();
+  for(let k=0;k<3;k++){const w=bw*cnt[k]/tot;g.fillStyle=rgba(cols[k]);g.fillRect(x,by,w,14);x+=w}
+  g.font=`800 46px ${FONT}`;g.textBaseline='middle';for(let k=0;k<3;k++){const xx=bx+k*bw/3+20;g.drawImage(spr[k],xx,by+30,60,60);g.fillStyle='#fff';g.textAlign='left';g.fillText(String(cnt[k]),xx+66,by+62)}g.restore();
+ };
+ S.stat=t=>{const s=scale(t);if(winner!==null&&(t>=T-2.2||cnt.filter(c=>c>0).length===1))return[`${th.n[winner]} WINS ${th.e[winner]}`,`stage: ${shape}`,cols[winner]];return[`STAGE: ${shape.toUpperCase()}`,s<.995?'walls closing…':`${th.n.join(' vs ').toLowerCase()}`]};
+ S.cap={hook:pick(r,[`${th.n[0]} vs ${th.n[1]} vs ${th.n[2]} — pick one 👇`,'Who wins? Pick a side 👇',`${th.e.join(' vs ')} — choose wisely 👇`]),mid:pick(r,['Walls closing… 👀','It’s getting tight…','Did your pick survive? 👀']),end:()=>winner!==null?`${th.n[winner]} WINS ${th.e[winner]}`:'Draw?!'};
+ return S;
+}
+
+const SCENES=[sFill,sRays,sEllipse,sRings,sParticles,sPend,sSplit,sPoly,sGalton,sBowl,sSpiro,sDomino,sDouble,sRace,sSand,sBricks,sOrbit,sPack,sMaze,sSort,sBoids,sIllusion,sCradle,sFluid,sJelly,sTumbler,sPaint,sShatter,sLava,sKinetic,sPi,sMonte,sFourier,sSunflower,sChaos,sBrachisto,sWaves,sChladni,sRPS];
 
 function makeScene(seed,T,type){
  const r=rng(seed),P=palette(r),S=SCENES[type](r,T,P);

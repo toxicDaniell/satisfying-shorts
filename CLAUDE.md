@@ -59,7 +59,7 @@ all YouTube-facing text is English).
 
 ## Tech notes
 - Generator: `generator/index.html` (self-contained, deterministic: same scene+seed+duration → same video).
-  Scenes 0–37, see the catalog in `PLAYBOOK.md`.
+  Scenes 0–38, see the catalog in `PLAYBOOK.md`.
 - `render.py` needs Python Playwright with the `chrome` channel and ffmpeg (both present in the cloud workspace).
 - Output: 1440×2560 (YouTube serves higher-quality streams for 1440p uploads), 60 fps, H.264 High (CRF 18,
   max 12 Mbps) + AAC 192k, faststart; must stay < 95 MB.
