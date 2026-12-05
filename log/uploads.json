@@ -247,5 +247,39 @@
     "url": "https://www.youtube.com/watch?v=6J5pXsPu1g0",
     "status": "scheduled",
     "error": null
+  },
+  {
+    "date": "2026-12-05",
+    "slot": "C",
+    "publish_at": "2026-12-05T20:30:00-05:00",
+    "scene": "split",
+    "seed": 1514428923,
+    "dur": 20,
+    "file": "videos/2026-12-05-C-split.mp4",
+    "title": "One bouncing ball became 512 🤯",
+    "description": "A single bouncing ball keeps splitting until the whole circle glows with 512 of them.\nBalls split in two as they bounce off the wall, so the count snowballs exponentially: 1 → 2 → 4 → … → 512.\nDid you expect it to fill up this fast? 👇\nA new simulation every day\n#bouncingball #satisfying #physicssimulation #shorts",
+    "category_id": "24",
+    "hashtags": [
+      "#bouncingball",
+      "#satisfying",
+      "#physicssimulation",
+      "#shorts"
+    ],
+    "tags": [
+      "bouncing ball",
+      "ball splits",
+      "exponential growth",
+      "1 ball to 512",
+      "oddly satisfying",
+      "physics simulation",
+      "satisfying video",
+      "ball in circle",
+      "asmr",
+      "relaxing video"
+    ],
+    "video_id": "Tc0Rb-Bp_Sg",
+    "url": "https://www.youtube.com/watch?v=Tc0Rb-Bp_Sg",
+    "status": "scheduled",
+    "error": null
   }
 ]
