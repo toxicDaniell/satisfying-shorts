@@ -213,5 +213,39 @@
     "error": null,
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/401cb5e6349742482ab193db4605ce19f32b61e6/videos/2026-12-04-C-paint.mp4",
     "reupload_of": "videos/2026-12-04-C-paint.mp4"
+  },
+  {
+    "date": "2026-12-05",
+    "slot": "B",
+    "publish_at": "2026-12-05T15:30:00-05:00",
+    "scene": "brachisto",
+    "seed": 1670318426,
+    "dur": 30,
+    "file": "videos/2026-12-05-B-brachisto.mp4",
+    "title": "Which ramp wins the race? 🏁",
+    "description": "Brachistochrone race: four frictionless ramps from A to B, same drop, same gravity.\nThe straight line is the shortest path, but the cycloid is the fastest — the ball drops steeply first and gains speed early. Johann Bernoulli posed this puzzle in 1696.\nWhich ramp did you pick? 👇\nNew physics simulation every day\n#brachistochrone #physics #cycloid #satisfying",
+    "category_id": "28",
+    "hashtags": [
+      "#brachistochrone",
+      "#physics",
+      "#cycloid",
+      "#satisfying"
+    ],
+    "tags": [
+      "brachistochrone",
+      "cycloid",
+      "fastest path",
+      "physics simulation",
+      "bernoulli",
+      "gravity race",
+      "oddly satisfying",
+      "math animation",
+      "science",
+      "satisfying video"
+    ],
+    "video_id": "6J5pXsPu1g0",
+    "url": "https://www.youtube.com/watch?v=6J5pXsPu1g0",
+    "status": "scheduled",
+    "error": null
   }
 ]
