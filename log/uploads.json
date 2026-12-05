@@ -175,7 +175,43 @@
     "url": null,
     "status": "failed",
     "error": "Windsor's daily YouTube upload capacity is used up. It resets at midnight Pacific Time.",
-    "retry": "pending",
+    "retry": "done",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/401cb5e6349742482ab193db4605ce19f32b61e6/videos/2026-12-04-C-paint.mp4"
+  },
+  {
+    "date": "2026-12-05",
+    "slot": "A",
+    "publish_at": "2026-12-05T11:00:00-05:00",
+    "scene": "paint",
+    "seed": 1491434013,
+    "dur": 30,
+    "file": "videos/2026-12-04-C-paint.mp4",
+    "title": "Red, yellow, purple or orange? 🎨",
+    "description": "Four paint balls race to cover the board — lock in your color before the final second.\nEach ball repaints every square it rolls over in its own color, so they keep stealing ground from each other and the lead flips right up to a photo finish.\nWhich color did you pick? 👇\nNew simulation every day\n#pickacolor #colorbattle #oddlysatisfying #paint",
+    "category_id": "24",
+    "hashtags": [
+      "#pickacolor",
+      "#colorbattle",
+      "#oddlysatisfying",
+      "#paint"
+    ],
+    "tags": [
+      "color battle",
+      "paint simulation",
+      "pick a color",
+      "oddly satisfying",
+      "which color wins",
+      "satisfying video",
+      "bouncing balls",
+      "physics simulation",
+      "color race",
+      "relaxing video"
+    ],
+    "video_id": "h_xqMsZwEl4",
+    "url": "https://www.youtube.com/watch?v=h_xqMsZwEl4",
+    "status": "scheduled",
+    "error": null,
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/401cb5e6349742482ab193db4605ce19f32b61e6/videos/2026-12-04-C-paint.mp4",
+    "reupload_of": "videos/2026-12-04-C-paint.mp4"
   }
 ]
