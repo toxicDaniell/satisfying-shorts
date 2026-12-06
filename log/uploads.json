@@ -317,5 +317,39 @@
     "url": "https://www.youtube.com/watch?v=v53bvdl0ifA",
     "status": "scheduled",
     "error": null
+  },
+  {
+    "date": "2026-12-06",
+    "slot": "B",
+    "publish_at": "2026-12-06T15:30:00-05:00",
+    "scene": "chladni",
+    "seed": 1286946385,
+    "dur": 20,
+    "file": "videos/2026-12-06-B-chladni.mp4",
+    "title": "Sand draws a new pattern every note 🔊",
+    "description": "Chladni plate simulation: one vibrating plate, five notes, five different sand patterns.\nThe sand is shaken off the parts of the plate that move and collects on the nodal lines, where it stays still — Ernst Chladni showed this in 1787. Higher notes make more lines.\nWhich pattern was your favorite? 👇\nNew science simulation every day\n#chladni #cymatics #physics #satisfying",
+    "category_id": "28",
+    "hashtags": [
+      "#chladni",
+      "#cymatics",
+      "#physics",
+      "#satisfying"
+    ],
+    "tags": [
+      "chladni plate",
+      "cymatics",
+      "sand on vibrating plate",
+      "chladni patterns",
+      "sound visualization",
+      "resonance",
+      "physics simulation",
+      "oddly satisfying",
+      "science animation",
+      "satisfying video"
+    ],
+    "video_id": "gqi_spI7eYs",
+    "url": "https://www.youtube.com/watch?v=gqi_spI7eYs",
+    "status": "scheduled",
+    "error": null
   }
 ]
