@@ -281,5 +281,41 @@
     "url": "https://www.youtube.com/watch?v=Tc0Rb-Bp_Sg",
     "status": "scheduled",
     "error": null
+  },
+  {
+    "date": "2026-12-06",
+    "slot": "A",
+    "publish_at": "2026-12-06T11:00:00-05:00",
+    "scene": "galton",
+    "seed": 77655035,
+    "dur": 60,
+    "file": "videos/2026-12-06-A-galton.mp4",
+    "title": "320 random balls, one perfect curve 📈",
+    "description": "Watch a Galton board turn 320 random bounces into a bell curve.\nEach ball goes left or right at every peg by chance, and those coin flips add up: most balls land near the middle, few at the edges — the central limit theorem in action.\nWhere did you think they'd land? 👇\nFollow for daily satisfying physics\n#galtonboard #bellcurve #oddlysatisfying #probability #math",
+    "category_id": "28",
+    "hashtags": [
+      "#galtonboard",
+      "#bellcurve",
+      "#oddlysatisfying",
+      "#probability",
+      "#math"
+    ],
+    "tags": [
+      "galton board",
+      "bell curve",
+      "central limit theorem",
+      "probability",
+      "normal distribution",
+      "oddly satisfying",
+      "physics simulation",
+      "math animation",
+      "satisfying video",
+      "plinko",
+      "statistics"
+    ],
+    "video_id": "v53bvdl0ifA",
+    "url": "https://www.youtube.com/watch?v=v53bvdl0ifA",
+    "status": "scheduled",
+    "error": null
   }
 ]
