@@ -419,5 +419,40 @@
   "url": "https://www.youtube.com/watch?v=dteS9r55YPs",
   "status": "scheduled",
   "error": null
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "B",
+  "publish_at": "2026-12-07T15:30:00-05:00",
+  "scene": "rings",
+  "seed": 63962950,
+  "dur": 20,
+  "file": "videos/2026-12-07-B-rings.mp4",
+  "title": "Can one ball escape 11 rings? 🌀",
+  "description": "One tiny ball trapped inside 11 spinning rings, each with a single gap.\nThe ball only gets out when it hits a ring right where its gap is passing — every ring it escapes shatters, until none are left.\nSound on 🔊 — every bounce plays a note.\nNew satisfying simulation every day\n#ballescape #oddlysatisfying #bouncingball #satisfyingsounds",
+  "category_id": "24",
+  "hashtags": [
+   "#ballescape",
+   "#oddlysatisfying",
+   "#bouncingball",
+   "#satisfyingsounds"
+  ],
+  "tags": [
+   "ball escape",
+   "spinning rings",
+   "bouncing ball",
+   "oddly satisfying",
+   "satisfying video",
+   "physics simulation",
+   "ball escapes rings",
+   "satisfying sounds",
+   "asmr",
+   "mesmerizing",
+   "geometry animation"
+  ],
+  "video_id": "HU3rsMzXJE0",
+  "url": "https://www.youtube.com/watch?v=HU3rsMzXJE0",
+  "status": "scheduled",
+  "error": null
  }
 ]
