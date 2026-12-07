@@ -454,5 +454,40 @@
   "url": "https://www.youtube.com/watch?v=HU3rsMzXJE0",
   "status": "scheduled",
   "error": null
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "C",
+  "publish_at": "2026-12-07T20:30:00-05:00",
+  "scene": "kinetic",
+  "seed": 341400281,
+  "dur": 30,
+  "file": "videos/2026-12-07-C-kinetic.mp4",
+  "title": "Wait for 7 spinning rings to align ✨",
+  "description": "A 3D kinetic sculpture of 7 glowing rings tumbling in every direction, counting down to one perfect moment.\nThe inner ring makes 1 full turn, the next 2, then 3… up to 7, so they all finish a whole number of turns at the same instant and line up as flat circles.\nDid you see it coming? 🔊 Sound on.\n#kineticart #3danimation #oddlysatisfying #mesmerizing",
+  "category_id": "28",
+  "hashtags": [
+   "#kineticart",
+   "#3danimation",
+   "#oddlysatisfying",
+   "#mesmerizing"
+  ],
+  "tags": [
+   "kinetic sculpture",
+   "spinning rings",
+   "3d animation",
+   "rings align",
+   "oddly satisfying",
+   "kinetic art",
+   "satisfying video",
+   "math animation",
+   "mesmerizing",
+   "perfect alignment",
+   "visual asmr"
+  ],
+  "video_id": "n0psEgvJ15w",
+  "url": "https://www.youtube.com/watch?v=n0psEgvJ15w",
+  "status": "scheduled",
+  "error": null
  }
 ]
