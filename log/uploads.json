@@ -385,5 +385,39 @@
   "url": "https://www.youtube.com/watch?v=UDE3e7sQViw",
   "status": "scheduled",
   "error": null
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "A",
+  "publish_at": "2026-12-07T11:00:00-05:00",
+  "scene": "waves",
+  "seed": 356420356,
+  "dur": 30,
+  "file": "videos/2026-12-07-A-waves.mp4",
+  "title": "Ripple tank: watch waves cancel out 🌊",
+  "description": "Wave interference in a virtual ripple tank: one source, then two, then three.\nWhere a crest meets a crest the waves add up (bright); where a crest meets a trough they cancel (dark) — the same interference the double-slit experiment shows with light.\nDid you spot the dark lines moving? 👇\nFollow for daily physics simulations\n#waves #interference #physics #oddlysatisfying",
+  "category_id": "28",
+  "hashtags": [
+   "#waves",
+   "#interference",
+   "#physics",
+   "#oddlysatisfying"
+  ],
+  "tags": [
+   "wave interference",
+   "ripple tank",
+   "physics simulation",
+   "waves",
+   "constructive and destructive interference",
+   "double slit",
+   "oddly satisfying",
+   "science animation",
+   "satisfying video",
+   "mesmerizing"
+  ],
+  "video_id": "dteS9r55YPs",
+  "url": "https://www.youtube.com/watch?v=dteS9r55YPs",
+  "status": "scheduled",
+  "error": null
  }
 ]
