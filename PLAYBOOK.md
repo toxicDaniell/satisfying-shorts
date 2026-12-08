@@ -29,10 +29,24 @@ be clearly different and give the viewer something:
 - made_for_kids false (general audience, not directed at children).
 
 ## Retention rules (the main goal: people watch to the end and rewatch)
-- Duration mix: about 40% 20 s, 45% 30 s, 15% 60 s. Use 60 s only for scenes with a clear build-up and payoff
-  (race, maze, galton, paint, kinetic, double, pendulum). Shorter + fully watched beats longer + abandoned.
-- Prefer scenes with a countdown/goal and a payoff in the last seconds (rps, pi, brachisto, fourier, race, paint, rings, kinetic,
-  pendulum, cradle, fill, bricks, shatter, galton, maze, split, sunflower, chaos). Use calm scenes (lava, sand, pack, orbit, boids) at most once a day.
+- **Channel data (Daniell, 2026-12-08):** competitive and "what happens next?" videos win by far — rps
+  ("Rock vs paper vs scissors: who wins?") had the most engagement; kinetic ("Wait for 7 spinning rings to align")
+  had the fewest views. Viewers want an open question, a contest, suspense and a surprising ending — not a calm
+  "wait for it" motion with a predictable end.
+- **Scene tiers — pick by tier first:**
+  - **Tier 1 — contest / suspense / unknown outcome (the core of the channel):** rps, race, paint, brachisto,
+    rings, bricks, bowl, maze, poly (guess the song), fourier (guess the shape), pi (how many collisions?).
+    **At least 3 of the 4 daily uploads come from Tier 1** (as far as the 8-upload no-repeat rule allows).
+  - **Tier 2 — build-up with a clear reveal or twist:** split, galton, shatter, double, sunflower, chaos, sort,
+    monte, fill, cradle. Use when no Tier 1 scene is free; frame them as a question with a twist ("Will 1 ball
+    really become 1024?", "Which one breaks away first?").
+  - **Tier 3 — passive / predictable (avoid):** kinetic (**do not use**), lava, sand, pack, orbit, boids,
+    particles, spiro, illusion, tumbler, fluid, jelly, domino, ellipse, rays, pendulum, waves, chladni.
+    At most ONE Tier 3 upload every 2 days, and only if nothing from Tier 1/2 is free.
+- Write every Tier 1/2 title and description as an open question or a bet with the viewer: "who wins?", "pick a
+  side", "guess before the end", "which one is fastest?" — the answer comes only at the end (and must be true).
+- Duration mix: about 40% 20 s, 45% 30 s, 15% 60 s. Use 60 s only for contests with a clear build-up and payoff
+  (race, rps, paint, maze, galton). Shorter + fully watched beats longer + abandoned.
 - Videos end with a crossfade into their first frame, so the loop is seamless — write the title so it also works on a
   rewatch ("Wait for the last second…", "Watch it again — did you see…?" only when true).
 - The title + first on-screen caption should pose a question or a goal the viewer wants resolved.
@@ -89,11 +103,10 @@ be clearly different and give the viewer something:
 - brachisto: Johann Bernoulli posed the brachistochrone problem in 1696; the cycloid is the fastest path under gravity because the ball gains speed early.
 - waves: where crests meet crests the waves add (bright), where crests meet troughs they cancel (dark) — the same interference that the double-slit experiment shows with light.
 - chladni: Ernst Chladni (1787) sprinkled sand on vibrating plates; the sand is shaken off moving areas and collects on nodal lines, which change with the frequency.
-Educational scenes get category `28` and should appear at least once a day (they are the strongest originality/value signal for monetization).
+Educational scenes get category `28` and should appear at least once a day (prefer the contest-style ones: brachisto, pi, fourier) (they are the strongest originality/value signal for monetization).
 
 Scene choice: never repeat a key used in the last 8 uploads (see `log/uploads.json`). Prefer variety of look
-(circle scenes vs. boards vs. 3D). Duration: see the retention rules (20 / 30 / 60 s mix). Favor the newest, most dynamic scenes (fluid, paint, cradle, shatter, tumbler, kinetic, race, rings,
-split) a little more often than calm ones (lava, sand, pack), but keep variety.
+(circle scenes vs. boards vs. 3D). Duration: see the retention rules (20 / 30 / 60 s mix). Choose by the scene tiers in the retention rules (Tier 1 contests first; never kinetic).
 
 ## Title (the most important text)
 - 20–45 characters, 4–7 words. Curiosity or a challenge, but it must be true to the video (no misleading hooks).
