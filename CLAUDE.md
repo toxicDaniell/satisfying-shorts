@@ -27,10 +27,15 @@ all YouTube-facing text is English).
 6. **Publish the file:** `git add videos/<file>.mp4 && git commit -m "Add <file>" && git -c push.negotiate=true push`.
    Use the commit SHA for an immutable public URL:
    `https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/<sha>/videos/<file>.mp4`
-7. **Upload** with the Windsor.ai connector: `execute_action` connector `youtube`, account `147441`,
+7. **Upload** with the **Zapier** connector (primary since 2026-12-08; Windsor's trial now allows only 1 upload/day):
+   `execute_zapier_write_action` selected_api `YouTubeV4CLIAPI`, action `upload_video`, tool_name
+   `youtube_upload_video` (connection = default, channel OddlyOrb), params `{video:"<raw URL>", title, description,
+   tags, category_id, made_for_kids:"false", privacy_status:"private", publish_at:"<slot time as ISO 8601 with the New
+   York offset>", default_language:"en", default_audio_language:"en"}` (or `public` without publish_at if the slot is
+   < 20 min away / passed). Video id = `results[0].id`; log `"via":"zapier"`.
+   **Fallback** only if Zapier fails/is missing: Windsor.ai `execute_action` connector `youtube`, account `147441`,
    action `upload_video`, params `{video_url, title, description, tags, category_id, made_for_kids:false,
-   privacy_status:"private", publish_at:"<slot time as ISO 8601 with the New York offset>"}` (or `public` without
-   publish_at if the slot is < 20 min away / passed).
+   privacy_status, publish_at}`; log `"via":"windsor"`.
 8. **Log** the result in `log/uploads.json` (append: date, slot, publish_at, scene key, seed, dur, file, title,
    description, category_id, hashtags, tags, video_id, url, status, error). On a failed upload also set `"retry":"pending"`
    so the next run re-uploads the same file. Also `git rm` video files older than 3 days. Commit and push.
@@ -51,11 +56,11 @@ all YouTube-facing text is English).
    time in Riga time), or what failed and why.
 
 ## Failure handling
-- Windsor/YouTube quota errors ("quota … used up", "upload capacity is used up", "rate-limited"): log status `failed`
+- Zapier/Windsor/YouTube quota errors ("quota … used up", "upload capacity is used up", "rate-limited"): log status `failed`
   with `"retry":"pending"`, report it. Do not loop retries; the next
   scheduled run continues normally.
 - Never upload more than one video per run. Never change or delete videos already on the channel.
-- If the GitHub push is refused or the Windsor connector is missing, report it to Daniell and stop.
+- If the GitHub push is refused or neither the Zapier nor the Windsor connector is available, report it to Daniell and stop.
 
 ## Tech notes
 - Generator: `generator/index.html` (self-contained, deterministic: same scene+seed+duration → same video).
