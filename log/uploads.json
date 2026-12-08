@@ -489,5 +489,39 @@
   "url": "https://www.youtube.com/watch?v=n0psEgvJ15w",
   "status": "scheduled",
   "error": null
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "A",
+  "publish_at": "2026-12-08T11:00:00-05:00",
+  "scene": "cradle",
+  "seed": 334026383,
+  "dur": 30,
+  "file": "videos/2026-12-08-A-cradle.mp4",
+  "title": "Newton's cradle: 1, 2, then 3 balls 🔊",
+  "description": "A Newton's cradle simulation that never loses a beat — wait for the 3-ball swing.\nLift 1 ball and exactly 1 flies out the other side; lift 3 and exactly 3 fly out. Momentum and energy are both conserved, so no other outcome fits.\nSound on 🔊 — how many clicks did you count?\nFollow for daily physics simulations\n#newtonscradle #momentum #physics #oddlysatisfying",
+  "category_id": "28",
+  "hashtags": [
+   "#newtonscradle",
+   "#momentum",
+   "#physics",
+   "#oddlysatisfying"
+  ],
+  "tags": [
+   "newtons cradle",
+   "newton's cradle",
+   "conservation of momentum",
+   "elastic collision",
+   "physics simulation",
+   "oddly satisfying",
+   "satisfying sounds",
+   "asmr",
+   "science animation",
+   "momentum"
+  ],
+  "video_id": "70-3tzqOwuc",
+  "url": "https://www.youtube.com/watch?v=70-3tzqOwuc",
+  "status": "scheduled",
+  "error": null
  }
 ]
