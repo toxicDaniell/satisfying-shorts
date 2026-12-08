@@ -523,5 +523,41 @@
   "url": "https://www.youtube.com/watch?v=70-3tzqOwuc",
   "status": "scheduled",
   "error": null
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "B",
+  "publish_at": "2026-12-08T15:30:00-05:00",
+  "scene": "fourier",
+  "seed": 479655555,
+  "dur": 30,
+  "file": "videos/2026-12-08-B-fourier.mp4",
+  "title": "70 spinning circles hide a shape 👀",
+  "description": "Nothing but circles spinning on circles — can you guess the shape before it's finished?\nThis is a Fourier series: any closed drawing can be built from circles spinning at whole-number speeds — the same math behind JPEG and MP3 compression.\nWhen did you guess it? 👇\n#fourier #mathart #oddlysatisfying #math",
+  "category_id": "28",
+  "hashtags": [
+   "#fourier",
+   "#mathart",
+   "#oddlysatisfying",
+   "#math"
+  ],
+  "tags": [
+   "fourier series",
+   "epicycles",
+   "math animation",
+   "oddly satisfying",
+   "spinning circles",
+   "math art",
+   "fourier transform",
+   "satisfying video",
+   "guess the shape",
+   "mesmerizing"
+  ],
+  "video_id": null,
+  "url": null,
+  "status": "failed",
+  "error": "Windsor: daily YouTube upload limit for this team reached (1 upload a day, 0 remain); resets at midnight Pacific",
+  "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/b2e9ed9d31266970a8d27ee56aa341c1502f5f24/videos/2026-12-08-B-fourier.mp4",
+  "retry": "pending"
  }
 ]
