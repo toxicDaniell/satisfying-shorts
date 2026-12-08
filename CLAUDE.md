@@ -1,7 +1,7 @@
 # satisfying-shorts — automatic YouTube Shorts pipeline
 
 This repo holds the video generator, the render script, the metadata rules and the upload log.
-A scheduled task runs three times a day; each run makes and uploads ONE Short. Owner: Daniell (writes in Russian;
+A scheduled task runs four times a day; each run makes and uploads ONE Short. Owner: Daniell (writes in Russian;
 all YouTube-facing text is English).
 
 ## One run, step by step
@@ -10,10 +10,10 @@ all YouTube-facing text is English).
    commit that added it) with publish_at = THIS run's slot, then sets that entry's `retry` to `"done"` (or keeps
    `"pending"` with the new error if it fails again — after 2 failed runs set it to `"dropped"`) and logs this run as
    a normal entry (`"reupload_of": "<file>"`). Journal + report as usual. Scene rotation counts it as this slot's scene.
-1. **Which slot.** Today's publish slots (America/New_York): **A** 11:00, **B** 15:30, **C** 20:30. This run takes the
+1. **Which slot.** Today's publish slots (America/New_York): **A** 11:00, **B** 15:30, **C** 20:30, **D** 23:30. This run takes the
    EARLIEST of them that has no successful upload in the log yet and is still at least 20 min away. Uploading early
    is better: Windsor's shared daily YouTube upload capacity resets at midnight Pacific (03:00 ET) and runs out later
-   in the day, so the ideal run times are ~03:13, 04:13 and 05:13 ET. If all three of today's slots already have a successful upload (or
+   in the day, so the runs are at ~03:13, 04:13, 05:13 and 06:13 ET. If all four of today's slots already have a successful upload (or
    none is ≥ 20 min away), stop (nothing to do).
 2. **Pick a scene** per `PLAYBOOK.md` (not among the last 8 keys in the log; follow the retention and
    monetization rules there). Pick a new random seed (any int < 2^31) and a duration of 20, 30 or 60 per the playbook mix.

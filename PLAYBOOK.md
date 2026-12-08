@@ -3,7 +3,7 @@
 Audience: US / UK / Canada / Australia. Everything public-facing is in **English**.
 Channel niche: oddly satisfying physics & math simulations with sound.
 
-## Schedule (3 per day, 4.5–5 h apart, US + Canada)
+## Schedule (4 per day since 2026-12-09, 3–5 h apart, US + Canada)
 Times are **America/New_York** (Eastern covers Toronto/Montreal; the West Coast and Vancouver are 3 h earlier).
 Build publish_at from the zone so daylight saving is handled.
 | Slot | Publish at (ET) | Pacific | Riga (winter) | Why |
@@ -11,7 +11,8 @@ Build publish_at from the zone so daylight saving is handled.
 | A | 11:00 | 08:00 | 18:00 | Late-morning scroll in the East, commute/breakfast in the West; gets seeded before the lunch peak |
 | B | 15:30 | 12:30 | 22:30 | After school/work in the East, lunch in the West (Shorts midday window ≈12–3 PM) |
 | C | 20:30 | 17:30 | 03:30 | Evening peak in the East (≈7–9 PM), after-work in the West |
-Never publish two videos closer than 4 h. Friday and Sunday get the strongest scenes of the week.
+| D | 23:30 | 20:30 | 06:30 (next day) | Prime time on the West Coast / Vancouver (≈8–9 PM PT), late-night scroll in the East |
+Never publish two videos closer than 3 h. Friday and Sunday get the strongest scenes of the week.
 
 ## Monetization & policy guardrails (YouTube Partner Program — "inauthentic content")
 YouTube does not monetize content that looks template-made with little variation or mass-produced. Every upload must
