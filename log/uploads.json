@@ -671,5 +671,40 @@
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/5e74ae64f08b058d17d140e9e8c2c6d7a5f054a9/videos/2026-12-09-A-pi.mp4",
     "error": null,
     "via": "zapier"
+  },
+  {
+    "date": "2026-12-09",
+    "slot": "B",
+    "publish_at": "2026-12-09T15:30:00-05:00",
+    "scene": "paint",
+    "seed": 1920575362,
+    "dur": 30,
+    "file": "videos/2026-12-09-B-paint.mp4",
+    "title": "5 colors paint the box: who wins? 🎨",
+    "description": "Five bouncing balls fight over one square: pick your color before the race starts.\nEvery ball leaves a paint trail that covers the others, so the lead keeps switching until the very last second.\nWhich color did you pick? 👇\nFresh simulation every day\n#pickacolor #colorbattle #oddlysatisfying #simulation",
+    "category_id": "24",
+    "hashtags": [
+      "#pickacolor",
+      "#colorbattle",
+      "#oddlysatisfying",
+      "#simulation"
+    ],
+    "tags": [
+      "color battle",
+      "pick a color",
+      "paint simulation",
+      "which color wins",
+      "bouncing balls",
+      "oddly satisfying",
+      "satisfying video",
+      "physics simulation",
+      "color race",
+      "asmr"
+    ],
+    "video_id": "kxhQjH9fBjg",
+    "url": "https://www.youtube.com/shorts/kxhQjH9fBjg",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier"
   }
 ]
