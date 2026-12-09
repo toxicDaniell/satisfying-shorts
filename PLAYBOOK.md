@@ -39,13 +39,16 @@ be clearly different and give the viewer something:
   | 38 | rps | elements / rock-paper-scissors battle in a shrinking arena (the channel's best format) |
   | 39 | elim | balls / country flags inside a spinning ring with a gap — fall out = OUT, last one inside wins |
   | 40 | battle | balls / country flags with HP bars smash into each other — knockouts, last one standing wins |
+  | 41 | sumo | balls / flags charge each other on a shrinking round platform — pushed off = OUT, last one on wins |
+  | 42 | agar | "eat or be eaten": cells eat food and grow; a bigger cell eats a smaller one; last / biggest wins |
+  | 43 | soccer | ball football: two teams (2 flags or 2 colors, 2 players each) and a ⚽; live score; next goal wins if tied late; can end in a draw |
+  | 44 | cup | 8-team knockout tournament: quarterfinals → semis → final, 1v1 HP duels, bracket on screen, champion at the end |
   | 13 | race | marble race (colors or country flags) down an obstacle course, winner crowned at the finish |
   | 26 | paint | territory war: colors or countries paint the arena, live %, lead changes, winner at the end |
-  | 35 | brachisto | race of 4 ramps — which path is fastest? (contest + educational) |
-  No other scene keys may be uploaded. **Scene-repeat rule for contests: never the same key twice in a row and
-  at most 2 uploads of one key in the last 6** (this replaces the 8-upload rule — there are only 6 contest scenes).
-  Seeds are always new, so every video is different (teams, countries, arena, layout, outcome).
-- **Country flags:** race, paint, elim and battle randomly use country flags (🇺🇸 🇨🇦 and other countries) instead of
+  No other scene keys may be uploaded (math / calm / educational scenes are retired). **Repeat rule: never the same
+  key twice in a row, and at most 1 upload of one key in the last 5.** Seeds are always new, so every video is
+  different (teams, countries, arena, outcome).
+- **Country flags:** race, paint, elim, battle, sumo, agar, soccer and cup randomly use country flags (🇺🇸 🇨🇦 and other countries) instead of
   colors — about half of the time (decided by the seed). Viewers get involved when it feels like their country is
   competing. In titles/descriptions name the real countries that are in the video (render JSON `stat0` / preview
   frames) and the real winner only when it is shown; for flag videos prefer hooks like "Which country survives?",
@@ -102,6 +105,10 @@ be clearly different and give the viewer something:
 | 37 | chladni | Sand on a vibrating plate gathers on the nodal lines (where the plate does not move); each mode draws a new Chladni pattern |
 | 38 | rps | Elements battle: water vs grass vs fire (or rock vs paper vs scissors) in a shrinking arena; on contact the winner converts the loser; live counts, lead changes, winner at the end (pick a side) |
 | 39 | elim | Balls or country-flag balls bounce inside a spinning ring with a gap; whoever falls out through the gap is OUT (crossed out in the tray below); the last one inside wins |
+| 41 | sumo | 7–10 balls or country-flag balls charge each other on a round platform that shrinks; whoever is pushed off the edge is OUT; the last one on the platform wins |
+| 42 | agar | 7–10 cells (colors or flags) eat food dots and grow; a clearly bigger cell swallows a smaller one; eaten = OUT; the last (or biggest at the end) wins |
+| 43 | soccer | 2 teams × 2 players (flags or colors) and a soccer ball on a vertical pitch; goals are scored by pushing the ball into the other goal; live score; if tied near the end "next goal wins", otherwise it can end in a draw |
+| 44 | cup | 8 teams (flags or colors) in a knockout bracket; each match is a 1v1 HP duel in the arena; winners advance on the bracket (QF → SF → final); the champion gets the cup |
 | 40 | battle | 5–8 balls or country-flag balls with HP bars bounce and collide; each hit takes HP (damage numbers pop up, crits in yellow); 0 HP = knocked out; the last one standing wins |
 
 ### Facts for descriptions (educational scenes) — use these, stay accurate
@@ -182,6 +189,10 @@ Structure (keep it short — 3 to 6 lines, ≤ 400 characters before hashtags):
   - rps: #rockpaperscissors #pickaside #simulation #battle (water/grass/fire theme: #elements #whowins)
   - elim: #lastoneinside #ballescape #whowins #pickaside (flags: #countryballs #countries #flags)
   - battle: #ballbattle #battle #lastmanstanding #whowins (flags: #countryballs #countries #flags)
+  - sumo: #sumo #pushout #lastoneon #whowins
+  - agar: #eatoreaten #agario #biggestwins #whowins
+  - soccer: #football #soccer #ballfootball #whowins (flags: #countries #flags #worldcup)
+  - cup: #tournament #knockout #worldcup #whowins (flags: #countryballs #countries #flags)
   - race/paint with flags: add #countries #flags #countryballs instead of #pickacolor
 
 ## Tags (API "tags" field)

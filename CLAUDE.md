@@ -15,8 +15,8 @@ all YouTube-facing text is English).
    is better: Windsor's shared daily YouTube upload capacity resets at midnight Pacific (03:00 ET) and runs out later
    in the day, so the runs are at ~03:13, 04:13, 05:13 and 06:13 ET. If all four of today's slots already have a successful upload (or
    none is ≥ 20 min away), stop (nothing to do).
-2. **Pick a scene** per `PLAYBOOK.md`: CONTEST scenes only (rps, elim, battle, race, paint, brachisto), never the
-   same key twice in a row, at most 2 of one key in the last 6 uploads; follow the retention and monetization rules there. Pick a new random seed (any int < 2^31) and a duration of 20, 30 or 60 per the playbook mix.
+2. **Pick a scene** per `PLAYBOOK.md`: CONTEST scenes only (rps, elim, battle, sumo, agar, soccer, cup, race, paint),
+   never the same key twice in a row, at most 1 of one key in the last 5 uploads; follow the retention and monetization rules there. Pick a new random seed (any int < 2^31) and a duration of 20, 30 or 60 per the playbook mix.
 3. **Render:** `python3 render.py --scene N --dur D --seed S --out videos/YYYY-MM-DD-<slot>-<key>.mp4`
    (takes 2–12 min — give the command a 15-minute timeout, or run it in the background and wait for it). It prints JSON with the on-screen captions (hook/mid/end) — the title and description must fit
    what is on screen. If it fails, retry once with another seed, then another scene.
@@ -64,7 +64,7 @@ all YouTube-facing text is English).
 
 ## Tech notes
 - Generator: `generator/index.html` (self-contained, deterministic: same scene+seed+duration → same video).
-  Scenes 0–40, see the catalog in `PLAYBOOK.md` (only the contest scenes are uploaded).
+  Scenes 0–44, see the catalog in `PLAYBOOK.md` (only the contest scenes are uploaded).
 - `render.py` needs Python Playwright with the `chrome` channel and ffmpeg (both present in the cloud workspace).
 - Output: 1440×2560 (YouTube serves higher-quality streams for 1440p uploads), 60 fps, H.264 High (CRF 18,
   max 12 Mbps) + AAC 192k, faststart; must stay < 95 MB.
