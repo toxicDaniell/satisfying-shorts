@@ -29,24 +29,32 @@ be clearly different and give the viewer something:
 - made_for_kids false (general audience, not directed at children).
 
 ## Retention rules (the main goal: people watch to the end and rewatch)
-- **Channel data (Daniell, 2026-12-08):** competitive and "what happens next?" videos win by far — rps
-  ("Rock vs paper vs scissors: who wins?") had the most engagement; kinetic ("Wait for 7 spinning rings to align")
-  had the fewest views. Viewers want an open question, a contest, suspense and a surprising ending — not a calm
-  "wait for it" motion with a predictable end.
-- **Scene tiers — pick by tier first:**
-  - **Tier 1 — contest / suspense / unknown outcome (the core of the channel):** rps, race, paint, brachisto,
-    rings, bricks, bowl, maze, poly (guess the song), fourier (guess the shape), pi (how many collisions?).
-    **At least 3 of the 4 daily uploads come from Tier 1** (as far as the 8-upload no-repeat rule allows).
-  - **Tier 2 — build-up with a clear reveal or twist:** split, galton, shatter, double, sunflower, chaos, sort,
-    monte, fill, cradle. Use when no Tier 1 scene is free; frame them as a question with a twist ("Will 1 ball
-    really become 1024?", "Which one breaks away first?").
-  - **Tier 3 — passive / predictable (avoid):** kinetic (**do not use**), lava, sand, pack, orbit, boids,
-    particles, spiro, illusion, tumbler, fluid, jelly, domino, ellipse, rays, pendulum, waves, chladni.
-    At most ONE Tier 3 upload every 2 days, and only if nothing from Tier 1/2 is free.
-- Write every Tier 1/2 title and description as an open question or a bet with the viewer: "who wins?", "pick a
-  side", "guess before the end", "which one is fastest?" — the answer comes only at the end (and must be true).
-- Duration mix: about 40% 20 s, 45% 30 s, 15% 60 s. Use 60 s only for contests with a clear build-up and payoff
-  (race, rps, paint, maze, galton). Shorter + fully watched beats longer + abandoned.
+- **CONTESTS ONLY (Daniell, 2026-12-10).** Channel data: "Rock vs paper vs scissors: who wins?" is by far the best
+  video; calm / "wait for it" videos (kinetic, waves, cradle…) get almost no views. From now on EVERY upload is a
+  contest where the viewer picks a side and does not know who wins until the end — lead changes, eliminations,
+  surprising comebacks. Fast and dynamic from the first second.
+- **Allowed scenes (rotate between ALL of them, keyed by `key`):**
+  | scene # | key | contest |
+  |---|---|---|
+  | 38 | rps | elements / rock-paper-scissors battle in a shrinking arena (the channel's best format) |
+  | 39 | elim | balls / country flags inside a spinning ring with a gap — fall out = OUT, last one inside wins |
+  | 40 | battle | balls / country flags with HP bars smash into each other — knockouts, last one standing wins |
+  | 13 | race | marble race (colors or country flags) down an obstacle course, winner crowned at the finish |
+  | 26 | paint | territory war: colors or countries paint the arena, live %, lead changes, winner at the end |
+  | 35 | brachisto | race of 4 ramps — which path is fastest? (contest + educational) |
+  No other scene keys may be uploaded. **Scene-repeat rule for contests: never the same key twice in a row and
+  at most 2 uploads of one key in the last 6** (this replaces the 8-upload rule — there are only 6 contest scenes).
+  Seeds are always new, so every video is different (teams, countries, arena, layout, outcome).
+- **Country flags:** race, paint, elim and battle randomly use country flags (🇺🇸 🇨🇦 and other countries) instead of
+  colors — about half of the time (decided by the seed). Viewers get involved when it feels like their country is
+  competing. In titles/descriptions name the real countries that are in the video (render JSON `stat0` / preview
+  frames) and the real winner only when it is shown; for flag videos prefer hooks like "Which country survives?",
+  "Pick your country 👇". Never make political statements; it is a random simulation — say so if needed
+  ("random physics, every run is different").
+- Write every title and description as an open question or a bet with the viewer: "who wins?", "pick a side",
+  "which country survives?", "guess before the end" — the answer comes only at the end (and must be true).
+- Duration mix: about 40% 20 s, 45% 30 s, 15% 60 s. Prefer 20–30 s (fast = fewer swipes); use 60 s
+  rarely (about 1 in 8) and only for rps, race or battle. Shorter + fully watched beats longer + abandoned.
 - Videos end with a crossfade into their first frame, so the loop is seamless — write the title so it also works on a
   rewatch ("Wait for the last second…", "Watch it again — did you see…?" only when true).
 - The title + first on-screen caption should pose a question or a goal the viewer wants resolved.
@@ -93,6 +101,8 @@ be clearly different and give the viewer something:
 | 36 | waves | Ripple tank: 1, then 2, then 3 wave sources — bright where waves add up, dark where they cancel (interference) |
 | 37 | chladni | Sand on a vibrating plate gathers on the nodal lines (where the plate does not move); each mode draws a new Chladni pattern |
 | 38 | rps | Elements battle: water vs grass vs fire (or rock vs paper vs scissors) in a shrinking arena; on contact the winner converts the loser; live counts, lead changes, winner at the end (pick a side) |
+| 39 | elim | Balls or country-flag balls bounce inside a spinning ring with a gap; whoever falls out through the gap is OUT (crossed out in the tray below); the last one inside wins |
+| 40 | battle | 5–8 balls or country-flag balls with HP bars bounce and collide; each hit takes HP (damage numbers pop up, crits in yellow); 0 HP = knocked out; the last one standing wins |
 
 ### Facts for descriptions (educational scenes) — use these, stay accurate
 - pi: the count of collisions equals the first digits of π when the mass ratio is a power of 100 (Galperin, 2003); energy and momentum conservation turn the motion into a circle in velocity space.
@@ -103,10 +113,10 @@ be clearly different and give the viewer something:
 - brachisto: Johann Bernoulli posed the brachistochrone problem in 1696; the cycloid is the fastest path under gravity because the ball gains speed early.
 - waves: where crests meet crests the waves add (bright), where crests meet troughs they cancel (dark) — the same interference that the double-slit experiment shows with light.
 - chladni: Ernst Chladni (1787) sprinkled sand on vibrating plates; the sand is shaken off moving areas and collects on nodal lines, which change with the frequency.
-Educational scenes get category `28` and should appear at least once a day (prefer the contest-style ones: brachisto, pi, fourier) (they are the strongest originality/value signal for monetization).
+Educational value is not required any more for scene choice (contests only); brachisto keeps its fact line (they are the strongest originality/value signal for monetization).
 
-Scene choice: never repeat a key used in the last 8 uploads (see `log/uploads.json`). Prefer variety of look
-(circle scenes vs. boards vs. 3D). Duration: see the retention rules (20 / 30 / 60 s mix). Choose by the scene tiers in the retention rules (Tier 1 contests first; never kinetic).
+Scene choice: contest scenes only, with the contest repeat rule above (see `log/uploads.json`). Prefer variety of look
+(circle scenes vs. boards vs. 3D). Duration: see the retention rules (20 / 30 / 60 s mix). Choose ONLY from the contest scenes listed in the retention rules.
 
 ## Title (the most important text)
 - 20–45 characters, 4–7 words. Curiosity or a challenge, but it must be true to the video (no misleading hooks).
@@ -170,6 +180,9 @@ Structure (keep it short — 3 to 6 lines, ≤ 400 characters before hashtags):
   - waves: #waves #interference #physics #science
   - chladni: #chladni #cymatics #sound #physics
   - rps: #rockpaperscissors #pickaside #simulation #battle (water/grass/fire theme: #elements #whowins)
+  - elim: #lastoneinside #ballescape #whowins #pickaside (flags: #countryballs #countries #flags)
+  - battle: #ballbattle #battle #lastmanstanding #whowins (flags: #countryballs #countries #flags)
+  - race/paint with flags: add #countries #flags #countryballs instead of #pickacolor
 
 ## Tags (API "tags" field)
 8–12 tags, lowercase, natural phrases, mix specific and broad, e.g. `["galton board","bell curve","probability",
