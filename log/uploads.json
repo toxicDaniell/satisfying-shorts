@@ -741,5 +741,40 @@
     "status": "scheduled",
     "error": null,
     "via": "zapier"
+  },
+  {
+    "date": "2026-12-09",
+    "slot": "D",
+    "publish_at": "2026-12-09T23:30:00-05:00",
+    "scene": "bricks",
+    "seed": 381213693,
+    "dur": 20,
+    "file": "videos/2026-12-09-D-bricks.mp4",
+    "title": "Can the balls clear 160 blocks? 🧱",
+    "description": "Brick breaker simulation: a wall of 160 glowing blocks vs a swarm of bouncing balls that keeps growing.\nEach ball bounces off the walls at the same angle it hits them, so the swarm keeps chipping away until the very last block falls.\nGuess the second the last block breaks 👇\nA new physics simulation every day\n#brickbreaker #ballvsblocks #satisfying #physics",
+    "category_id": "24",
+    "hashtags": [
+      "#brickbreaker",
+      "#ballvsblocks",
+      "#satisfying",
+      "#physics"
+    ],
+    "tags": [
+      "brick breaker",
+      "ball vs blocks",
+      "breakout game",
+      "bouncing balls",
+      "oddly satisfying",
+      "physics simulation",
+      "satisfying video",
+      "block breaking",
+      "asmr",
+      "satisfying sounds"
+    ],
+    "video_id": "Py9uj_tBbkg",
+    "url": "https://www.youtube.com/shorts/Py9uj_tBbkg",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier"
   }
 ]
