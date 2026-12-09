@@ -43,11 +43,14 @@ be clearly different and give the viewer something:
   | 42 | agar | "eat or be eaten": cells eat food and grow; a bigger cell eats a smaller one; last / biggest wins |
   | 43 | soccer | ball football: two teams (2 flags or 2 colors, 2 players each) and a ⚽; live score; next goal wins if tied late; can end in a draw |
   | 44 | cup | 8-team knockout tournament: quarterfinals → semis → final, 1v1 HP duels, bracket on screen, champion at the end |
+  | 45 | pongwar | "N colors in a box": 2–5 colors/countries own squares; each ball flips the squares it hits; at ~60% the last-place team gets 3 balls (comeback twist); most squares at the end wins |
   | 13 | race | marble race (colors or country flags) down an obstacle course, winner crowned at the finish |
   | 26 | paint | territory war: colors or countries paint the arena, live %, lead changes, winner at the end |
   No other scene keys may be uploaded (math / calm / educational scenes are retired). **Repeat rule: never the same
   key twice in a row, and at most 1 upload of one key in the last 5.** Seeds are always new, so every video is
   different (teams, countries, arena, outcome).
+- **Endings must surprise:** lead changes and comebacks are built into the scenes (pongwar comeback balls, rps underdog
+  boost, paint/elim/battle late swings). Titles may tease it truthfully ("It’s not over until the last second").
 - **Country flags:** race, paint, elim, battle, sumo, agar, soccer and cup randomly use country flags (🇺🇸 🇨🇦 and other countries) instead of
   colors — about half of the time (decided by the seed). Viewers get involved when it feels like their country is
   competing. In titles/descriptions name the real countries that are in the video (render JSON `stat0` / preview
@@ -105,6 +108,7 @@ be clearly different and give the viewer something:
 | 37 | chladni | Sand on a vibrating plate gathers on the nodal lines (where the plate does not move); each mode draws a new Chladni pattern |
 | 38 | rps | Elements battle: water vs grass vs fire (or rock vs paper vs scissors) in a shrinking arena; on contact the winner converts the loser; live counts, lead changes, winner at the end (pick a side) |
 | 39 | elim | Balls or country-flag balls bounce inside a spinning ring with a gap; whoever falls out through the gap is OUT (crossed out in the tray below); the last one inside wins |
+| 45 | pongwar | 2–5 teams (colors or flags) each own part of a square grid; each team's ball bounces off and flips every square of another team it hits; live % bar; at ~60% of the video the last-place team gets 2 extra balls ("comeback time"); the team with the most squares at the end wins |
 | 41 | sumo | 7–10 balls or country-flag balls charge each other on a round platform that shrinks; whoever is pushed off the edge is OUT; the last one on the platform wins |
 | 42 | agar | 7–10 cells (colors or flags) eat food dots and grow; a clearly bigger cell swallows a smaller one; eaten = OUT; the last (or biggest at the end) wins |
 | 43 | soccer | 2 teams × 2 players (flags or colors) and a soccer ball on a vertical pitch; goals are scored by pushing the ball into the other goal; live score; if tied near the end "next goal wins", otherwise it can end in a draw |
@@ -189,6 +193,7 @@ Structure (keep it short — 3 to 6 lines, ≤ 400 characters before hashtags):
   - rps: #rockpaperscissors #pickaside #simulation #battle (water/grass/fire theme: #elements #whowins)
   - elim: #lastoneinside #ballescape #whowins #pickaside (flags: #countryballs #countries #flags)
   - battle: #ballbattle #battle #lastmanstanding #whowins (flags: #countryballs #countries #flags)
+  - pongwar: #pongwars #colorbattle #whowins #pickacolor (flags: #countries #flags)
   - sumo: #sumo #pushout #lastoneon #whowins
   - agar: #eatoreaten #agario #biggestwins #whowins
   - soccer: #football #soccer #ballfootball #whowins (flags: #countries #flags #worldcup)
