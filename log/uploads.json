@@ -885,5 +885,43 @@
     "status": "scheduled",
     "error": null,
     "via": "zapier"
+  },
+  {
+    "date": "2026-12-10",
+    "slot": "D",
+    "publish_at": "2026-12-10T23:30:00-05:00",
+    "scene": 45,
+    "key": "pongwar",
+    "seed": 460400387,
+    "dur": 20,
+    "file": "videos/2026-12-10-D-pongwar.mp4",
+    "title": "USA, Canada, Mexico or Brazil? Pick one 👇",
+    "description": "Pong wars with 4 countries in one box: who owns the most squares when time runs out?\nEach flag ball flips every square of another team it hits. All four start at 25%, and near the end the last-place team gets 3 extra balls — comeback time. Random physics, every run is different.\nWhich country did you pick? 👇\n#pongwars #countries #whowins #flags",
+    "category_id": "24",
+    "hashtags": [
+      "#pongwars",
+      "#countries",
+      "#whowins",
+      "#flags"
+    ],
+    "tags": [
+      "pong wars",
+      "country flags",
+      "which country wins",
+      "usa vs canada",
+      "usa canada mexico brazil",
+      "flag battle",
+      "pick a side",
+      "physics simulation",
+      "oddly satisfying",
+      "color battle",
+      "simulation"
+    ],
+    "video_id": "QE5mWxiq5fY",
+    "url": "https://www.youtube.com/shorts/QE5mWxiq5fY",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/467ebebb5f975c85ea47064a2583e5143e768d76/videos/2026-12-10-D-pongwar.mp4"
   }
 ]
