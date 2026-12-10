@@ -3200,7 +3200,11 @@ function sRPS(r,T,P){
     if(a.t!==b.t&&a.cd<=0&&b.cd<=0&&(()=>{const w0=beats[a.t]===b.t?a:b,l0=w0===a?b:a,prot=t<T*.78&&cnt[l0.t]<(cnt[0]+cnt[1]+cnt[2])*.22?.88:0,pc=.45+.55*clamp(t/(T*.8));if(r()<(1-prot)*pc)return true;a.cd=b.cd=.25;return false})()){const w=beats[a.t]===b.t?a:b,l2=w===a?b:a;cnt[l2.t]--;cnt[w.t]++;l2.t=w.t;l2.f=1;l2.cd=.5;w.cd=.12;conv++;snd(w.t*4+(conv%4),(l2.x-CX)/400,.45)}
     else{const nx=dx/d,ny=dy/d,o=(2*br-d)/2;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;if(a.t!==b.t){const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){a.vx+=rv*nx;a.vy+=rv*ny;b.vx-=rv*nx;b.vy-=rv*ny}}}}}}
   for(let k=0;k<3;k++)if(!elim[k]&&cnt[k]===0){elim[k]=true;S.kick(.03,.4);snd(0,0,.6);snd(5,0,.5,.06)}
-  const alive=cnt.filter(c=>c>0).length;if(!winner&&(alive===1||t>=T-2.2)){winner=cnt.indexOf(Math.max(...cnt));S.kick(.05,.5);snd(0,0,.8);snd(4,0,.6,.06);snd(7,0,.6,.12);snd(12,0,.5,.18)}
+  if(winner===null&&t>=T-3.8){const al=[0,1,2].filter(k=>cnt[k]>0);if(al.length>1){
+    const v=al.length===3?al.reduce((a,b)=>cnt[b]<cnt[a]?b:a):(beats[al[0]]===al[1]?al[1]:al[0]),pred=[0,1,2].find(k=>beats[k]===v);
+    const need=al.length===3?cnt[v]+Math.min(...al.filter(k=>k!==v).map(k=>cnt[k]))+cnt[v]:cnt[v],fl=Math.max(1,(T-2.4-t)*60),n=Math.max(1,Math.ceil(need/fl));
+    const vs=U.filter(u=>u.t===v);for(let q=0;q<n&&q<vs.length;q++){const u=vs[Math.floor(r()*vs.length)];if(u.t!==v)continue;cnt[v]--;cnt[pred]++;u.t=pred;u.f=1;u.cd=.3;conv++;if(q===0)snd(pred*4+(conv%4),(u.x-CX)/400,.4)}}}
+  const alive=cnt.filter(c=>c>0).length;if(winner===null&&alive===1){winner=cnt.indexOf(Math.max(...cnt));S.kick(.05,.5);snd(0,0,.8);snd(4,0,.6,.06);snd(7,0,.6,.12);snd(12,0,.5,.18)}
  };
  S.draw=(g,t)=>{const s=scale(t),ac=P.col(.35);g.save();g.lineJoin='round';g.beginPath();
   if(!ns)g.arc(CX,cy,R0*s,0,TAU);else for(let k=0;k<=ns;k++){const f=rot0+k*TAU/ns,Rv=R0*s;g.lineTo(CX+Math.cos(f)*Rv,cy+Math.sin(f)*Rv)}
@@ -3432,12 +3436,19 @@ function sSoccer(r,T,P){
  const flags=r()<.65,team=pickTeams(r,2,flags,true),sp=team.map(t=>teamSprite(t,128)),PW=860,PH=1020,px0=CX-PW/2,py0=575,GW=400,parts=[];
  const ballS=(()=>{const c=mk(96,96),g=c.getContext('2d');g.font='84px "Noto Color Emoji","Apple Color Emoji",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('⚽',48,53);return c})();
  const goalY=k=>k===0?py0:py0+PH; // team 0 defends top, attacks bottom
- const score=[0,0];let ball,pl,celebrate=0,lastGoal=null,winner=null,fin=false,golden=false;
+ const score=[0,0];let ball,pl,celebrate=0,lastGoal=null,winner=null,fin=false,golden=false,pen=null;
  const reset=kick=>{ball={x:CX,y:py0+PH/2,vx:(r()-.5)*300,vy:(kick===0?1:kick===1?-1:(r()<.5?1:-1))*200,r:30,m:.5};
   pl=[];for(let k=0;k<2;k++)for(let j=0;j<2;j++){const sgn=k===0?-1:1;pl.push({x:CX+(j?-160:160),y:py0+PH/2+sgn*(j?380:200),vx:0,vy:0,r:46,i:k,role:j,f:0})}};
  reset(-1);
  S.step=(dt,t,snd)=>{
   if(celebrate>0){celebrate-=dt;stepParts(parts,dt,600);if(celebrate<=0&&!fin)reset(lastGoal===0?1:0);return}
+  if(!fin&&!pen&&t>=T-3.6&&score[0]===score[1]){const k=r()<.5?0:1,gy=goalY(1-k),sg=k===0?-1:1;pen={k,t};golden=true;
+   ball.x=CX;ball.y=gy+sg*230;ball.vx=0;ball.vy=0;pl.forEach((p,j)=>{p.x=j%2?px0+70:px0+PW-70;p.y=py0+PH/2+(j<2?-120:120);p.vx=p.vy=0});
+   const keeper=pl.find(p=>p.i!==k&&p.role===1);keeper.x=CX+(r()<.5?-1:1)*150;keeper.y=gy-sg*60;S.kick(.03,.3);snd(7,0,.6)}
+  if(pen){const dtp=t-pen.t;if(dtp>.7&&!pen.shot){pen.shot=true;const gy=goalY(1-pen.k),keeper=pl.find(p=>p.i!==pen.k&&p.role===1),tx=keeper.x<CX?CX+GW*.3:CX-GW*.3;const a=Math.atan2(gy-ball.y,tx-ball.x);ball.vx=Math.cos(a)*1700;ball.vy=Math.sin(a)*1700;snd(3,0,.7)}
+   if(pen.shot){ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;const gy=goalY(1-pen.k);if(pen.k===0?ball.y>gy+ball.r:ball.y<gy-ball.r){score[pen.k]++;lastGoal=pen.k;S.tGoal=t;fin=true;winner=team[pen.k];celebrate=99;fanfare(S,snd);
+     burst(parts,ball.x,gy,team[pen.k].c,120,r,900,1.1);burst(parts,ball.x,gy,[255,255,255],40,r,700,.8)}}
+   stepParts(parts,dt,600);return}
   const late=t>T*.55,boost=[1,1];if(golden||(late&&score[0]!==score[1])){const lo=score[0]<score[1]?0:1;boost[lo]=golden?1:1.12}
   const sub=4,h=dt/sub,hits=[];
   for(let s=0;s<sub;s++){
@@ -3476,7 +3487,7 @@ function sSoccer(r,T,P){
   if(winner){g.font='80px "Noto Color Emoji","Apple Color Emoji",sans-serif';g.fillText('👑',winner===team[0]?CX-255:CX+255,y-80)}
   g.restore()};
  S.stat=t=>{const nm=`${team[0].n} vs ${team[1].n}`;if(winner)return[`${winner.n} WINS ${score[0]}–${score[1]} 🏆`,nm,winner.c];if(fin)return[`DRAW ${score[0]}–${score[1]} 🤝`,nm];
-  if(S.tGoal!==undefined&&t-S.tGoal<1.4)return[`GOAL! ${team[lastGoal].n} ⚽`,`${score[0]} – ${score[1]}`,team[lastGoal].c];if(golden)return['NEXT GOAL WINS!',nm];return[nm,'pick your team 👇']};
+  if(pen&&!fin)return[`PENALTY! ${team[pen.k].n} SHOOTS`,`${score[0]} – ${score[1]}`,team[pen.k].c];if(S.tGoal!==undefined&&t-S.tGoal<1.4)return[`GOAL! ${team[lastGoal].n} ⚽`,`${score[0]} – ${score[1]}`,team[lastGoal].c];if(golden)return['NEXT GOAL WINS!',nm];return[nm,'pick your team 👇']};
  S.cap={hook:pick(r,[`${team[0].n} vs ${team[1].n} — who wins? 👇`,'Pick your team 👇','Ball football! Who scores more? 👇']),mid:pick(r,['Who’s winning? 👀','It’s getting close…','Comeback? 👀']),
   end:()=>winner?`${winner.n} WINS! 🏆`:`DRAW! 🤝`};
  return S;
@@ -3588,9 +3599,9 @@ function makeScene(seed,T,type){
  const r=rng(seed),P=palette(r),S=SCENES[type](r,T,P);
  S.T=T;S.P=P;S.seed=seed;S.type=type;S.root=S.root||pick(r,[196,220,233.08,261.63,293.66]);
  const SC=pick(r,SCALES);if(!S.freq)S.freq=i=>{const o=Math.floor(i/5),k=((i%5)+5)%5;return S.root*Math.pow(2,(12*o+SC[k])/12)};
- const f0=S.freq;S.freq=i=>{let f=f0(i);while(f<250)f*=2;while(f>1700)f/=2;return f};
+ const f0=S.freq;S.freq=i=>{let f=f0(i);while(f<320)f*=2;while(f>1150)f/=2;return f};
  if(!S.melody&&!S.timFixed)S.tim=pick(r,['bell','glass','kalimba','musicbox','soft','bell']);S.kick=(p,sh=0)=>{S._punch=Math.max(S._punch||0,p);S._shake=Math.max(S._shake||0,sh)};
- const BL={fill:.3,bowl:.25,sand:.2,pack:.3,maze:.3,sort:.35,bricks:.35,galton:.4,domino:.35,race:.3};S.bloom=S.bloom??BL[S.key]??.55;S.echo=.28+r()*.16;S.minGap=S.minGap??.05;
+ const BL={fill:.3,bowl:.25,sand:.2,pack:.3,maze:.3,sort:.35,bricks:.35,galton:.4,domino:.35,race:.3};S.bloom=S.bloom??BL[S.key]??.55;S.echo=.28+r()*.16;S.minGap=Math.max(S.minGap??.05,.075);S.maxPer=Math.min(S.maxPer||2,2);if(S.timFixed)S.tim=pick(r,['drop','soft','drop','marimba','kalimba']);
  S.accent=P.col(.35);
  const bg=mk(W,H),g=bg.getContext('2d'),bs=pick(r,['glow','duo','dots','stars','glow','duo']);g.fillStyle='#060709';g.fillRect(0,0,W,H);
  if(bs==='duo'){const lg2=g.createLinearGradient(0,0,0,H);lg2.addColorStop(0,rgba(S.accent.map(v=>v*.16)));lg2.addColorStop(.55,'#060709');lg2.addColorStop(1,rgba(P.col(.9).map(v=>v*.1)));g.fillStyle=lg2;g.fillRect(0,0,W,H)}
@@ -3635,23 +3646,23 @@ function stepFrame(S,i,out){
 
 /* ---------------- AUDIO ---------------- */
 function buildAudio(ctx,S){
- const master=ctx.createGain(),comp=ctx.createDynamicsCompressor();master.gain.value=.9;
- comp.threshold.value=-20;comp.knee.value=12;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.3;
- master.connect(comp);comp.connect(ctx.destination);
- const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;lp.Q.value=.3;
- const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=170;lp.connect(hp);
- const dry=ctx.createGain();dry.gain.value=.62;hp.connect(dry);dry.connect(master);
+ const master=ctx.createGain(),comp=ctx.createDynamicsCompressor();master.gain.value=.62;
+ comp.threshold.value=-26;comp.knee.value=14;comp.ratio.value=4;comp.attack.value=.01;comp.release.value=.3;
+ master.connect(comp);const outG=ctx.createGain();outG.gain.value=2;comp.connect(outG);outG.connect(ctx.destination);
+ const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2300;lp.Q.value=.2;
+ const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=300;lp.connect(hp);
+ const dry=ctx.createGain();dry.gain.value=.75;hp.connect(dry);dry.connect(master);
  const conv=ctx.createConvolver(),len=Math.floor(ctx.sampleRate*4.2),ir=ctx.createBuffer(2,len,ctx.sampleRate),rr=rng(777);
  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);let lpS=0;for(let i=0;i<len;i++){lpS+=((rr()*2-1)-lpS)*.35;d[i]=lpS*Math.pow(1-i/len,2.6)*(i<ctx.sampleRate*.02?i/(ctx.sampleRate*.02):1)}}
- conv.buffer=ir;const send=ctx.createGain();send.gain.value=.9;const rvHp=ctx.createBiquadFilter();rvHp.type='highpass';rvHp.frequency.value=260;
+ conv.buffer=ir;const send=ctx.createGain();send.gain.value=.32;const rvHp=ctx.createBiquadFilter();rvHp.type='highpass';rvHp.frequency.value=260;
  hp.connect(send);send.connect(conv);conv.connect(rvHp);rvHp.connect(master);
- const echo=S.echo||.34;for(const[pan,dt]of[[-.55,echo],[.55,echo*1.5]]){const d=ctx.createDelay(2);d.delayTime.value=dt;const fb=ctx.createGain();fb.gain.value=.3;const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=2200;
-  const p=ctx.createStereoPanner();p.pan.value=pan;const sg=ctx.createGain();sg.gain.value=.16;hp.connect(sg);sg.connect(d);d.connect(f);f.connect(fb);fb.connect(d);f.connect(p);p.connect(master);p.connect(send)}
- const TIM={bell:{p:2,pg:.1,dec:2.4,atk:.006},glass:{p:2.76,pg:.06,dec:2.8,atk:.008},kalimba:{p:5.9,pg:.05,dec:1.3,atk:.004},musicbox:{p:4,pg:.08,dec:1.8,atk:.003,oct:2},soft:{p:2,pg:.03,dec:3,atk:.025},marimba:{p:3.99,pg:.06,dec:1.1,atk:.004}}[S.tim]||{p:2,pg:.1,dec:2.2,atk:.006};
+ const echo=S.echo||.34;for(const[pan,dt]of[[-.55,echo],[.55,echo*1.5]]){const d=ctx.createDelay(2);d.delayTime.value=dt;const fb=ctx.createGain();fb.gain.value=.18;const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=1600;
+  const p=ctx.createStereoPanner();p.pan.value=pan;const sg=ctx.createGain();sg.gain.value=.06;hp.connect(sg);sg.connect(d);d.connect(f);f.connect(fb);fb.connect(d);f.connect(p);p.connect(master);p.connect(send)}
+ const TIM={bell:{p:2,pg:.025,dec:1.3,atk:.014},glass:{p:2.76,pg:.015,dec:1.4,atk:.016},kalimba:{p:5.9,pg:.012,dec:.8,atk:.01},musicbox:{p:4,pg:.02,dec:1,atk:.01},soft:{p:2,pg:.01,dec:1.2,atk:.03},marimba:{p:3.99,pg:.015,dec:.6,atk:.01},drop:{p:2,pg:0,dec:.35,atk:.006,glide:1.6}}[S.tim]||{p:2,pg:.01,dec:1.2,atk:.02};
  function note(t,f,pan,vel){
-  f*=TIM.oct||1;if(f>2600)f/=2;const p=ctx.createStereoPanner();p.pan.value=pan*.8;p.connect(lp);const v=vel*.2*(f>900?.75:1);
-  for(const[ff,gv,dec,atk]of[[f,v,TIM.dec,TIM.atk],[f*TIM.p,v*TIM.pg,TIM.dec*.3,TIM.atk*.5]]){
-   const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=ff;
+  f*=TIM.oct||1;if(f>1400)f/=2;const p=ctx.createStereoPanner();p.pan.value=pan*.6;p.connect(lp);const v=Math.min(vel,.6)*.15*(f>800?.7:1);
+  for(const[ff,gv,dec,atk]of[[f,v,TIM.dec,TIM.atk],[f*TIM.p,v*TIM.pg,TIM.dec*.3,TIM.atk]]){if(gv<=0)continue;
+   const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';if(TIM.glide){o.frequency.setValueAtTime(ff*.62,t);o.frequency.exponentialRampToValueAtTime(ff,t+.05)}else o.frequency.value=ff;
    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gv,t+atk);g.gain.exponentialRampToValueAtTime(.0001,t+dec);
    o.connect(g);g.connect(p);o.start(t);o.stop(t+dec+.05)}
  }

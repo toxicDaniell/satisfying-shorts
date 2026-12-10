@@ -41,7 +41,7 @@ be clearly different and give the viewer something:
   | 40 | battle | balls / country flags with HP bars smash into each other — knockouts, last one standing wins |
   | 41 | sumo | balls / flags charge each other on a shrinking round platform — pushed off = OUT, last one on wins |
   | 42 | agar | "eat or be eaten": cells eat food and grow; a bigger cell eats a smaller one; last / biggest wins |
-  | 43 | soccer | ball football: two teams (2 flags or 2 colors, 2 players each) and a ⚽; live score; next goal wins if tied late; can end in a draw |
+  | 43 | soccer | ball football: two teams (2 flags or 2 colors, 2 players each) and a ⚽; live score; next goal wins if tied late, and a penalty decides it if still tied — always a winner |
   | 44 | cup | 8-team knockout tournament: quarterfinals → semis → final, 1v1 HP duels, bracket on screen, champion at the end |
   | 45 | pongwar | "N colors in a box": 2–5 colors/countries own squares; each ball flips the squares it hits; at ~60% the last-place team gets 3 balls (comeback twist); most squares at the end wins |
   | 13 | race | marble race (colors or country flags) down an obstacle course, winner crowned at the finish |
@@ -49,6 +49,7 @@ be clearly different and give the viewer something:
   No other scene keys may be uploaded (math / calm / educational scenes are retired). **Repeat rule: never the same
   key twice in a row, and at most 1 upload of one key in the last 5.** Seeds are always new, so every video is
   different (teams, countries, arena, outcome).
+- **Every video must end with ONE clear winner** (rps always ends with a single team left; soccer ends with a penalty if tied).
 - **Endings must surprise:** lead changes and comebacks are built into the scenes (pongwar comeback balls, rps underdog
   boost, paint/elim/battle late swings). Titles may tease it truthfully ("It’s not over until the last second").
 - **Country flags:** race, paint, elim, battle, sumo, agar, soccer and cup randomly use country flags (🇺🇸 🇨🇦 and other countries) instead of
@@ -111,7 +112,7 @@ be clearly different and give the viewer something:
 | 45 | pongwar | 2–5 teams (colors or flags) each own part of a square grid; each team's ball bounces off and flips every square of another team it hits; live % bar; at ~60% of the video the last-place team gets 2 extra balls ("comeback time"); the team with the most squares at the end wins |
 | 41 | sumo | 7–10 balls or country-flag balls charge each other on a round platform that shrinks; whoever is pushed off the edge is OUT; the last one on the platform wins |
 | 42 | agar | 7–10 cells (colors or flags) eat food dots and grow; a clearly bigger cell swallows a smaller one; eaten = OUT; the last (or biggest at the end) wins |
-| 43 | soccer | 2 teams × 2 players (flags or colors) and a soccer ball on a vertical pitch; goals are scored by pushing the ball into the other goal; live score; if tied near the end "next goal wins", otherwise it can end in a draw |
+| 43 | soccer | 2 teams × 2 players (flags or colors) and a soccer ball on a vertical pitch; goals are scored by pushing the ball into the other goal; live score; if tied near the end "next goal wins", then a penalty — there is always a winner |
 | 44 | cup | 8 teams (flags or colors) in a knockout bracket; each match is a 1v1 HP duel in the arena; winners advance on the bracket (QF → SF → final); the champion gets the cup |
 | 40 | battle | 5–8 balls or country-flag balls with HP bars bounce and collide; each hit takes HP (damage numbers pop up, crits in yellow); 0 HP = knocked out; the last one standing wins |
 
