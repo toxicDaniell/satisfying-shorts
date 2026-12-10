@@ -812,5 +812,41 @@
     "status": "scheduled",
     "error": null,
     "via": "zapier"
+  },
+  {
+    "date": "2026-12-10",
+    "slot": "B",
+    "publish_at": "2026-12-10T15:30:00-05:00",
+    "scene": 43,
+    "key": "soccer",
+    "seed": 349530890,
+    "dur": 30,
+    "file": "videos/2026-12-10-B-soccer.mp4",
+    "title": "Lime vs Red ball football: pick a team ⚽",
+    "description": "Ball football, lime vs red, two players each: call the result before the final whistle.\nRandom physics: the players bounce off each other and charge the ball, and a goal counts when the ball goes into the other team's goal. Every run is different.\nWhich team did you pick? 👇\n#soccer #ballfootball #whowins #simulation",
+    "category_id": "24",
+    "hashtags": [
+      "#soccer",
+      "#ballfootball",
+      "#whowins",
+      "#simulation"
+    ],
+    "tags": [
+      "ball football",
+      "soccer simulation",
+      "lime vs red",
+      "pick a team",
+      "who wins",
+      "football physics",
+      "physics simulation",
+      "oddly satisfying",
+      "bouncing balls",
+      "soccer match"
+    ],
+    "video_id": "uqP8Vst_0A0",
+    "url": "https://www.youtube.com/shorts/uqP8Vst_0A0",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier"
   }
 ]
