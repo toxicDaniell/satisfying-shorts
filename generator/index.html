@@ -3276,6 +3276,8 @@ function sElim(r,T,P){
      if(vn>0){b.vx-=2*vn*nx;b.vy-=2*vn*ny;const tx=-ny,ty=nx;b.vx+=tx*spin*R*.08;b.vy+=ty*spin*R*.08;const v=Math.hypot(b.vx,b.vy),m=clamp(v,1000,2000)/v;b.vx*=m;b.vy*=m;b.f=1;if(vn>350)hits.push([b.i,vn])}}}
    pairsN(B.filter(b=>!b.out),.97,(a,b,v)=>{if(v>250){hits.push([a.i,v]);a.f=b.f=1}});
   }
+  if(!winner&&t>=T-2.3){const rest=B.filter(b=>!b.out),d=b=>Math.hypot(b.x-CX,b.y-cy);rest.sort((a,b)=>d(a)-d(b));for(const b of rest.slice(1)){b.out=true;b.dead=true;outs++;lastOut=b;b.tOut=t;b.vy=-400;for(let k=0;k<50;k++){const a=r()*TAU,v=200+r()*600;parts.push({x:b.x,y:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:team[b.i].c})}}
+   winner=team[rest[0].i];S.kick(.06,.7);snd(0,0,.9,.15);snd(4,0,.7,.2);snd(7,0,.7,.25);snd(12,0,.6,.31)}
   for(const b of B)b.f=Math.max(0,b.f-dt*4);
   for(const p of parts){p.vy+=1100*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt/1.3}while(parts.length&&parts[0].l<=0)parts.shift();
   hits.sort((a,b)=>b[1]-a[1]);for(const q of hits.slice(0,2))snd(q[0]%10+2,(B[q[0]].x-CX)/430,clamp(q[1]/1500,.25,.55));
@@ -3320,6 +3322,8 @@ function sBattle(r,T,P){
      const rest=alive();if(rest.length===1){winner=team[rest[0].i];S.kick(.06,.7);snd(0,0,.9,.15);snd(4,0,.7,.2);snd(7,0,.7,.25);snd(12,0,.6,.31)}}});
    for(const b of B){if(b.dead)continue;const v=Math.hypot(b.vx,b.vy)||1;b.vx*=spd/v;b.vy*=spd/v}
   }
+  if(!winner&&t>=T-2.3){const rest=alive().sort((a,b)=>b.hp-a.hp);for(const v of rest.slice(1)){v.hp=0;v.dead=true;kos++;lastKO=v;v.tKO=t;for(let q=0;q<90;q++){const a2=r()*TAU,v2=200+r()*800;parts.push({x:v.x,y:v.y,vx:Math.cos(a2)*v2,vy:Math.sin(a2)*v2,l:1.2,c:team[v.i].c})}}
+   winner=team[rest[0].i];S.kick(.06,.7);snd(0,0,.9,.15);snd(4,0,.7,.2);snd(7,0,.7,.25);snd(12,0,.6,.31)}
   for(const b of B)b.f=Math.max(0,b.f-dt*5);
   for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.l-=dt}while(parts.length&&parts[0].l<=0)parts.shift();
   for(const p of pops){p.y-=90*dt;p.l-=dt/.8}while(pops.length&&pops[0].l<=0)pops.shift();
