@@ -776,5 +776,41 @@
     "status": "scheduled",
     "error": null,
     "via": "zapier"
+  },
+  {
+    "date": "2026-12-10",
+    "slot": "A",
+    "publish_at": "2026-12-10T11:00:00-05:00",
+    "scene": 38,
+    "key": "rps",
+    "seed": 647809468,
+    "dur": 30,
+    "file": "videos/2026-12-10-A-rps.mp4",
+    "title": "Rock, paper or scissors? Pick one 👇",
+    "description": "150 rocks, papers and scissors fight in a shrinking hexagon — which one takes over?\nOn contact the winner converts the loser: rock crushes scissors, scissors cut paper, paper wraps rock. Random physics, every run is different.\nWhich side did you pick? 👇\n#rockpaperscissors #whowins #pickaside #simulation",
+    "category_id": "24",
+    "hashtags": [
+      "#rockpaperscissors",
+      "#whowins",
+      "#pickaside",
+      "#simulation"
+    ],
+    "tags": [
+      "rock paper scissors",
+      "rock paper scissors simulation",
+      "who wins",
+      "pick a side",
+      "battle simulation",
+      "shrinking arena",
+      "physics simulation",
+      "oddly satisfying",
+      "simulation battle",
+      "rps battle"
+    ],
+    "video_id": "jOljov3-a8o",
+    "url": "https://youtube.com/shorts/jOljov3-a8o",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier"
   }
 ]
