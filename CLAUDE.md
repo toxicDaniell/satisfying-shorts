@@ -22,7 +22,7 @@ all YouTube-facing text is English).
    `python3 -c "import hashlib;print('ABCD'[int(hashlib.md5(b'YYYY-MM-DD').hexdigest(),16)%4])"` (use today's New York
    date). If this run's slot is that letter → `--dur 60`, otherwise `--dur 30`. (A re-upload from step 0 keeps its file.)
 3. **Render:** `python3 render.py --scene N --dur D --seed S --out videos/YYYY-MM-DD-<slot>-<key>.mp4`
-   (takes 2–12 min — give the command a 15-minute timeout, or run it in the background and wait for it). It prints JSON with the on-screen captions (hook/mid/end) — the title and description must fit
+   (takes 2–12 min — give the command a 15-minute timeout, or run it in the background and wait for it). It prints JSON with the on-screen captions (hook/mid/end) and `video_seconds` (contest videos end ~1.4 s after the winner, so they are often a bit shorter than --dur; that is intended) — the title and description must fit
    what is on screen. If it fails, retry once with another seed, then another scene.
 4. **Look at the 4 preview frames** (`…-p1.jpg` … `-p4.jpg`) with the Read tool. Re-render if the quality bar in
    the playbook is not met. Delete the preview jpgs afterwards (never commit them).

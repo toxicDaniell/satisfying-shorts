@@ -29,6 +29,16 @@ be clearly different and give the viewer something:
 - made_for_kids false (general audience, not directed at children).
 
 ## Retention rules (the main goal: people watch to the end and rewatch)
+- **Channel analytics (best video, rps 31 s, Dec 2026):** 44% "stayed to watch" (most swipes happen in the first
+  second), 70% average view; retention rises before the reveal, then drops hard once the winner is clear; 0 comments.
+  Built into the generator since 2026-12-10: the video ends ~1.4 s after the winner is shown (it loops back to the
+  start for replays), the hook text pops in at second 0, and the end screen asks "Did you call it? 👇"-type questions.
+  So contest videos are usually a little shorter than 30 / 60 s — that is intended.
+- **Comments:** every description has one short, honest question that invites a comment as its LAST text line before
+  the hashtags, e.g. "Who did you pick? 👇", "Did you call it before the end?", "Which country should we add next?".
+  Never promise anything for comments/likes (no "like if…", no giveaways) — that is engagement bait.
+- **First second:** titles and hooks must say the stakes at once ("Rock vs paper vs scissors — pick one 👇",
+  "8 countries, 1 cup"). The thumbnail-like first frame already shows the teams.
 - **CONTESTS ONLY (Daniell, 2026-12-10).** Channel data: "Rock vs paper vs scissors: who wins?" is by far the best
   video; calm / "wait for it" videos (kinetic, waves, cradle…) get almost no views. From now on EVERY upload is a
   contest where the viewer picks a side and does not know who wins until the end — lead changes, eliminations,

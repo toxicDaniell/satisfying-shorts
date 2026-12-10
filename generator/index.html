@@ -3600,7 +3600,7 @@ function sPongWar(r,T,P){
 const SCENES=[sFill,sRays,sEllipse,sRings,sParticles,sPend,sSplit,sPoly,sGalton,sBowl,sSpiro,sDomino,sDouble,sRace,sSand,sBricks,sOrbit,sPack,sMaze,sSort,sBoids,sIllusion,sCradle,sFluid,sJelly,sTumbler,sPaint,sShatter,sLava,sKinetic,sPi,sMonte,sFourier,sSunflower,sChaos,sBrachisto,sWaves,sChladni,sRPS,sElim,sBattle,sSumo,sAgar,sSoccer,sCup,sPongWar];
 
 function makeScene(seed,T,type){
- const r=rng(seed),P=palette(r),S=SCENES[type](r,T,P);
+ const CT=[13,26,38,39,40,41,42,43,44,45].includes(type),r=rng(seed),P=palette(r),S=SCENES[type](r,CT?T+1.2:T,P);S.contest=CT;
  S.T=T;S.P=P;S.seed=seed;S.type=type;S.root=S.root||pick(r,[196,220,233.08,261.63,293.66]);
  const SC=pick(r,SCALES);if(!S.freq)S.freq=i=>{const o=Math.floor(i/5),k=((i%5)+5)%5;return S.root*Math.pow(2,(12*o+SC[k])/12)};
  const f0=S.freq;S.freq=i=>{let f=f0(i);while(f<320)f*=2;while(f>1150)f/=2;return f};
@@ -3615,31 +3615,36 @@ function makeScene(seed,T,type){
  S.bg=bg;return S;
 }
 
+function prepEnd(S){S.Tend=S.T;S.tWin=null;if(!S.contest)return S;const Q=makeScene(S.seed,S.T,S.type);
+ for(let i=0;i<S.T*FPS;i++){stepFrame(Q,i,null);const st=Q.stat((i+1)/FPS)[0];if(/WIN/.test(st)){S.tWin=(i+1)/FPS;break}}
+ if(S.tWin!==null)S.Tend=Math.min(S.T,Math.ceil((S.tWin+1.4)*FPS)/FPS);return S}
 /* ---------------- RENDER ---------------- */
 function wrap(g,text,maxW){const o=wrap0(g,text,maxW);if(o.length<2)return o;let lo=300,hi=maxW;while(hi-lo>4){const m=(lo+hi)/2;wrap0(g,text,m).length>o.length?lo=m:hi=m}return wrap0(g,text,hi)}
 function wrap0(g,text,maxW){const out=[];for(const para of text.split('\n')){let line='';for(const w of para.split(' ')){const tt=line?line+' '+w:w;if(g.measureText(tt).width>maxW&&line){out.push(line);line=w}else line=tt}out.push(line)}return out}
 function drawCaptions(g,S,t){
- const T=S.T,tm=T*.6,te=T-2.2;let txt,t0;
+ const T=S.T,te=S.tWin??(S.contest?T-1.1:T-2.2),tm=Math.min(T*.6,te-1.5);let txt,t0;
  if(t<tm){txt=S.cap.hook;t0=0}else if(t<te){txt=S.cap.mid;t0=tm}else{txt=S.cap.end;t0=te}
  if(typeof txt==='function'){if(S._ct!==t0){S._ct=t0;S._cv=txt()}txt=S._cv}
- const k=t0===0?1:clamp((t-t0)/.4),sc=t0===0?1:.82+.18*outBack(k);
+ const k=t0===0?1:clamp((t-t0)/.4),sc=t0===0?(t<1.4?1+.07*Math.abs(Math.sin(t*Math.PI*2.2))*(1-t/1.4):1):.82+.18*outBack(k);
  g.save();g.translate(CX,292);g.scale(sc,sc);g.globalAlpha=k;g.font=`800 66px ${FONT}`;g.textAlign='center';g.textBaseline='middle';
  g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=20;g.fillStyle='#fff';
  const L=wrap(g,txt,880),lh=78;L.forEach((l,i)=>g.fillText(l,0,(i-(L.length-1)/2)*lh));g.restore();
+ if(S.contest&&t>=te){const q=['Did you call it? 👇','Who were you rooting for? 👇','Called it? Comment 👇','Was your pick right? 👇'][S.seed%4];
+  g.save();g.globalAlpha=clamp((t-te-.25)/.3);g.font=`700 40px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=14;g.fillStyle='#ffd400';g.fillText(q,CX,292+L.length*39+34);g.restore()}
  const[m,s,mc]=S.stat(t);if(m!==S._ls){S._ls=m;S._lt=t}const bump=1+.08*Math.max(0,1-(t-S._lt)/.18);
  g.save();g.textAlign='center';g.textBaseline='middle';g.translate(CX,448);g.scale(bump,bump);g.font=`800 54px ${FONT}`;g.fillStyle=rgba(mc||S.P.col(.2));g.fillText(m,0,0);g.restore();
  g.save();g.textAlign='center';g.textBaseline='middle';g.font=`600 32px ${FONT}`;g.fillStyle='rgba(255,255,255,.55)';g.fillText(s,CX,502);g.restore();
 }
 let bloomC=null,bctx=null;
 function render(g,S,t){g.setTransform(SS,0,0,SS,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.drawImage(S.bg,0,0,W,H);
- g.save();const z=1+(S._punch||0)+.035*ease(clamp((t-(S.T-2.6))/2.6)),sh=(S._shake||0)*14;g.translate(CX+Math.sin(t*93)*sh,CY+Math.cos(t*71)*sh);g.scale(z,z);g.translate(-CX,-CY);
+ g.save();const TE=S.Tend??S.T,z=1+(S._punch||0)+.035*ease(clamp((t-(TE-2.6))/2.6)),sh=(S._shake||0)*14;g.translate(CX+Math.sin(t*93)*sh,CY+Math.cos(t*71)*sh);g.scale(z,z);g.translate(-CX,-CY);
  S.draw(g,t);g.restore();g.globalAlpha=1;g.globalCompositeOperation='source-over';
  if(S.bloom>0){if(!bloomC){bloomC=document.createElement('canvas');bloomC.width=RW/6;bloomC.height=RH/6;bctx=bloomC.getContext('2d')}
   if('filter'in bctx){bctx.globalCompositeOperation='copy';bctx.filter='blur(3px) brightness(1.15) contrast(1.7)';bctx.drawImage(g.canvas,0,0,bloomC.width,bloomC.height);bctx.filter='none';
    g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='lighter';g.globalAlpha=S.bloom;g.drawImage(bloomC,0,0,RW,RH);g.restore()}}
  drawCaptions(g,S,t);
  if(t===0){const c=document.createElement('canvas');c.width=g.canvas.width;c.height=g.canvas.height;c.getContext('2d').drawImage(g.canvas,0,0);S._first=c}
- else if(S._first&&t>S.T-.4){g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=clamp((t-(S.T-.4))/.4)*.9;g.drawImage(S._first,0,0);g.restore()}}
+ else if(S._first&&t>(S.Tend??S.T)-.4){g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=clamp((t-((S.Tend??S.T)-.4))/.4)*.9;g.drawImage(S._first,0,0);g.restore()}}
 function stepFrame(S,i,out){
  const t0=i/FPS,t1=(i+1)/FPS,c=[];S.step(1/FPS,t0,(idx,pan,vel,delay=0)=>c.push({idx,pan,vel,delay}));S._punch=(S._punch||0)*.9;S._shake=(S._shake||0)*.88;
  let sel=c;if(c.length>S.maxPer){sel=[];const st=c.length/S.maxPer;for(let j=0;j<S.maxPer;j++)sel.push(c[Math.floor(j*st)])}
@@ -3685,11 +3690,11 @@ function load(spec){stop();cur=makeScene(spec.seed,dur,spec.type);frame=0;render
 function stop(){playing=false;if(au){const m=au.master,t=actx.currentTime;m.gain.cancelScheduledValues(t);m.gain.setValueAtTime(m.gain.value,t);m.gain.linearRampToValueAtTime(0,t+.08);setTimeout(()=>m.disconnect(),200);au=null}}
 function play(){
  if(busy)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)({sampleRate:SR});actx.resume();
- stop();cur=makeScene(cur.seed,dur,cur.type);frame=0;au=buildAudio(actx,cur);base=actx.currentTime+.12;au.pad(base,dur);
+ stop();cur=prepEnd(makeScene(cur.seed,dur,cur.type));frame=0;au=buildAudio(actx,cur);base=actx.currentTime+.12;au.pad(base,cur.Tend);
  playing=true;$('play').classList.add('hide');requestAnimationFrame(loop);
 }
 function loop(){
- if(!playing)return;const total=dur*FPS,target=Math.min(total,Math.floor((actx.currentTime-base)*FPS));
+ if(!playing)return;const total=Math.round(cur.Tend*FPS),target=Math.min(total,Math.floor((actx.currentTime-base)*FPS));
  let ev=[];while(frame<target){stepFrame(cur,frame,ev);frame++}
  for(const e of ev)au.note(Math.max(actx.currentTime,base+e.t),e.f,e.pan,e.vel);
  render(G,cur,Math.max(0,frame)/FPS);
@@ -3715,7 +3720,7 @@ async function exportMP4(){
   await document.fonts.ready;
   const vc=await pickVideo();if(!vc)throw new Error('Браузер не умеет кодировать H.264 — открой в Chrome');
   const ac=await pickAudio();
-  const T=dur,total=T*FPS,S=makeScene(cur.seed,T,cur.type),ev=[];
+  const S=prepEnd(makeScene(cur.seed,dur,cur.type)),T=S.Tend,total=Math.round(T*FPS),ev=[];
   const muxer=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:RW,height:RH,frameRate:FPS},
    audio:ac?{codec:ac.mx,numberOfChannels:2,sampleRate:SR}:undefined,fastStart:'in-memory',firstTimestampBehavior:'offset'});
   let err=null;
@@ -3758,7 +3763,7 @@ async function save(){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg('Сохранено: '+name);
 }
 $('bExp').onclick=exportMP4;
-window.__app={exportMP4,load,makeScene,stepFrame,render,nScenes:SCENES.length,get cur(){return cur},set dur(v){dur=v}};
+window.__app={exportMP4,load,makeScene,prepEnd,stepFrame,render,nScenes:SCENES.length,get cur(){return cur},set dur(v){dur=v}};
 document.fonts.load(`800 66px "Inter Tight"`).catch(()=>{}).finally(()=>load(fresh()));
 }
 </script>

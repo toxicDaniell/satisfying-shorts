@@ -55,12 +55,14 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw),
     "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "60",
     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(out)], check=True)
 
+vdur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)],
+                           capture_output=True, text=True, check=True).stdout.strip())
 for i, f in enumerate([0.12, 0.4, 0.7, 0.97], 1):
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a.dur * f), "-i", str(out), "-frames:v", "1",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(vdur * f), "-i", str(out), "-frames:v", "1",
                     "-vf", "scale=360:-1", str(out.with_name(out.stem + f"-p{i}.jpg"))], check=True)
 
 size = out.stat().st_size
 if size > 95 * 1024 * 1024:
     sys.exit(f"file too large for upload: {size} bytes")
-info.update(out=os.path.relpath(out, ROOT), bytes=size, seconds=round(time.time() - t, 1), page_msg=msg)
+info.update(out=os.path.relpath(out, ROOT), video_seconds=round(vdur, 1), bytes=size, seconds=round(time.time() - t, 1), page_msg=msg)
 print(json.dumps(info, ensure_ascii=False))
