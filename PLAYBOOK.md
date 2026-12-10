@@ -60,8 +60,8 @@ be clearly different and give the viewer something:
   ("random physics, every run is different").
 - Write every title and description as an open question or a bet with the viewer: "who wins?", "pick a side",
   "which country survives?", "guess before the end" — the answer comes only at the end (and must be true).
-- Duration mix: about 40% 20 s, 45% 30 s, 15% 60 s. Prefer 20–30 s (fast = fewer swipes); use 60 s
-  rarely (about 1 in 8) and only for rps, race or battle. Shorter + fully watched beats longer + abandoned.
+- Duration: every day exactly one video is 60 s and three are 30 s; the 60 s slot is picked per date as CLAUDE.md step 2 says
+  (it moves randomly between A/B/C/D from day to day). No 20 s videos.
 - Videos end with a crossfade into their first frame, so the loop is seamless — write the title so it also works on a
   rewatch ("Wait for the last second…", "Watch it again — did you see…?" only when true).
 - The title + first on-screen caption should pose a question or a goal the viewer wants resolved.
@@ -128,7 +128,7 @@ be clearly different and give the viewer something:
 Educational value is not required any more for scene choice (contests only); brachisto keeps its fact line (they are the strongest originality/value signal for monetization).
 
 Scene choice: contest scenes only, with the contest repeat rule above (see `log/uploads.json`). Prefer variety of look
-(circle scenes vs. boards vs. 3D). Duration: see the retention rules (20 / 30 / 60 s mix). Choose ONLY from the contest scenes listed in the retention rules.
+(circle scenes vs. boards vs. 3D). Duration: one 60 s video per day, the rest 30 s (CLAUDE.md step 2). Choose ONLY from the contest scenes listed in the retention rules.
 
 ## Title (the most important text)
 - 20–45 characters, 4–7 words. Curiosity or a challenge, but it must be true to the video (no misleading hooks).
