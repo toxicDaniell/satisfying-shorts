@@ -848,5 +848,42 @@
     "status": "scheduled",
     "error": null,
     "via": "zapier"
+  },
+  {
+    "date": "2026-12-10",
+    "slot": "C",
+    "publish_at": "2026-12-10T20:30:00-05:00",
+    "key": "battle",
+    "scene": 40,
+    "seed": 552192687,
+    "dur": 30,
+    "file": "videos/2026-12-10-C-battle.mp4",
+    "title": "7 countries, one survivor: pick yours 👇",
+    "description": "Country ball battle: Chile, Germany, UK, Australia, New Zealand, Portugal and Vietnam fight until only one is left.\nEvery collision costs HP (the numbers that pop up); a ball at 0 HP is knocked out.\nWhich country did you pick? 👇\nRandom physics, every run is different.\n#countryballs #ballbattle #whowins #countries",
+    "category_id": "24",
+    "hashtags": [
+      "#countryballs",
+      "#ballbattle",
+      "#whowins",
+      "#countries"
+    ],
+    "tags": [
+      "country balls",
+      "ball battle",
+      "which country wins",
+      "last one standing",
+      "pick a country",
+      "countryballs battle",
+      "hp battle",
+      "physics simulation",
+      "oddly satisfying",
+      "simulation battle",
+      "flags"
+    ],
+    "video_id": "rhbLbGFU8OU",
+    "url": "https://www.youtube.com/shorts/rhbLbGFU8OU",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier"
   }
 ]
