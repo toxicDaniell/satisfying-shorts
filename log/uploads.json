@@ -923,5 +923,42 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/467ebebb5f975c85ea47064a2583e5143e768d76/videos/2026-12-10-D-pongwar.mp4"
+  },
+  {
+    "date": "2026-12-11",
+    "slot": "A",
+    "publish_at": "2026-12-11T11:00:00-05:00",
+    "scene": 41,
+    "key": "sumo",
+    "seed": 460218793,
+    "dur": 30,
+    "file": "videos/2026-12-11-A-sumo.mp4",
+    "title": "8 countries, one shrinking ring: who's last? 🌍",
+    "description": "Sumo with country balls: Brazil, Colombia, New Zealand, Canada, Portugal, Belgium, USA and Japan charge each other on a shrinking ring.\nGet pushed off the edge and you're OUT; the last ball still on the platform wins. Random physics, every run is different.\nWhich country did you pick? 👇\n#sumo #countryballs #whowins #countries",
+    "category_id": "24",
+    "hashtags": [
+      "#sumo",
+      "#countryballs",
+      "#whowins",
+      "#countries"
+    ],
+    "tags": [
+      "country balls sumo",
+      "sumo simulation",
+      "last one on wins",
+      "which country wins",
+      "shrinking ring",
+      "pick a country",
+      "push out battle",
+      "physics simulation",
+      "oddly satisfying",
+      "flags battle",
+      "new zealand vs portugal"
+    ],
+    "video_id": "5ny2vMKufGo",
+    "url": "https://www.youtube.com/watch?v=5ny2vMKufGo",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier"
   }
 ]
