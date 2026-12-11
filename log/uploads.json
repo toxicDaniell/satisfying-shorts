@@ -960,5 +960,44 @@
     "status": "scheduled",
     "error": null,
     "via": "zapier"
+  },
+  {
+    "date": "2026-12-11",
+    "slot": "B",
+    "publish_at": "2026-12-11T15:30:00-05:00",
+    "scene": 44,
+    "key": "cup",
+    "seed": 1678802092,
+    "dur": 60,
+    "file": "videos/2026-12-11-B-cup.mp4",
+    "title": "Knockout cup: 8 colors, 1 champion 🏆",
+    "description": "An 8-ball knockout tournament: quarterfinals, semifinals, then one final for the cup. Who's your pick?\nEvery match is a 1v1 HP duel in the arena — each hit takes HP, 0 HP is out, and the winner moves up the bracket. Random physics, every run is different.\nWhich color did you back from the start? 👇\n#tournament #knockout #whowins #pickacolor",
+    "category_id": "24",
+    "hashtags": [
+      "#tournament",
+      "#knockout",
+      "#whowins",
+      "#pickacolor"
+    ],
+    "tags": [
+      "knockout tournament",
+      "ball tournament",
+      "which color wins",
+      "pick a color",
+      "hp duel",
+      "tournament bracket",
+      "who wins",
+      "physics simulation",
+      "oddly satisfying",
+      "ball battle",
+      "color battle"
+    ],
+    "video_id": "8KkvfGub6uY",
+    "url": "https://www.youtube.com/watch?v=8KkvfGub6uY",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "video_seconds": 49.0,
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/d4c695d303449437036b59359075efec34641b6b/videos/2026-12-11-B-cup.mp4"
   }
 ]
