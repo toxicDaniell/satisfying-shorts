@@ -1076,5 +1076,43 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/992abd869efcaeac1ccf6e6a6c8f7603241ac107/videos/2026-12-11-D-elim.mp4"
+  },
+  {
+    "date": "2026-12-12",
+    "slot": "A",
+    "publish_at": "2026-12-12T11:00:00-05:00",
+    "scene": 13,
+    "key": "race",
+    "seed": 1124879741,
+    "dur": 30,
+    "video_seconds": 29.0,
+    "file": "videos/2026-12-12-A-race.mp4",
+    "title": "7 marbles race down: which is yours? 👀",
+    "description": "A marble race with seven colors down ramps and peg fields — the lead keeps changing until the finish line.\nRandom physics: every bounce off a peg or ramp shifts the order, so no color is safe until it crosses the checkered line.\nWhich marble did you choose before the start? 👇\nFollow for a new race every day\n#marblerace #pickacolor #race #satisfying",
+    "category_id": "24",
+    "hashtags": [
+      "#marblerace",
+      "#pickacolor",
+      "#race",
+      "#satisfying"
+    ],
+    "tags": [
+      "marble race",
+      "marble run",
+      "pick a color",
+      "which color wins",
+      "who wins",
+      "race simulation",
+      "physics simulation",
+      "oddly satisfying",
+      "bouncing balls",
+      "finish line"
+    ],
+    "video_id": "cbKuxjyaUzw",
+    "url": "https://www.youtube.com/watch?v=cbKuxjyaUzw",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/a8849503699cac4427c926cbdf912ad33188f67f/videos/2026-12-12-A-race.mp4"
   }
 ]
