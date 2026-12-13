@@ -1339,5 +1339,44 @@
     "status": "scheduled",
     "error": null,
     "via": "zapier"
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "D",
+    "publish_at": "2026-12-13T23:30:00-05:00",
+    "key": "cup",
+    "scene": 44,
+    "seed": 1701161914,
+    "dur": 60,
+    "video_seconds": 50.6,
+    "file": "videos/2026-12-13-D-cup.mp4",
+    "title": "World cup of balls: pick your country 🏆",
+    "description": "8 country balls, one knockout bracket: USA, Canada, Japan, Spain, Argentina, Belgium, the UK and more fight for the cup.\nEach match is a 1v1 HP duel in the arena: every hit takes HP, 0 HP is out, and the winner moves up the bracket from quarterfinals to the final. Random physics, every run is different.\nWho did you back before the final? 👇\n#tournament #countryballs #worldcup #whowins",
+    "category_id": "24",
+    "hashtags": [
+      "#tournament",
+      "#countryballs",
+      "#worldcup",
+      "#whowins"
+    ],
+    "tags": [
+      "world cup of balls",
+      "country balls tournament",
+      "knockout bracket",
+      "pick your country",
+      "which country wins",
+      "usa vs canada",
+      "hp duel",
+      "ball battle",
+      "physics simulation",
+      "oddly satisfying",
+      "who wins"
+    ],
+    "video_id": "SoyfF7tP6wc",
+    "url": "https://www.youtube.com/shorts/SoyfF7tP6wc",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/f0bd8391574f8d3a89e95d9326d8c079ed7d46a5/videos/2026-12-13-D-cup.mp4"
   }
 ]
