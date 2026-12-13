@@ -1227,5 +1227,42 @@
   "status": "scheduled",
   "error": null,
   "via": "zapier"
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "A",
+  "publish_at": "2026-12-13T11:00:00-05:00",
+  "key": "battle",
+  "scene": 40,
+  "seed": 112326444,
+  "dur": 30,
+  "video_seconds": 30.0,
+  "file": "videos/2026-12-13-A-battle.mp4",
+  "title": "Last country standing: who's your pick? ⚔️",
+  "description": "Seven country balls, one ring, HP bars draining with every hit: who is left at the end?\nCanada, Brazil, Australia, South Korea, Egypt and more collide; each hit takes HP, yellow numbers are crits, 0 HP = knocked out.\nRandom physics, every fight is different. Which flag did you back? 👇\n#ballbattle #lastmanstanding #flags #whowins",
+  "category_id": "24",
+  "hashtags": [
+   "#ballbattle",
+   "#lastmanstanding",
+   "#flags",
+   "#whowins"
+  ],
+  "tags": [
+   "country ball battle",
+   "last one standing",
+   "hp battle",
+   "country balls",
+   "who wins",
+   "canada brazil australia",
+   "flag battle",
+   "physics simulation",
+   "pick a country",
+   "oddly satisfying"
+  ],
+  "video_id": "rreB4yr_V9Y",
+  "url": "https://www.youtube.com/shorts/rreB4yr_V9Y",
+  "status": "scheduled",
+  "error": null,
+  "via": "zapier"
  }
 ]
