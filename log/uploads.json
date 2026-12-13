@@ -1302,5 +1302,42 @@
     "status": "scheduled",
     "error": null,
     "via": "zapier"
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "C",
+    "publish_at": "2026-12-13T20:30:00-05:00",
+    "key": "sumo",
+    "scene": 41,
+    "seed": 2026663207,
+    "dur": 30,
+    "video_seconds": 30.0,
+    "file": "videos/2026-12-13-C-sumo.mp4",
+    "title": "Shrinking sumo ring: pick your country 👇",
+    "description": "8 countries, 1 sumo ring that keeps getting smaller: who is the last one still standing?\nRandom physics: every ball charges the others, and whoever is pushed over the edge is out. USA, Mexico, Turkey, South Korea, Egypt, Finland and more.\nWhich country did you pick? 👇\n#sumo #countryballs #pushout #lastoneon",
+    "category_id": "24",
+    "hashtags": [
+      "#sumo",
+      "#countryballs",
+      "#pushout",
+      "#lastoneon"
+    ],
+    "tags": [
+      "sumo ring",
+      "push out battle",
+      "country balls",
+      "usa vs mexico",
+      "turkey vs south korea",
+      "last one on wins",
+      "pick your country",
+      "which country wins",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "video_id": "sIag93W5n5E",
+    "url": "https://www.youtube.com/shorts/sIag93W5n5E",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier"
   }
 ]
