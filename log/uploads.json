@@ -1455,5 +1455,43 @@
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/3e1be6d90b74be53694d4baa5756fb2a11342637/videos/2026-12-14-B-race.mp4",
     "note": "agar 60s rejected twice (two cells stalled ~25 s), switched to race"
+  },
+  {
+    "date": "2026-12-14",
+    "slot": "C",
+    "publish_at": "2026-12-14T20:30:00-05:00",
+    "key": "agar",
+    "scene": 42,
+    "seed": 1341389263,
+    "dur": 30,
+    "video_seconds": 28.6,
+    "file": "videos/2026-12-14-C-agar.mp4",
+    "title": "Eat or be eaten: 8 colors, 1 survivor 👀",
+    "description": "8 glowing cells, one arena: only the biggest ball makes it to the end.\nEach cell grows by eating the food dots, and a clearly bigger cell swallows a smaller one — so the leader keeps changing until the last bite.\nWhich color did you pick before the end? 👇\nRandom physics, every run is different.\n#eatoreaten #biggestwins #agario #whowins",
+    "category_id": "24",
+    "hashtags": [
+      "#eatoreaten",
+      "#biggestwins",
+      "#agario",
+      "#whowins"
+    ],
+    "tags": [
+      "eat or be eaten",
+      "biggest ball wins",
+      "agario simulation",
+      "8 colors",
+      "pick a color",
+      "cell battle",
+      "last one left",
+      "physics simulation",
+      "oddly satisfying",
+      "who wins"
+    ],
+    "video_id": "unKe-5NngbE",
+    "url": "https://www.youtube.com/shorts/unKe-5NngbE",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/285c319662291b0a9ae05970805a0a4e0b4bbde5/videos/2026-12-14-C-agar.mp4"
   }
 ]
