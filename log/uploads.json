@@ -1416,5 +1416,44 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/9aee94c810dd7ff5bef7205ad42545170dcf054f/videos/2026-12-14-A-elim.mp4"
+  },
+  {
+    "date": "2026-12-14",
+    "slot": "B",
+    "publish_at": "2026-12-14T15:30:00-05:00",
+    "key": "race",
+    "scene": 13,
+    "seed": 657593737,
+    "dur": 60,
+    "video_seconds": 59.0,
+    "file": "videos/2026-12-14-B-race.mp4",
+    "title": "8-marble race: who crosses the line first? 🏁",
+    "description": "An 8-color marble race down a minute-long obstacle course, and the lead changes more than once.\nEach marble bounces off pegs, ramps and spinning paddles, so tiny bumps decide who drops fastest — random physics, every run is different.\nWhich marble did you pick at the start? 👇\n#marblerun #pickacolor #whowins #oddlysatisfying",
+    "category_id": "24",
+    "hashtags": [
+      "#marblerun",
+      "#pickacolor",
+      "#whowins",
+      "#oddlysatisfying"
+    ],
+    "tags": [
+      "8 marble race",
+      "marble run",
+      "obstacle course",
+      "lead changes",
+      "pick a color",
+      "which marble wins",
+      "race to the finish",
+      "physics simulation",
+      "satisfying video",
+      "who wins"
+    ],
+    "video_id": "HHCH3HcM3yo",
+    "url": "https://www.youtube.com/shorts/HHCH3HcM3yo",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/3e1be6d90b74be53694d4baa5756fb2a11342637/videos/2026-12-14-B-race.mp4",
+    "note": "agar 60s rejected twice (two cells stalled ~25 s), switched to race"
   }
 ]
