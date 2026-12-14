@@ -1493,5 +1493,43 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/285c319662291b0a9ae05970805a0a4e0b4bbde5/videos/2026-12-14-C-agar.mp4"
+  },
+  {
+    "date": "2026-12-14",
+    "slot": "D",
+    "publish_at": "2026-12-14T23:30:00-05:00",
+    "key": "rps",
+    "scene": 38,
+    "seed": 101799958,
+    "dur": 30,
+    "file": "videos/2026-12-14-D-rps.mp4",
+    "title": "Rock vs paper vs scissors: pick one 👇",
+    "description": "Rock, paper and scissors fight inside a shrinking hexagon, and the side in last place isn't out yet.\nWhen two meet, the winner converts the loser (rock beats scissors, scissors beat paper, paper beats rock), so the counts keep swinging until one side owns the whole stage.\nWhich side did you pick? 👇\nRandom physics, every run is different.\n#rockpaperscissors #pickaside #battle #simulation",
+    "category_id": "24",
+    "hashtags": [
+      "#rockpaperscissors",
+      "#pickaside",
+      "#battle",
+      "#simulation"
+    ],
+    "tags": [
+      "rock paper scissors",
+      "shrinking hexagon",
+      "pick a side",
+      "rock vs paper vs scissors",
+      "who wins",
+      "battle simulation",
+      "underdog comeback",
+      "physics simulation",
+      "oddly satisfying",
+      "emoji battle"
+    ],
+    "video_id": "JKfyM861FoY",
+    "url": "https://youtube.com/shorts/JKfyM861FoY",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/24c0363fbc729f14645226fc2181d585c9c1f47a/videos/2026-12-14-D-rps.mp4",
+    "video_seconds": 29.5
   }
 ]
