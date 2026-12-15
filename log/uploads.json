@@ -1647,5 +1647,44 @@
     "note": null,
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/8711027af10326d6c1bc6b7d9bf78301955dce93/videos/2026-12-15-C-elim.mp4",
     "video_seconds": 29.2
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "D",
+    "publish_at": "2026-12-15T23:30:00-05:00",
+    "scene": 45,
+    "key": "pongwar",
+    "seed": 421019948,
+    "dur": 30,
+    "file": "videos/2026-12-15-D-pongwar.mp4",
+    "title": "3 colors, 1 box: who takes over? 👇",
+    "description": "Pong wars with pink, orange and purple fighting for one box — pick your color before the end.\nEach ball flips every square of another color it hits; halfway through, the last-place color gets extra balls for a comeback.\nRandom physics, every run is different.\nWhich color did you pick? 👇\n#pongwars #whowins #colorbattle #oddlysatisfying",
+    "category_id": "24",
+    "hashtags": [
+      "#pongwars",
+      "#whowins",
+      "#colorbattle",
+      "#oddlysatisfying"
+    ],
+    "tags": [
+      "pong wars",
+      "3 colors 1 box",
+      "pink vs orange vs purple",
+      "comeback twist",
+      "which color wins",
+      "pick a color",
+      "territory battle",
+      "bouncing balls",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "video_id": "aWH9yvPt3aM",
+    "url": "https://www.youtube.com/shorts/aWH9yvPt3aM",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "note": null,
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/c4aab3dad91b02a844bc74b0819d245362c8eef9/videos/2026-12-15-D-pongwar.mp4",
+    "video_seconds": 30.0
   }
 ]
