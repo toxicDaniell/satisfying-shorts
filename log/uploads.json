@@ -1570,5 +1570,42 @@
     "status": "scheduled",
     "error": null,
     "via": "zapier"
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "B",
+    "publish_at": "2026-12-15T15:30:00-05:00",
+    "scene": 26,
+    "key": "paint",
+    "seed": 518971292,
+    "dur": 30,
+    "file": "videos/2026-12-15-B-paint.mp4",
+    "title": "Paint war: which color owns the box? 👀",
+    "description": "Five neon colors fight over one square, and the lead keeps flipping until the last second.\nEach ball paints every cell it rolls over, so colors constantly paint over each other; the live % shows who holds the most of the board. Random physics, every run is different.\nWhich color did you back from the start? 👇\n#paint #colorbattle #pickacolor #whowins",
+    "category_id": "24",
+    "hashtags": [
+      "#paint",
+      "#colorbattle",
+      "#pickacolor",
+      "#whowins"
+    ],
+    "tags": [
+      "paint war",
+      "color battle",
+      "which color wins",
+      "5 colors 1 box",
+      "pick a color",
+      "territory war",
+      "lead changes",
+      "neon paint",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "video_id": "vKqbiEgEv0I",
+    "url": "https://www.youtube.com/shorts/vKqbiEgEv0I",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "note": "soccer seed 475465167 rejected: ended 2:2 DRAW without a winner"
   }
 ]
