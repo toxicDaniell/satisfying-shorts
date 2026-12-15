@@ -3205,7 +3205,7 @@ function sRPS(r,T,P){
   if(winner===null&&t>=T-3.8){const al=[0,1,2].filter(k=>cnt[k]>0);if(al.length>1){
     const v=al.length===3?al.reduce((a,b)=>cnt[b]<cnt[a]?b:a):(beats[al[0]]===al[1]?al[1]:al[0]),pred=[0,1,2].find(k=>beats[k]===v);
     const need=al.length===3?cnt[v]+Math.min(...al.filter(k=>k!==v).map(k=>cnt[k]))+cnt[v]:cnt[v],fl=Math.max(1,(T-2.4-t)*60),n=Math.max(1,Math.ceil(need/fl));
-    const vs=U.filter(u=>u.t===v);for(let q=0;q<n&&q<vs.length;q++){const u=vs[Math.floor(r()*vs.length)];if(u.t!==v)continue;cnt[v]--;cnt[pred]++;u.t=pred;u.f=1;u.cd=.3;conv++;if(q===0)snd(pred*4+(conv%4),(u.x-CX)/400,.4)}}}
+    const ps=U.filter(u=>u.t===pred),dd=u=>{let m=1e9;for(const p of ps){const e=(p.x-u.x)**2+(p.y-u.y)**2;if(e<m)m=e}return m};const vs=U.filter(u=>u.t===v).map(u=>[dd(u),u]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);for(let q=0;q<n&&q<vs.length;q++){const u=vs[q];cnt[v]--;cnt[pred]++;u.t=pred;u.f=1;u.cd=.3;conv++;if(q===0)snd(pred*4+(conv%4),(u.x-CX)/400,.4)}}}
   const alive=cnt.filter(c=>c>0).length;if(winner===null&&alive===1){winner=cnt.indexOf(Math.max(...cnt));S.kick(.05,.5);snd(0,0,.8);snd(4,0,.6,.06);snd(7,0,.6,.12);snd(12,0,.5,.18)}
  };
  S.draw=(g,t)=>{const s=scale(t),ac=P.col(.35);g.save();g.lineJoin='round';g.beginPath();
@@ -3279,7 +3279,7 @@ function sElim(r,T,P){
      if(vn>0){b.vx-=2*vn*nx;b.vy-=2*vn*ny;const tx=-ny,ty=nx;b.vx+=tx*spin*R*.08;b.vy+=ty*spin*R*.08;const v=Math.hypot(b.vx,b.vy),m=clamp(v,1000,2000)/v;b.vx*=m;b.vy*=m;b.f=1;if(vn>350)hits.push([b.i,vn])}}}
    pairsN(B.filter(b=>!b.out),.97,(a,b,v)=>{if(v>250){hits.push([a.i,v]);a.f=b.f=1}});
   }
-  if(!winner&&t>=T-2.3){const rest=B.filter(b=>!b.out),d=b=>Math.hypot(b.x-CX,b.y-cy);rest.sort((a,b)=>d(a)-d(b));for(const b of rest.slice(1)){b.out=true;b.dead=true;outs++;lastOut=b;b.tOut=t;b.vy=-400;for(let k=0;k<50;k++){const a=r()*TAU,v=200+r()*600;parts.push({x:b.x,y:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:team[b.i].c})}}
+  if(!winner&&t>=T-1.7){const rest=B.filter(b=>!b.out),d=b=>Math.hypot(b.x-CX,b.y-cy);rest.sort((a,b)=>d(a)-d(b));for(const b of rest.slice(1)){b.out=true;b.dead=true;outs++;lastOut=b;b.tOut=t;b.vy=-400;for(let k=0;k<50;k++){const a=r()*TAU,v=200+r()*600;parts.push({x:b.x,y:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:team[b.i].c})}}
    winner=team[rest[0].i];S.kick(.06,.7);snd(0,0,.9,.15);snd(4,0,.7,.2);snd(7,0,.7,.25);snd(12,0,.6,.31)}
   for(const b of B)b.f=Math.max(0,b.f-dt*4);
   for(const p of parts){p.vy+=1100*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt/1.3}while(parts.length&&parts[0].l<=0)parts.shift();
@@ -3318,7 +3318,7 @@ function sBattle(r,T,P){
     if(arena==='circle'){const dx=b.x-CX,dy=b.y-cy,d=Math.hypot(dx,dy)||1;if(d+b.r>Rs){const nx=dx/d,ny=dy/d;b.x=CX+nx*(Rs-b.r);b.y=cy+ny*(Rs-b.r);const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=2*vn*nx;b.vy-=2*vn*ny;hits.push([b.i,300])}}}
     else{const L=Rs*.88;if(b.x<CX-L+b.r){b.x=CX-L+b.r;b.vx=Math.abs(b.vx);hits.push([b.i,300])}if(b.x>CX+L-b.r){b.x=CX+L-b.r;b.vx=-Math.abs(b.vx);hits.push([b.i,300])}
      if(b.y<cy-L+b.r){b.y=cy-L+b.r;b.vy=Math.abs(b.vy);hits.push([b.i,300])}if(b.y>cy+L-b.r){b.y=cy+L-b.r;b.vy=-Math.abs(b.vy);hits.push([b.i,300])}}}
-   pairsN(B,1,(a,b,v,x,y)=>{if(winner||v<120)return;const duel=al===2&&t<Math.max(T*.8,T-4.5),vic=r()<.5?a:b,crit=r()<.12,dmg=duel?Math.max(1,Math.round((2+r()*5)*(crit?2:1))):Math.max(1,Math.round((3+r()*7)*mult*(crit?2:1)));
+   pairsN(B,1,(a,b,v,x,y)=>{if(winner||v<120)return;const dE=Math.max(T*.8,T-4.5),duel=al===2&&t<dE;if(al===2&&S._td===undefined)S._td=t;const ud=clamp((t-(S._td??t))/Math.max(.5,dE-(S._td??t))),vic=r()<.5?a:b,crit=r()<.12,dmg=duel?Math.max(1,Math.round(vic.hp*(.1+.32*ud)*(crit?1.6:1))):Math.max(1,Math.round((3+r()*7)*mult*(crit?2:1)));
     vic.hp=Math.max(duel?1:0,vic.hp-dmg);vic.f=1;vic.tD=t;pops.push({x,y:y-20,txt:`-${dmg}`,crit,l:1});S.kick(crit?.02:.008,crit?.35:.12);hits.push([vic.i,900]);
     for(let q=0;q<14;q++){const a2=r()*TAU,v2=150+r()*450;parts.push({x,y,vx:Math.cos(a2)*v2,vy:Math.sin(a2)*v2,l:.6,c:team[vic.i].c})}
     if(vic.hp<=0){vic.dead=true;kos++;lastKO=vic;vic.tKO=t;S.kick(.045,.7);snd(0,(vic.x-CX)/430,.85);snd(5,0,.6,.05);
@@ -3364,18 +3364,21 @@ function sSumo(r,T,P){
  const flags=r()<.6,K=T>=60?10:T>=30?8:7,team=pickTeams(r,K,flags,false),sp=team.map(t=>teamSprite(t,128)),cy=CY-20,R0=450,parts=[];
  S.vsTeams=team;S.vsFlags=flags;
  const Rp=t=>R0*(1-.38*ease(clamp((t-T*.25)/(T*.65))));
- const B=team.map((tm,i)=>{const a=i/K*TAU;return{x:CX+Math.cos(a)*260,y:cy+Math.sin(a)*260,vx:0,vy:0,r:48,i,dead:false,out:false,fall:0,f:0,tg:(i+1+Math.floor(r()*(K-1)))%K,tt:0}});
- let outs=0,winner=null,lastOut=null;const alive=()=>B.filter(b=>!b.out);
+ const B=team.map((tm,i)=>{const a=i/K*TAU;return{x:CX+Math.cos(a)*260,y:cy+Math.sin(a)*260,vx:0,vy:0,r:48,i,dead:false,out:false,fall:0,f:0,tg:(i+1+Math.floor(r()*(K-1)))%K,tt:0,mode:0,mt:r()*.5}});
+ let outs=0,winner=null,lastOut=null,tDuel=null,curR=R0;const alive=()=>B.filter(b=>!b.out);
  S.step=(dt,t,snd)=>{
-  const R=Rp(t),al=alive(),want=(K-1)*Math.pow(clamp((t-1.2)/(T-3.6)),.95),behind=want-outs,duel=al.length===2&&t<Math.max(T*.82,T-4.5),end=t>T-2.5&&!winner;
-  const pull=end?0:duel||behind<-.15?2600:clamp(600-500*behind,0,900),kb=end?3:duel?.8:clamp(1.1+.6*behind,.6,2.6),acc=1200+1200*clamp(t/T),vmax=760+500*clamp(t/T);
+  const al=alive(),dEnd=Math.max(T*.82,T-4.5);if(al.length===2&&tDuel===null)tDuel=t;
+  let R=Rp(t);if(tDuel!==null&&!winner){const u=clamp((t-tDuel)/Math.max(.5,dEnd-tDuel));R=Math.min(R,R+(220-R)*ease(u))}curR=R;
+  const want=(K-1)*Math.pow(clamp((t-1.2)/(T-3.6)),.95),behind=want-outs,duel=al.length===2&&t<dEnd,end=t>T-2.5&&!winner;
+  const pull=end?0:duel?4200:behind<-.15?2800:clamp(600-500*behind,0,900),kb=end?2.6:duel?1.12:clamp(1+.6*behind,.5,2.4),acc=1200+1200*clamp(t/T),vmax=760+500*clamp(t/T);
   const sub=4,h=dt/sub,hits=[];
   for(let s=0;s<sub;s++){
    for(const b of B){if(b.out){b.fall+=h;continue}
     b.tt-=h;if(b.tt<=0||B[b.tg].out||b.tg===b.i){const c=al.filter(o=>o!==b);if(c.length){b.tg=pick(r,c).i}b.tt=.6+r()*.8}
-    const o=B[b.tg];let dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy)||1;let ax=dx/d*acc,ay=dy/d*acc;
+    b.mt-=h;if(b.mt<=0){b.mode=1-b.mode;b.mt=b.mode?.28+r()*.3:.5+r()*.45;b.side=r()<.5?-1:1}
+    const o=B[b.tg];let dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy)||1;let ax,ay;if(b.mode){const qx=CX-b.x,qy=cy-b.y,qd=Math.hypot(qx,qy)||1;ax=(-dx/d*.45-dy/d*b.side*.7+qx/qd*.8)*acc;ay=(-dy/d*.45+dx/d*b.side*.7+qy/qd*.8)*acc}else{ax=dx/d*acc*1.15;ay=dy/d*acc*1.15}
     const cx=b.x-CX,cyy=b.y-cy,cd=Math.hypot(cx,cyy)||1;if(cd>R*.55){const k=(cd-R*.55)/(R*.45);ax-=cx/cd*pull*k*2;ay-=cyy/cd*pull*k*2}
-    b.vx=(b.vx+ax*h)*.997;b.vy=(b.vy+ay*h)*.997;if(end&&b!==al.reduce((p,q)=>Math.hypot(q.x-CX,q.y-cy)<Math.hypot(p.x-CX,p.y-cy)?q:p,al[0])){b.vx+=cx/cd*5000*h;b.vy+=cyy/cd*5000*h}const v=Math.hypot(b.vx,b.vy),vm=end?2400:vmax;if(v>vm){b.vx*=vm/v;b.vy*=vm/v}
+    b.vx=(b.vx+ax*h)*.997;b.vy=(b.vy+ay*h)*.997;if(t>T-1.9&&!winner&&b!==al.reduce((p,q)=>Math.hypot(q.x-CX,q.y-cy)<Math.hypot(p.x-CX,p.y-cy)?q:p,al[0])){b.vx+=cx/cd*4000*h;b.vy+=cyy/cd*4000*h}const v=Math.hypot(b.vx,b.vy),vm=end?1800:vmax;if(v>vm){b.vx*=vm/v;b.vy*=vm/v}
     b.x+=b.vx*h;b.y+=b.vy*h;
     if(cd>R+b.r*.15&&!winner){b.out=true;b.dead=true;outs++;lastOut=b;b.tOut=t;S.kick(.04,.6);snd(0,cx/cd*.6,.85);snd(5,0,.55,.05);burst(parts,b.x,b.y,team[b.i].c,60,r,600);
      const rest=alive();if(rest.length===1){winner=team[rest[0].i];fanfare(S,snd)}}}
@@ -3385,7 +3388,7 @@ function sSumo(r,T,P){
   for(const b of B)b.f=Math.max(0,b.f-dt*5);stepParts(parts,dt);
   hits.sort((a,b)=>b[1]-a[1]);for(const q of hits.slice(0,2))snd(q[0]%10+2,(B[q[0]].x-CX)/430,clamp(q[1]/1400,.25,.6));
  };
- S.draw=(g,t)=>{const R=Rp(t),ac=P.col(.35);g.save();
+ S.draw=(g,t)=>{const R=curR,ac=P.col(.35);g.save();
   const gr=g.createRadialGradient(CX,cy,0,CX,cy,R);gr.addColorStop(0,rgba(ac,.16));gr.addColorStop(1,rgba(ac,.05));g.fillStyle=gr;g.beginPath();g.arc(CX,cy,R,0,TAU);g.fill();
   g.strokeStyle=rgba(ac,.25);g.lineWidth=30;g.stroke();g.strokeStyle=rgba(ac);g.lineWidth=10;g.stroke();
   g.setLineDash([18,22]);g.strokeStyle=rgba(ac,.3);g.lineWidth=4;g.beginPath();g.arc(CX,cy,R*.5,0,TAU);g.stroke();g.setLineDash([]);
@@ -3414,12 +3417,13 @@ function sAgar(r,T,P){
   for(const b of al){b.r=Math.sqrt(b.m);const spd=clamp(760*Math.pow(40/b.r,.45),330,820);
    let tx=0,ty=0,best=1e9;
    for(const o of al){if(o===b)continue;const dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy)||1;
-    if(b.m>o.m*need){const sc=d/aggr;if(sc<best){best=sc;tx=dx/d;ty=dy/d}}else if(o.m>b.m*need&&d<o.r+260){const w=2.2;tx-=dx/d*w;ty-=dy/d*w;best=Math.min(best,1)}}
+    if(b.m>o.m*Math.min(need,1.08)){const sc=d/aggr;if(sc<best){best=sc;tx=dx/d;ty=dy/d}}else if(o.m>b.m*need&&d<o.r+260){const w=2.2;tx-=dx/d*w;ty-=dy/d*w;best=Math.min(best,1)}}
    if(best>420){let fd=1e9,fx=0,fy=0;for(const q of food){const dx=q.x-b.x,dy=q.y-b.y,d=dx*dx+dy*dy;if(d<fd){fd=d;fx=dx;fy=dy}}const d=Math.sqrt(fd)||1;tx+=fx/d;ty+=fy/d}
    const tl=Math.hypot(tx,ty)||1;const want2=Math.atan2(ty/tl,tx/tl);let da=want2-b.dir;while(da>Math.PI)da-=TAU;while(da<-Math.PI)da+=TAU;b.dir+=clamp(da,-6*dt,6*dt)+(r()-.5)*.15;
    b.vx=Math.cos(b.dir)*spd;b.vy=Math.sin(b.dir)*spd;b.x=clamp(b.x+b.vx*dt,ox+b.r,ox+A-b.r);b.y=clamp(b.y+b.vy*dt,oy+b.r,oy+A-b.r);b.f=Math.max(0,b.f-dt*4);
    for(let k=food.length-1;k>=0;k--){const q=food[k];if((q.x-b.x)**2+(q.y-b.y)**2<b.r*b.r){food.splice(k,1);b.m+=45;if(r()<.25)snd(b.i%8+3,(b.x-CX)/460,.22)}}}
   for(const a of al)for(const b of al){if(a===b||a.out||b.out||winner)continue;const d=Math.hypot(a.x-b.x,a.y-b.y);
+   if(!end&&!(outs<want+.5&&a.m>b.m*need)&&a.m>b.m*1.04&&d<a.r-b.r*.2){const nx=(b.x-a.x)/(d||1),ny=(b.y-a.y)/(d||1);b.x=clamp(a.x+nx*(a.r+b.r*.15),ox+b.r,ox+A-b.r);b.y=clamp(a.y+ny*(a.r+b.r*.15),oy+b.r,oy+A-b.r);b.dir=Math.atan2(ny,nx);b.f=1;continue}
    if((end||outs<want+.5)&&a.m>b.m*need&&d<a.r-b.r*.35){b.out=true;outs++;eats++;a.m+=b.m*.8;a.f=1;lastOut=b;b.tOut=t;b.by=a.i;S.kick(.04,.55);snd(0,(b.x-CX)/460,.85);snd(7,0,.55,.05);burst(parts,b.x,b.y,team[b.i].c,70,r,650);
     const rest=alive();if(rest.length===1){winner=team[rest[0].i];fanfare(S,snd)}}}
   if(end&&!winner){const rest=alive();if(rest.length>1&&t>T-2.3){rest.sort((a,b)=>b.m-a.m);for(const b of rest.slice(1)){b.out=true;outs++;burst(parts,b.x,b.y,team[b.i].c,40,r,500)}winner=team[rest[0].i];fanfare(S,snd)}}
