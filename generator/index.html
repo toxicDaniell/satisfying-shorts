@@ -3412,19 +3412,20 @@ function sAgar(r,T,P){
  let outs=0,winner=null,lastOut=null,eats=0;const alive=()=>B.filter(b=>!b.out);
  S.step=(dt,t,snd)=>{
   const al=alive(),want=(K-1)*Math.pow(clamp((t-1.5)/(T-3.8)),.9),behind=want-outs,duel=al.length===2&&t<Math.max(T*.82,T-4.5),end=t>T-2.5&&!winner;
-  const need=end?1.01:duel?9:behind<-.2?3:clamp(1.22-.1*behind,1.04,1.25),aggr=clamp(.6+.5*behind,.2,2)+(end?3:0);
+  const need=end?1.01:duel?9:behind<-.2?3:clamp(1.15-.18*behind,1.01,1.2),aggr=clamp(.6+.5*behind,.2,2)+(end?3:0);
   if(t<T*.7)while(food.length<140)addFood();
   for(const b of al){b.r=Math.sqrt(b.m);const spd=clamp(760*Math.pow(40/b.r,.45),330,820);
-   let tx=0,ty=0,best=1e9;
+   let tx=0,ty=0,best=1e9;const allow=end||outs<want+.5;b.esc=Math.max(0,(b.esc||0)-dt);
    for(const o of al){if(o===b)continue;const dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy)||1;
-    if(b.m>o.m*Math.min(need,1.08)){const sc=d/aggr;if(sc<best){best=sc;tx=dx/d;ty=dy/d}}else if(o.m>b.m*need&&d<o.r+260){const w=2.2;tx-=dx/d*w;ty-=dy/d*w;best=Math.min(best,1)}}
+    if(allow&&b.m>o.m*need&&!(o.esc>0)){const sc=d/aggr;if(sc<best&&d<750){best=sc;tx=dx/d;ty=dy/d}}else if(o.m>b.m*1.04&&d<o.r+300){const w=(allow?2.4:1)*(1-clamp((d-o.r)/300));tx-=dx/d*w;ty-=dy/d*w}}
+   const wm=170;if(b.x-ox<b.r+wm)tx+=(b.r+wm-(b.x-ox))/wm*2.2;if(ox+A-b.x<b.r+wm)tx-=(b.r+wm-(ox+A-b.x))/wm*2.2;if(b.y-oy<b.r+wm)ty+=(b.r+wm-(b.y-oy))/wm*2.2;if(oy+A-b.y<b.r+wm)ty-=(b.r+wm-(oy+A-b.y))/wm*2.2;
    if(best>420){let fd=1e9,fx=0,fy=0;for(const q of food){const dx=q.x-b.x,dy=q.y-b.y,d=dx*dx+dy*dy;if(d<fd){fd=d;fx=dx;fy=dy}}const d=Math.sqrt(fd)||1;tx+=fx/d;ty+=fy/d}
    const tl=Math.hypot(tx,ty)||1;const want2=Math.atan2(ty/tl,tx/tl);let da=want2-b.dir;while(da>Math.PI)da-=TAU;while(da<-Math.PI)da+=TAU;b.dir+=clamp(da,-6*dt,6*dt)+(r()-.5)*.15;
-   b.vx=Math.cos(b.dir)*spd;b.vy=Math.sin(b.dir)*spd;b.x=clamp(b.x+b.vx*dt,ox+b.r,ox+A-b.r);b.y=clamp(b.y+b.vy*dt,oy+b.r,oy+A-b.r);b.f=Math.max(0,b.f-dt*4);
-   for(let k=food.length-1;k>=0;k--){const q=food[k];if((q.x-b.x)**2+(q.y-b.y)**2<b.r*b.r){food.splice(k,1);b.m+=45;if(r()<.25)snd(b.i%8+3,(b.x-CX)/460,.22)}}}
+   const fin=t>Math.max(T*.82,T-4.5),sp2=spd*(b.esc>0&&!fin?1.5:1)*(best<1e9?(fin?1.9:1.25+clamp(.15*behind,0,.45)):1);b.vx=Math.cos(b.dir)*sp2;b.vy=Math.sin(b.dir)*sp2;b.x=clamp(b.x+b.vx*dt,ox+b.r,ox+A-b.r);b.y=clamp(b.y+b.vy*dt,oy+b.r,oy+A-b.r);b.f=Math.max(0,b.f-dt*4);
+   for(let k=food.length-1;k>=0;k--){const q=food[k];if((q.x-b.x)**2+(q.y-b.y)**2<b.r*b.r){food.splice(k,1);b.m=Math.min(b.m+14,150*150);if(r()<.25)snd(b.i%8+3,(b.x-CX)/460,.22)}}}
   for(const a of al)for(const b of al){if(a===b||a.out||b.out||winner)continue;const d=Math.hypot(a.x-b.x,a.y-b.y);
-   if(!end&&!(outs<want+.5&&a.m>b.m*need)&&a.m>b.m*1.04&&d<a.r-b.r*.2){const nx=(b.x-a.x)/(d||1),ny=(b.y-a.y)/(d||1);b.x=clamp(a.x+nx*(a.r+b.r*.15),ox+b.r,ox+A-b.r);b.y=clamp(a.y+ny*(a.r+b.r*.15),oy+b.r,oy+A-b.r);b.dir=Math.atan2(ny,nx);b.f=1;continue}
-   if((end||outs<want+.5)&&a.m>b.m*need&&d<a.r-b.r*.35){b.out=true;outs++;eats++;a.m+=b.m*.8;a.f=1;lastOut=b;b.tOut=t;b.by=a.i;S.kick(.04,.55);snd(0,(b.x-CX)/460,.85);snd(7,0,.55,.05);burst(parts,b.x,b.y,team[b.i].c,70,r,650);
+   if(!end&&!(outs<want+.5&&a.m>b.m*need)&&a.m>b.m*1.04&&d<a.r-b.r*.2){const nx=(b.x-a.x)/(d||1),ny=(b.y-a.y)/(d||1);b.x=clamp(a.x+nx*(a.r+b.r*.15),ox+b.r,ox+A-b.r);b.y=clamp(a.y+ny*(a.r+b.r*.15),oy+b.r,oy+A-b.r);const qx=CX-b.x,qy=(oy+A/2)-b.y,ql=Math.hypot(qx,qy)||1;b.dir=Math.atan2(ny+qy/ql*.9+nx*.6,nx+qx/ql*.9-ny*.6);b.esc=.9;b.f=1;continue}
+   if((end||outs<want+.5)&&a.m>b.m*need&&d<a.r-b.r*.1){b.out=true;outs++;eats++;a.m=Math.min(a.m+b.m*.8,150*150);a.f=1;lastOut=b;b.tOut=t;b.by=a.i;S.kick(.04,.55);snd(0,(b.x-CX)/460,.85);snd(7,0,.55,.05);burst(parts,b.x,b.y,team[b.i].c,70,r,650);
     const rest=alive();if(rest.length===1){winner=team[rest[0].i];fanfare(S,snd)}}}
   if(end&&!winner){const rest=alive();if(rest.length>1&&t>T-2.3){rest.sort((a,b)=>b.m-a.m);for(const b of rest.slice(1)){b.out=true;outs++;burst(parts,b.x,b.y,team[b.i].c,40,r,500)}winner=team[rest[0].i];fanfare(S,snd)}}
   stepParts(parts,dt);
