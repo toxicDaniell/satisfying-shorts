@@ -1607,5 +1607,45 @@
     "error": null,
     "via": "zapier",
     "note": "soccer seed 475465167 rejected: ended 2:2 DRAW without a winner"
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "C",
+    "publish_at": "2026-12-15T20:30:00-05:00",
+    "scene": 39,
+    "key": "elim",
+    "seed": 1430887636,
+    "dur": 30,
+    "file": "videos/2026-12-15-C-elim.mp4",
+    "title": "Pick a flag before the ring empties 👀",
+    "description": "10 country balls in a spinning ring with one gap: which flag is the last one inside?\nThe ring keeps turning, so the gap moves; any ball that bounces through it is OUT and crossed off below. Random physics, every run is different.\nIreland, Nigeria, Norway, Egypt, Poland… which one did you pick? 👇\nNew contest every day\n#lastoneinside #countryballs #flags #whowins",
+    "category_id": "24",
+    "hashtags": [
+      "#lastoneinside",
+      "#countryballs",
+      "#flags",
+      "#whowins"
+    ],
+    "tags": [
+      "spinning ring",
+      "country balls",
+      "last one inside",
+      "pick a flag",
+      "which country survives",
+      "10 countries",
+      "nigeria vs ireland",
+      "norway vs egypt",
+      "ball elimination",
+      "physics simulation",
+      "who wins"
+    ],
+    "video_id": "-y6IJOjBPKI",
+    "url": "https://www.youtube.com/shorts/-y6IJOjBPKI",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "note": "soccer seed 475465167 rejected: ended 2:2 DRAW without a winner",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/8711027af10326d6c1bc6b7d9bf78301955dce93/videos/2026-12-15-C-elim.mp4",
+    "video_seconds": 29.2
   }
 ]
