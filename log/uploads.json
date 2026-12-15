@@ -1531,5 +1531,44 @@
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/24c0363fbc729f14645226fc2181d585c9c1f47a/videos/2026-12-14-D-rps.mp4",
     "video_seconds": 29.5
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "A",
+    "publish_at": "2026-12-15T11:00:00-05:00",
+    "key": "sumo",
+    "scene": 41,
+    "seed": 1858745542,
+    "dur": 60,
+    "video_seconds": 59.3,
+    "file": "videos/2026-12-15-A-sumo.mp4",
+    "title": "10 countries, 1 shrinking ring: who's last on? 👇",
+    "description": "Sumo ring battle with 10 country balls: USA, Germany, Turkey, South Korea, Switzerland, Colombia and more.\nThe platform keeps shrinking and the balls charge each other; pushed off the edge = OUT, the last one on wins. Random physics, every run is different.\nWhich country did you pick? 👇\n#sumo #countryballs #lastoneon #whowins #flags",
+    "category_id": "24",
+    "hashtags": [
+      "#sumo",
+      "#countryballs",
+      "#lastoneon",
+      "#whowins",
+      "#flags"
+    ],
+    "tags": [
+      "sumo ring",
+      "shrinking platform",
+      "country balls",
+      "10 countries",
+      "last one on wins",
+      "usa vs germany",
+      "switzerland vs colombia",
+      "pick your country",
+      "push out battle",
+      "physics simulation",
+      "who wins"
+    ],
+    "video_id": "oSaS8bF65ws",
+    "url": "https://www.youtube.com/shorts/oSaS8bF65ws",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier"
   }
 ]
