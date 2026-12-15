@@ -34,6 +34,12 @@ be clearly different and give the viewer something:
   Built into the generator since 2026-12-10: the video ends ~1.4 s after the winner is shown (it loops back to the
   start for replays), the hook text pops in at second 0, and the end screen asks "Did you call it? 👇"-type questions.
   So contest videos are usually a little shorter than 30 / 60 s — that is intended.
+- **Analytics 2026-12-15 (38 videos):** contest videos are watched to 67–84 % on average, but only ~40–50 % of
+  viewers stay past the first second (battle and agar ~28 %), so every video stalls at ~1,000 views. Since then the
+  generator starts every contest already in motion (a short pre-roll is simulated before frame 0) and shows the
+  competing flags as a big "🇺🇸 🇨🇦 🇲🇽 …" line in the first 2 s.
+- **Scene weighting:** among the keys the repeat rule allows, prefer rps, pongwar, race, elim and sumo; use battle and
+  agar at most once in any 8 uploads (they lose the most viewers in the first second).
 - **Comments:** every description has one short, honest question that invites a comment as its LAST text line before
   the hashtags, e.g. "Who did you pick? 👇", "Did you call it before the end?", "Which country should we add next?".
   Never promise anything for comments/likes (no "like if…", no giveaways) — that is engagement bait.

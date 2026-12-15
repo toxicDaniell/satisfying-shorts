@@ -16,7 +16,7 @@ all YouTube-facing text is English).
    in the day, so the runs are at ~03:13, 04:13, 05:13 and 06:13 ET. If all four of today's slots already have a successful upload (or
    none is ≥ 20 min away), stop (nothing to do).
 2. **Pick a scene** per `PLAYBOOK.md`: CONTEST scenes only (rps, elim, battle, sumo, agar, soccer, cup, pongwar, race, paint),
-   never the same key twice in a row, at most 1 of one key in the last 5 uploads; follow the retention and monetization rules there. Pick a new random seed (any int < 2^31).
+   never the same key twice in a row, at most 1 of one key in the last 5 uploads, battle/agar at most once in 8 (see the playbook's weighting); follow the retention and monetization rules there. Pick a new random seed (any int < 2^31).
    **Duration rule (Daniell, 2026-12-10):** every day exactly ONE of the 4 videos is 60 s, the other three are 30 s.
    The 60 s slot changes randomly from day to day and is fixed per date by:
    `python3 -c "import hashlib;print('ABCD'[int(hashlib.md5(b'YYYY-MM-DD').hexdigest(),16)%4])"` (use today's New York
