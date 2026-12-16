@@ -34,6 +34,8 @@ be clearly different and give the viewer something:
   Built into the generator since 2026-12-10: the video ends ~1.4 s after the winner is shown (it loops back to the
   start for replays), the hook text pops in at second 0, and the end screen asks "Did you call it? 👇"-type questions.
   So contest videos are usually a little shorter than 30 / 60 s — that is intended.
+- **UPDATE 2026-12-17 (Daniell):** bricks, pi, chladni and fourier are retired too (too slow / not interesting). The
+  curiosity slot alternates split (now much faster: 4 balls at 0.5 s, 1,024 by ~15 s) and rings.
 - **RULES OF 2026-12-17 (analytics of 47 videos, these override the scene lists below):** every video stalls at the
   ~1,000-view test batch; the limiter is viewers swiping away in the first second. Best by views, first-second hold
   and likes: rps (1,806 views, 21 likes), race, chladni (19 likes), split, pi (51 % stayed), bricks (53 % stayed),

@@ -2251,19 +2251,20 @@ function ballPairs(B,e,hits){const cell=56,m=new Map();
 /* ---------- 1 -> hundreds ---------- */
 function sSplit(r,T,P){
  const S={key:'split',maxPer:2,tim:pick(r,['glass','bell'])};
- const R=430,cap=T>=60?1024:512,layer=mk(W,H),lg=layer.getContext('2d'),wg=glow([255,255,255],64);
- const a0=r()*TAU,balls=[{x:CX,y:CY-120,vx:Math.cos(a0)*540,vy:Math.sin(a0)*540,gen:0}];
- let bounces=0;const target=t=>Math.pow(2,Math.log2(cap)*clamp((t-.5)/(T-3.5))),rad=n=>Math.max(5,26/Math.pow(n,.27)),col=gn=>P.col((gn*.11)%1);
+ const R=430,cap=1024,layer=mk(W,H),lg=layer.getContext('2d'),wg=glow([255,255,255],64);
+ const a0=r()*TAU,balls=[{x:CX,y:CY-120,vx:Math.cos(a0)*900,vy:Math.sin(a0)*900,gen:0}];
+ let bounces=0,lastPow=0;const target=t=>Math.pow(2,Math.log2(cap)*Math.pow(clamp((t-.2)/(T-3.5)),.75)),rad=n=>Math.max(5,26/Math.pow(n,.27)),col=gn=>P.col((gn*.11)%1);
  S.step=(dt,t,snd)=>{
   lg.globalCompositeOperation='destination-out';lg.fillStyle='rgba(0,0,0,.14)';lg.fillRect(0,0,W,H);lg.globalCompositeOperation='lighter';lg.lineCap='round';
-  const rr=rad(balls.length),tg=Math.min(cap,Math.round(target(t))),born=[];
-  for(const b of balls){const ox=b.x,oy=b.y;b.x+=b.vx*dt;b.y+=b.vy*dt;const dx=b.x-CX,dy=b.y-CY,d=Math.hypot(dx,dy);
+  const rr=rad(balls.length),tg=Math.min(cap,Math.round(target(t))),born=[],vt=900+700*clamp(t/T);
+  for(const b of balls){const vm=Math.hypot(b.vx,b.vy)||1;b.vx*=vt/vm;b.vy*=vt/vm;const ox=b.x,oy=b.y;b.x+=b.vx*dt;b.y+=b.vy*dt;const dx=b.x-CX,dy=b.y-CY,d=Math.hypot(dx,dy);
    if(d+rr>R){const nx=dx/d,ny=dy/d,vn=b.vx*nx+b.vy*ny;b.x=CX+nx*(R-rr);b.y=CY+ny*(R-rr);
     if(vn>0){b.vx-=2*vn*nx;b.vy-=2*vn*ny;bounces++;snd((b.gen*3+bounces)%15,nx*.7,.45);
      if(balls.length+born.length<tg){const a=.25+r()*.25,c=Math.cos(a),s=Math.sin(a);
       born.push({x:b.x,y:b.y,vx:b.vx*c-b.vy*s,vy:b.vx*s+b.vy*c,gen:b.gen+1});const vx=b.vx*c+b.vy*s,vy=-b.vx*s+b.vy*c;b.vx=vx;b.vy=vy;b.gen++}}}
    lg.strokeStyle=rgba(col(b.gen),.55);lg.lineWidth=rr*1.3;lg.beginPath();lg.moveTo(ox,oy);lg.lineTo(b.x,b.y);lg.stroke()}
   for(const b of born)balls.push(b);
+  const pw=Math.floor(Math.log2(balls.length));if(pw>lastPow){lastPow=pw;S.kick(.012+.004*pw,.25);if(pw>=6)snd(12,0,.35)}
  };
  S.draw=()=>{};S.draw=(g,t)=>{
   g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=4;g.beginPath();g.arc(CX,CY,R+4,0,TAU);g.stroke();
@@ -3614,7 +3615,7 @@ function sPongWar(r,T,P){
 const SCENES=[sFill,sRays,sEllipse,sRings,sParticles,sPend,sSplit,sPoly,sGalton,sBowl,sSpiro,sDomino,sDouble,sRace,sSand,sBricks,sOrbit,sPack,sMaze,sSort,sBoids,sIllusion,sCradle,sFluid,sJelly,sTumbler,sPaint,sShatter,sLava,sKinetic,sPi,sMonte,sFourier,sSunflower,sChaos,sBrachisto,sWaves,sChladni,sRPS,sElim,sBattle,sSumo,sAgar,sSoccer,sCup,sPongWar];
 
 function makeScene(seed,T,type){
- const CT=[13,26,38,39,40,41,42,43,44,45].includes(type),r=rng(seed),P=palette(r),S=SCENES[type](r,CT?T+1.2:T,P);S.contest=CT;S.curio=[3,6,15,30,32,37].includes(type);
+ const CT=[13,26,38,39,40,41,42,43,44,45].includes(type),r=rng(seed),P=palette(r),S=SCENES[type](r,CT?T+1.2:T,P);S.contest=CT;S.curio=[3,6].includes(type);
  S.T=T;S.P=P;S.seed=seed;S.type=type;
 S.root=S.root||pick(r,[196,220,233.08,261.63,293.66]);
  const SC=pick(r,SCALES);if(!S.freq)S.freq=i=>{const o=Math.floor(i/5),k=((i%5)+5)%5;return S.root*Math.pow(2,(12*o+SC[k])/12)};
@@ -3703,7 +3704,7 @@ function buildAudio(ctx,S){
 const cv=document.getElementById('cv'),G=cv.getContext('2d',{alpha:false}),$=id=>document.getElementById(id);
 let dur=30,cur=null,lastType=-1,actx=null,au=null,base=0,frame=0,playing=false,busy=false,blob=null,dl=null;
 if(window.claude&&claude.use)claude.use('downloads').then(x=>dl=x).catch(()=>{});
-const CONTEST=[38,39,45,13,26,3,6,15,30,32,37],recent=[];function fresh(){let type;do type=pick(Math.random,CONTEST);while(recent.includes(type));recent.push(type);if(recent.length>5)recent.shift();return{seed:Math.floor(Math.random()*2**31),type}}
+const CONTEST=[38,39,45,13,26,6,3],recent=[];function fresh(){let type;do type=pick(Math.random,CONTEST);while(recent.includes(type));recent.push(type);if(recent.length>5)recent.shift();return{seed:Math.floor(Math.random()*2**31),type}}
 function load(spec){stop();cur=makeScene(spec.seed,dur,spec.type);frame=0;render(G,cur,0);blob=null;$('play').classList.remove('hide')}
 function stop(){playing=false;if(au){const m=au.master,t=actx.currentTime;m.gain.cancelScheduledValues(t);m.gain.setValueAtTime(m.gain.value,t);m.gain.linearRampToValueAtTime(0,t+.08);setTimeout(()=>m.disconnect(),200);au=null}}
 function play(){
