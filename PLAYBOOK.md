@@ -9,9 +9,9 @@ Build publish_at from the zone so daylight saving is handled.
 | Slot | Publish at (ET) | Pacific | Riga (winter) | Why |
 |---|---|---|---|---|
 | A | 11:00 | 08:00 | 18:00 | Late-morning scroll in the East, commute/breakfast in the West; gets seeded before the lunch peak |
-| ~~B~~ | ~~15:30~~ | | ~~22:30~~ | Dropped 2026-12-17: the 4th video of the day (by UTC day) always got ~0 views — YouTube seems to push only ~3 Shorts/day for this channel |
+| B | 15:30 | 12:30 | 22:30 | After school/work in the East, lunch in the West (Shorts midday window ≈12–3 PM) |
 | C | 20:30 | 17:30 | 03:30 | Evening peak in the East (≈7–9 PM), after-work in the West |
-| D | 23:30 | 20:30 | 06:30 (next day) | Prime time on the West Coast / Vancouver (≈8–9 PM PT), late-night scroll in the East |
+| ~~D~~ | ~~23:30~~ | | ~~06:30~~ | Dropped 2026-12-17: with 4 videos a day the last one of each UTC day got ~0 views (YouTube pushes ~3 Shorts/day for this channel); with 3 a day (A, B, C) all of them got ~900–1,400 |
 Never publish two videos closer than 3 h. Friday and Sunday get the strongest scenes of the week.
 
 ## Monetization & policy guardrails (YouTube Partner Program — "inauthentic content")
@@ -77,7 +77,7 @@ be clearly different and give the viewer something:
 - Write every title and description as an open question or a bet with the viewer: "who wins?", "pick a side",
   "which country survives?", "guess before the end" — the answer comes only at the end (and must be true).
 - Duration: every day exactly one video is 60 s and two are 30 s; the 60 s slot is picked per date as CLAUDE.md step 2 says
-  (it moves randomly between A/C/D from day to day). No 20 s videos.
+  (it moves randomly between A/B/C from day to day). No 20 s videos.
 - Videos end with a crossfade into their first frame, so the loop is seamless — write the title so it also works on a
   rewatch ("Wait for the last second…", "Watch it again — did you see…?" only when true).
 - The title + first on-screen caption should pose a question or a goal the viewer wants resolved.
