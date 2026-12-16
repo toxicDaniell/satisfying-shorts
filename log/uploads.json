@@ -1686,5 +1686,44 @@
     "note": null,
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/c4aab3dad91b02a844bc74b0819d245362c8eef9/videos/2026-12-15-D-pongwar.mp4",
     "video_seconds": 30.0
+  },
+  {
+    "date": "2026-12-16",
+    "slot": "A",
+    "publish_at": "2026-12-16T11:00:00-05:00",
+    "key": "race",
+    "scene": 13,
+    "seed": 1376962532,
+    "dur": 60,
+    "video_seconds": 57.9,
+    "file": "videos/2026-12-16-A-race.mp4",
+    "title": "6-country marble race: pick yours 👇",
+    "description": "USA, Canada, Mexico, Italy, Greece and Jamaica roll down one zigzag course — only one crosses the line first.\nRandom physics, every run is different: the lead changes on the pegs and ramps all the way down.\nWhich country did you pick? 👇\n#marblerace #countries #flags #whowins",
+    "category_id": "24",
+    "hashtags": [
+      "#marblerace",
+      "#countries",
+      "#flags",
+      "#whowins"
+    ],
+    "tags": [
+      "marble race",
+      "6 countries",
+      "country marbles",
+      "usa vs canada vs mexico",
+      "italy vs greece",
+      "jamaica",
+      "pick your country",
+      "which country wins",
+      "race to the finish",
+      "physics simulation",
+      "who wins"
+    ],
+    "video_id": "xuhNbsJtlCE",
+    "url": "https://www.youtube.com/shorts/xuhNbsJtlCE",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/a29d2677b55ef709f26c5950fa5743837e4213f5/videos/2026-12-16-A-race.mp4"
   }
 ]
