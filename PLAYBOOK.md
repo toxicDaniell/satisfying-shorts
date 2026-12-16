@@ -34,6 +34,14 @@ be clearly different and give the viewer something:
   Built into the generator since 2026-12-10: the video ends ~1.4 s after the winner is shown (it loops back to the
   start for replays), the hook text pops in at second 0, and the end screen asks "Did you call it? 👇"-type questions.
   So contest videos are usually a little shorter than 30 / 60 s — that is intended.
+- **RULES OF 2026-12-17 (analytics of 47 videos, these override the scene lists below):** every video stalls at the
+  ~1,000-view test batch; the limiter is viewers swiping away in the first second. Best by views, first-second hold
+  and likes: rps (1,806 views, 21 likes), race, chladni (19 likes), split, pi (51 % stayed), bricks (53 % stayed),
+  rings. 60 s videos were watched only 32–45 % → no more 60 s. Battle / agar / sumo lost ~70 % of viewers in the
+  first second; soccer / cup never got pushed → all retired. Daily mix: 1 curiosity video (bricks, split, pi,
+  chladni, rings, fourier — 20 s) + 2 contests (rps, race, elim, pongwar, paint — 30 s), see CLAUDE.md step 2.
+  Curiosity videos also start mid-action and end with a "Was your guess right? 👇" prompt; their hooks ask the viewer
+  to guess (the number, the shape, the final count) — write titles the same way ("Guess the shape before it's done 👇").
 - **Analytics 2026-12-15 (38 videos):** contest videos are watched to 67–84 % on average, but only ~40–50 % of
   viewers stay past the first second (battle and agar ~28 %), so every video stalls at ~1,000 views. Since then the
   generator starts every contest already in motion (a short pre-roll is simulated before frame 0) and shows the

@@ -2149,7 +2149,7 @@ function sRings(r,T,P){
   g.restore();
  };
  S.stat=()=>[act>=Nr?'ESCAPED!':`RINGS LEFT: ${Nr-act}`,plus?`${balls.length} ball${balls.length>1?'s':''}`:`${bounces} bounces`];
- S.cap={hook:plus?'Every escape adds a new ball':pick(r,[`Can it escape all ${Nr} rings?`,`${Nr} rings. One tiny ball.`]),
+ S.cap={hook:plus?'Every escape adds a new ball 👀':pick(r,[`Can it escape all ${Nr} rings? Bet 👇`,`${Nr} rings. One tiny ball. Will it make it?`]),
   mid:pick(r,['It’s speeding up…','Only a few left…','Almost there…']),end:pick(r,['FREEDOM 🕊️','It made it!','Escaped 😮‍💨'])};
  return S;
 }
@@ -2272,7 +2272,7 @@ function sSplit(r,T,P){
   for(const b of balls){g.fillStyle=rgba(col(b.gen));g.beginPath();g.arc(b.x,b.y,rr,0,TAU);g.fill()}
  };
  S.stat=()=>[`BALLS: ${balls.length}`,`${bounces} bounces`];
- S.cap={hook:pick(r,['Every bounce = 2 balls','1 ball. Every bounce it splits.','Every time it bounces, it doubles']),
+ S.cap={hook:pick(r,['1 ball → how many at the end? Guess 👇','Every bounce it doubles — guess the final count 👇','1 ball. Every bounce it splits 🤯']),
   mid:pick(r,[`Will it reach ${cap}?`,'It’s getting crowded…']),end:pick(r,[`1 → ${cap} 🤯`,`${cap} balls 😮‍💨`])};
  return S;
 }
@@ -2585,7 +2585,7 @@ function sBricks(r,T,P){
   g.fillStyle='#fff';for(const b of balls){g.beginPath();g.arc(b.x,b.y,br,0,TAU);g.fill()}
  };
  S.stat=()=>[left?`BLOCKS LEFT: ${left}`:'CLEARED ✓',`${balls.length} ball${balls.length>1?'s':''}`];
- S.cap={hook:pick(r,[`Ball vs ${total} blocks`,'Can it break them all?',`${total} blocks. Watch them disappear.`]),mid:pick(r,['More balls are coming…','Only a few left…']),end:()=>left?'So close 😮‍💨':'Every. Single. Block. ✨'};
+ S.cap={hook:pick(r,[`Can 1 ball break all ${total} blocks? 👀`,`${total} blocks vs 1 ball — bet on it 👇`,`Will it clear all ${total}? Guess 👇`]),mid:pick(r,['More balls are coming…','Only a few left…']),end:()=>left?'So close 😮‍💨':'Every. Single. Block. ✨'};
  return S;
 }
 
@@ -3031,7 +3031,7 @@ function sPi(r,T,P){
   g.fillStyle='rgba(255,255,255,.95)';g.font=`800 190px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.fillText(String(n),CX,floorY-420);
   g.font=`600 34px ${FONT}`;g.fillStyle='rgba(255,255,255,.55)';g.fillText(`mass ratio ${label(k)}`,CX,floorY-300);g.restore()};
  S.stat=t=>{const[k]=sim(t);return[`ROUND ${k+1} OF ${nph}`,'count the collisions']};
- S.cap={hook:pick(r,['These blocks secretly calculate π 🤯','Count the collisions…','Why does this count π? 🤯']),mid:pick(r,['Now 100× heavier… watch the counter','Look at the digits 👀']),end:pick(r,['3.141… = π from bouncing blocks 🤯','Physics computed π 🤯'])};
+ S.cap={hook:pick(r,['Guess the number of collisions 👇','These blocks secretly count π 🤯','Bet: how many hits? 👇']),mid:pick(r,['Now 100× heavier… watch the counter','Look at the digits 👀']),end:pick(r,['3.141… = π from bouncing blocks 🤯','Physics computed π 🤯'])};
  return S;
 }
 
@@ -3073,7 +3073,7 @@ function sFourier(r,T,P){
   g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=2;g.beginPath();j.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
   const e=j[j.length-1];g.globalCompositeOperation='lighter';g.drawImage(wg,e[0]-40,e[1]-40,80,80);g.restore()};
  S.stat=t=>[`${K} SPINNING CIRCLES`,`${Math.min(100,Math.floor(clamp(t/D)*100))}% drawn`];
- S.cap={hook:pick(r,['Only spinning circles. Guess the shape 👀','Circles can draw anything ✨',`${K} circles are drawing something…`]),mid:pick(r,['Guess what it is 👇','Can you see it yet?']),end:`It’s ${names[key]} — Fourier series`};
+ S.cap={hook:pick(r,['Guess the shape before it’s done 👇','Only circles. What are they drawing? 👀',`${K} circles draw a secret shape — guess 👇`]),mid:pick(r,['Guess what it is 👇','Can you see it yet?']),end:`It’s ${names[key]} — Fourier series`};
  return S;
 }
 
@@ -3171,7 +3171,7 @@ function sChladni(r,T,P){
   g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=3;g.strokeRect(ox,oy,A,A);g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.arc(CX,oy+A/2,8,0,TAU);g.fill();
   const c=P.col(.25);g.fillStyle=rgba(c.map(v=>Math.min(255,v+70)));for(let i=0;i<N;i++)g.fillRect(ox+X[i]*A-1.6,oy+Y[i]*A-1.6,3.2,3.2);g.restore()};
  S.stat=t=>{const k=Math.min(cnt-1,Math.floor(t/seg));return[`MODE (${seq[k][0]}, ${seq[k][1]})`,`pattern ${k+1} of ${cnt}`]};
- S.cap={hook:pick(r,['This is what sound looks like 🔊','Sand on a vibrating plate… watch','Every note draws a different pattern 🔊']),mid:pick(r,['Higher note, more lines…','Watch the sand jump 👀']),end:pick(r,['Chladni patterns ✨','Sound made visible 🔊'])};
+ S.cap={hook:pick(r,['This is what sound looks like 🔊','Guess the next pattern 👇','Sand dances to sound — watch 🔊']),mid:pick(r,['Higher note, more lines…','Watch the sand jump 👀']),end:pick(r,['Chladni patterns ✨','Sound made visible 🔊'])};
  return S;
 }
 
@@ -3614,7 +3614,7 @@ function sPongWar(r,T,P){
 const SCENES=[sFill,sRays,sEllipse,sRings,sParticles,sPend,sSplit,sPoly,sGalton,sBowl,sSpiro,sDomino,sDouble,sRace,sSand,sBricks,sOrbit,sPack,sMaze,sSort,sBoids,sIllusion,sCradle,sFluid,sJelly,sTumbler,sPaint,sShatter,sLava,sKinetic,sPi,sMonte,sFourier,sSunflower,sChaos,sBrachisto,sWaves,sChladni,sRPS,sElim,sBattle,sSumo,sAgar,sSoccer,sCup,sPongWar];
 
 function makeScene(seed,T,type){
- const CT=[13,26,38,39,40,41,42,43,44,45].includes(type),r=rng(seed),P=palette(r),S=SCENES[type](r,CT?T+1.2:T,P);S.contest=CT;
+ const CT=[13,26,38,39,40,41,42,43,44,45].includes(type),r=rng(seed),P=palette(r),S=SCENES[type](r,CT?T+1.2:T,P);S.contest=CT;S.curio=[3,6,15,30,32,37].includes(type);
  S.T=T;S.P=P;S.seed=seed;S.type=type;
 S.root=S.root||pick(r,[196,220,233.08,261.63,293.66]);
  const SC=pick(r,SCALES);if(!S.freq)S.freq=i=>{const o=Math.floor(i/5),k=((i%5)+5)%5;return S.root*Math.pow(2,(12*o+SC[k])/12)};
@@ -3628,8 +3628,8 @@ S.root=S.root||pick(r,[196,220,233.08,261.63,293.66]);
  if(bs==='dots'){g.fillStyle='rgba(255,255,255,.05)';for(let y=20;y<H;y+=40)for(let x=20;x<W;x+=40)g.fillRect(x-1.5,y-1.5,3,3)}
  if(bs==='stars')for(let i=0;i<260;i++){g.fillStyle=`rgba(255,255,255,${.05+r()*.35})`;const s=r()*2.2+.6;g.fillRect(r()*W,r()*H,s,s)}
  S.bg=bg;
- const PRE={39:1.1,40:1.1,41:1.1,42:1.3,43:.5,44:.5,13:1.15,26:.6,45:.4,38:.3}[type]||0;
- if(CT&&PRE>0){const st=S.step,dr=S.draw,sa=S.stat;for(let i=0;i<Math.round(PRE*FPS);i++)st(1/FPS,i/FPS,()=>{});S.step=(dt,t,snd)=>st(dt,t+PRE,snd);S.draw=(g,t)=>dr(g,t+PRE);S.stat=t=>sa(t+PRE);S.pre=PRE}
+ const PRE={3:.5,6:1.8,15:.7,30:1.6,32:1.2,37:1.6,39:1.1,40:1.1,41:1.1,42:1.3,43:.5,44:.5,13:1.15,26:.6,45:.4,38:.3}[type]||0;
+ if((CT||S.curio)&&PRE>0){const st=S.step,dr=S.draw,sa=S.stat;for(let i=0;i<Math.round(PRE*FPS);i++)st(1/FPS,i/FPS,()=>{});S.step=(dt,t,snd)=>st(dt,t+PRE,snd);S.draw=(g,t)=>dr(g,t+PRE);S.stat=t=>sa(t+PRE);S.pre=PRE}
  S._punch=0;S._shake=0;return S;
 }
 
@@ -3647,7 +3647,7 @@ function drawCaptions(g,S,t){
  g.save();g.translate(CX,292);g.scale(sc,sc);g.globalAlpha=k;g.font=`800 66px ${FONT}`;g.textAlign='center';g.textBaseline='middle';
  g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=20;g.fillStyle='#fff';
  const L=wrap(g,txt,880),lh=78;L.forEach((l,i)=>g.fillText(l,0,(i-(L.length-1)/2)*lh));g.restore();
- if(S.contest&&t>=te){const q=['Did you call it? 👇','Who were you rooting for? 👇','Called it? Comment 👇','Was your pick right? 👇'][S.seed%4];
+ if((S.contest||S.curio)&&t>=te){const q=(S.curio?['Was your guess right? 👇','Did you guess it? 👇','What did you guess? 👇','Called it? Comment 👇']:['Did you call it? 👇','Who were you rooting for? 👇','Called it? Comment 👇','Was your pick right? 👇'])[S.seed%4];
   g.save();g.globalAlpha=clamp((t-te-.25)/.3);g.font=`700 40px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=14;g.fillStyle='#ffd400';g.fillText(q,CX,292+L.length*39+34);g.restore()}
  let[m,s,mc]=S.stat(t);if(S.contest&&S.vsFlags&&S.vsTeams&&t<2.2){m=S.vsTeams.slice(0,8).map(x=>x.e).join(' ');s='pick your country 👇';mc=null}if(m!==S._ls){S._ls=m;S._lt=t}const bump=1+.08*Math.max(0,1-(t-S._lt)/.18);
  g.save();g.textAlign='center';g.textBaseline='middle';g.translate(CX,448);g.scale(bump,bump);g.font=`800 54px ${FONT}`;g.fillStyle=rgba(mc||S.P.col(.2));g.fillText(m,0,0);g.restore();
@@ -3703,7 +3703,7 @@ function buildAudio(ctx,S){
 const cv=document.getElementById('cv'),G=cv.getContext('2d',{alpha:false}),$=id=>document.getElementById(id);
 let dur=30,cur=null,lastType=-1,actx=null,au=null,base=0,frame=0,playing=false,busy=false,blob=null,dl=null;
 if(window.claude&&claude.use)claude.use('downloads').then(x=>dl=x).catch(()=>{});
-const CONTEST=[38,39,40,41,42,43,44,45,13,26],recent=[];function fresh(){let type;do type=pick(Math.random,CONTEST);while(recent.includes(type));recent.push(type);if(recent.length>5)recent.shift();return{seed:Math.floor(Math.random()*2**31),type}}
+const CONTEST=[38,39,45,13,26,3,6,15,30,32,37],recent=[];function fresh(){let type;do type=pick(Math.random,CONTEST);while(recent.includes(type));recent.push(type);if(recent.length>5)recent.shift();return{seed:Math.floor(Math.random()*2**31),type}}
 function load(spec){stop();cur=makeScene(spec.seed,dur,spec.type);frame=0;render(G,cur,0);blob=null;$('play').classList.remove('hide')}
 function stop(){playing=false;if(au){const m=au.master,t=actx.currentTime;m.gain.cancelScheduledValues(t);m.gain.setValueAtTime(m.gain.value,t);m.gain.linearRampToValueAtTime(0,t+.08);setTimeout(()=>m.disconnect(),200);au=null}}
 function play(){

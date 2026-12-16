@@ -15,12 +15,14 @@ all YouTube-facing text is English).
    is better: Windsor's shared daily YouTube upload capacity resets at midnight Pacific (03:00 ET) and runs out later
    in the day, so the runs are at ~03:13, 04:13 and 05:13 ET. If all three of today's slots already have a successful upload (or
    none is ≥ 20 min away), stop (nothing to do).
-2. **Pick a scene** per `PLAYBOOK.md`: CONTEST scenes only (rps, elim, battle, sumo, agar, soccer, cup, pongwar, race, paint),
-   never the same key twice in a row, at most 1 of one key in the last 5 uploads, battle/agar at most once in 8 (see the playbook's weighting); follow the retention and monetization rules there. Pick a new random seed (any int < 2^31).
-   **Duration rule (Daniell, 2026-12-10):** every day exactly ONE of the 3 videos is 60 s, the other two are 30 s.
-   The 60 s slot changes randomly from day to day and is fixed per date by:
-   `python3 -c "import hashlib;print('ABC'[int(hashlib.md5(b'YYYY-MM-DD').hexdigest(),16)%3])"` (use today's New York
-   date). If this run's slot is that letter → `--dur 60`, otherwise `--dur 30`. (A re-upload from step 0 keeps its file.)
+2. **Pick a scene** per `PLAYBOOK.md` (rules of 2026-12-17, based on the channel analytics): every day ONE "curiosity" video
+   and TWO contest videos. The curiosity slot changes per date:
+   `python3 -c "import hashlib;print('ABC'[int(hashlib.md5(b'YYYY-MM-DD').hexdigest(),16)%3])"` (today's New York date).
+   - Curiosity slot → one of **bricks 15, split 6, pi 30, chladni 37, rings 3, fourier 32**, `--dur 20`.
+   - Other two slots → one of **rps 38, race 13, elim 39, pongwar 45, paint 26**, `--dur 30`.
+   - Never the same key twice in a row; at most 1 of one key in the last 5 uploads. **No 60 s videos.** Retired (never
+     upload): battle, agar, sumo, soccer, cup, kinetic, cradle, waves, brachisto, galton and every other scene.
+   Pick a new random seed (any int < 2^31). (A re-upload from step 0 keeps its file.)
 3. **Render:** `python3 render.py --scene N --dur D --seed S --out videos/YYYY-MM-DD-<slot>-<key>.mp4`
    (takes 2–12 min — give the command a 15-minute timeout, or run it in the background and wait for it). It prints JSON with the on-screen captions (hook/mid/end) and `video_seconds` (contest videos end ~1.4 s after the winner, so they are often a bit shorter than --dur; that is intended) — the title and description must fit
    what is on screen. If it fails, retry once with another seed, then another scene.
