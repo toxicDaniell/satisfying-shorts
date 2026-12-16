@@ -1764,5 +1764,45 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/91320b8f2c2357c31c130375e914a089c0db39a4/videos/2026-12-16-B-rps.mp4"
+  },
+  {
+    "date": "2026-12-16",
+    "slot": "C",
+    "publish_at": "2026-12-16T20:30:00-05:00",
+    "key": "sumo",
+    "scene": 41,
+    "seed": 1447571325,
+    "dur": 30,
+    "video_seconds": 28.0,
+    "file": "videos/2026-12-16-C-sumo.mp4",
+    "title": "Sumo ring, 8 colors: who stays on? 👀",
+    "description": "8 colored balls charge each other on a sumo platform that keeps shrinking — get pushed off and you're out.\nThe last ball still on the ring wins. Random physics, every run is different.\nWhich color did you back from the start? 👇\n#sumo #pushout #pickacolor #whowins #satisfying",
+    "category_id": "24",
+    "hashtags": [
+      "#sumo",
+      "#pushout",
+      "#pickacolor",
+      "#whowins",
+      "#satisfying"
+    ],
+    "tags": [
+      "sumo ball battle",
+      "shrinking platform",
+      "8 colors",
+      "last one standing",
+      "pick a color",
+      "push off the edge",
+      "which ball wins",
+      "ring battle",
+      "physics simulation",
+      "oddly satisfying",
+      "who wins"
+    ],
+    "video_id": "BFbNIKJa5fU",
+    "url": "https://www.youtube.com/shorts/BFbNIKJa5fU",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/4e67b6ef04074c3ad4892965d984fe408cceba21/videos/2026-12-16-C-sumo.mp4"
   }
 ]
