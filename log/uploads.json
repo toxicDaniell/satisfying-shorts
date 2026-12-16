@@ -1804,5 +1804,45 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/4e67b6ef04074c3ad4892965d984fe408cceba21/videos/2026-12-16-C-sumo.mp4"
+  },
+  {
+    "date": "2026-12-16",
+    "slot": "D",
+    "publish_at": "2026-12-16T23:30:00-05:00",
+    "key": "soccer",
+    "scene": 43,
+    "seed": 526213589,
+    "dur": 30,
+    "file": "videos/2026-12-16-D-soccer.mp4",
+    "title": "Nigeria vs Canada ball football: pick a side ⚽",
+    "description": "Nigeria vs Canada, 2 players each, one ball — who scores more before the whistle? Pick your team before kickoff.\n\nEvery player is a bouncing ball: they chase the soccer ball and knock it with real elastic collisions, so a tiny change in angle can send it into either goal. Random physics, every match plays out differently.\n\nWho were you rooting for? 👇\n\n#soccer #ballfootball #countries #flags #whowins",
+    "category_id": "24",
+    "hashtags": [
+      "#soccer",
+      "#ballfootball",
+      "#countries",
+      "#flags",
+      "#whowins"
+    ],
+    "tags": [
+      "ball football",
+      "nigeria vs canada",
+      "2v2 soccer",
+      "country balls soccer",
+      "pick your team",
+      "which country wins",
+      "physics soccer",
+      "live score",
+      "bouncing balls",
+      "physics simulation",
+      "who wins"
+    ],
+    "video_id": "_zHQEnee5PE",
+    "url": "https://www.youtube.com/shorts/_zHQEnee5PE",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "video_seconds": 29.9,
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/ab0803081fc97a955e0e1dcf31397cd9f38e009a/videos/2026-12-16-D-soccer.mp4"
   }
 ]
