@@ -1,7 +1,7 @@
 # satisfying-shorts — automatic YouTube Shorts pipeline
 
 This repo holds the video generator, the render script, the metadata rules and the upload log.
-A scheduled task runs four times a day; each run makes and uploads ONE Short. Owner: Daniell (writes in Russian;
+A scheduled task runs three times a day; each run makes and uploads ONE Short. Owner: Daniell (writes in Russian;
 all YouTube-facing text is English).
 
 ## One run, step by step
@@ -10,16 +10,16 @@ all YouTube-facing text is English).
    commit that added it) with publish_at = THIS run's slot, then sets that entry's `retry` to `"done"` (or keeps
    `"pending"` with the new error if it fails again — after 2 failed runs set it to `"dropped"`) and logs this run as
    a normal entry (`"reupload_of": "<file>"`). Journal + report as usual. Scene rotation counts it as this slot's scene.
-1. **Which slot.** Today's publish slots (America/New_York): **A** 11:00, **B** 15:30, **C** 20:30, **D** 23:30. This run takes the
+1. **Which slot.** Today's publish slots (America/New_York): **A** 11:00, **C** 20:30, **D** 23:30 (slot B 15:30 was dropped on 2026-12-17: the 4th daily video always got ~0 views). This run takes the
    EARLIEST of them that has no successful upload in the log yet and is still at least 20 min away. Uploading early
    is better: Windsor's shared daily YouTube upload capacity resets at midnight Pacific (03:00 ET) and runs out later
-   in the day, so the runs are at ~03:13, 04:13, 05:13 and 06:13 ET. If all four of today's slots already have a successful upload (or
+   in the day, so the runs are at ~03:13, 04:13 and 05:13 ET. If all three of today's slots already have a successful upload (or
    none is ≥ 20 min away), stop (nothing to do).
 2. **Pick a scene** per `PLAYBOOK.md`: CONTEST scenes only (rps, elim, battle, sumo, agar, soccer, cup, pongwar, race, paint),
    never the same key twice in a row, at most 1 of one key in the last 5 uploads, battle/agar at most once in 8 (see the playbook's weighting); follow the retention and monetization rules there. Pick a new random seed (any int < 2^31).
-   **Duration rule (Daniell, 2026-12-10):** every day exactly ONE of the 4 videos is 60 s, the other three are 30 s.
+   **Duration rule (Daniell, 2026-12-10):** every day exactly ONE of the 3 videos is 60 s, the other two are 30 s.
    The 60 s slot changes randomly from day to day and is fixed per date by:
-   `python3 -c "import hashlib;print('ABCD'[int(hashlib.md5(b'YYYY-MM-DD').hexdigest(),16)%4])"` (use today's New York
+   `python3 -c "import hashlib;print('ACD'[int(hashlib.md5(b'YYYY-MM-DD').hexdigest(),16)%3])"` (use today's New York
    date). If this run's slot is that letter → `--dur 60`, otherwise `--dur 30`. (A re-upload from step 0 keeps its file.)
 3. **Render:** `python3 render.py --scene N --dur D --seed S --out videos/YYYY-MM-DD-<slot>-<key>.mp4`
    (takes 2–12 min — give the command a 15-minute timeout, or run it in the background and wait for it). It prints JSON with the on-screen captions (hook/mid/end) and `video_seconds` (contest videos end ~1.4 s after the winner, so they are often a bit shorter than --dur; that is intended) — the title and description must fit
