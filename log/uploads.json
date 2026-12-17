@@ -1920,5 +1920,43 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/0acf236cfaddb6e33dd63b3dbc03f3b0050c69ea/videos/2026-12-17-B-paint.mp4"
+  },
+  {
+    "date": "2026-12-17",
+    "slot": "C",
+    "publish_at": "2026-12-17T20:30:00-05:00",
+    "key": "elim",
+    "scene": 39,
+    "seed": 1992136219,
+    "dur": 30,
+    "video_seconds": 29.8,
+    "file": "videos/2026-12-17-C-elim.mp4",
+    "title": "10 flags, 1 spinning ring: who's last? 👀",
+    "description": "Ten country balls bounce inside a spinning ring with one gap: the USA, Canada, Germany, Poland, Ukraine, Finland and more.\nWhoever slips through the gap is out, and the ring keeps turning, so the escape route moves all the time. Random physics, every run is different.\nWhich country did you pick? 👇\n#lastoneinside #countryballs #whowins #flags",
+    "category_id": "24",
+    "hashtags": [
+      "#lastoneinside",
+      "#countryballs",
+      "#whowins",
+      "#flags"
+    ],
+    "tags": [
+      "country balls",
+      "last one inside",
+      "spinning ring",
+      "which country survives",
+      "pick your country",
+      "ball escape",
+      "elimination",
+      "flags",
+      "physics simulation",
+      "who wins"
+    ],
+    "video_id": "SAD6v_QZEwg",
+    "url": "https://www.youtube.com/shorts/SAD6v_QZEwg",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/4530adc8245e1c2cf2275f08cc6af0fef6562ccc/videos/2026-12-17-C-elim.mp4"
   }
 ]
