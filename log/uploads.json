@@ -1844,5 +1844,43 @@
     "via": "zapier",
     "video_seconds": 29.9,
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/ab0803081fc97a955e0e1dcf31397cd9f38e009a/videos/2026-12-16-D-soccer.mp4"
+  },
+  {
+    "date": "2026-12-17",
+    "slot": "A",
+    "publish_at": "2026-12-17T11:00:00-05:00",
+    "key": "split",
+    "scene": 6,
+    "seed": 437316306,
+    "dur": 20,
+    "video_seconds": 20.0,
+    "file": "videos/2026-12-17-A-split.mp4",
+    "title": "Every bounce splits it: will it hit 1024? 👇",
+    "description": "One bouncing ball doubles itself until the whole circle glows with 1,024 balls.\nEvery time a ball hits the wall it splits in two — that's exponential growth: just 10 doublings take 1 ball to 1,024.\nSound on 🔊\nDid you guess it would make it? 👇\n#bouncingball #physicssimulation #oddlysatisfying #satisfyingsounds",
+    "category_id": "24",
+    "hashtags": [
+      "#bouncingball",
+      "#physicssimulation",
+      "#oddlysatisfying",
+      "#satisfyingsounds"
+    ],
+    "tags": [
+      "ball splits every bounce",
+      "1 to 1024",
+      "exponential growth",
+      "doubling balls",
+      "bouncing ball",
+      "guess the result",
+      "ball in a circle",
+      "physics simulation",
+      "oddly satisfying",
+      "satisfying sounds"
+    ],
+    "video_id": "izy3vuEFqT8",
+    "url": "https://www.youtube.com/shorts/izy3vuEFqT8",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/f39c08b8b8f93ed043e67a8b4e9572c8494b8d0a/videos/2026-12-17-A-split.mp4"
   }
 ]
