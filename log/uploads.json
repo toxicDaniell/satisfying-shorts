@@ -1997,5 +1997,44 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/0f2123818aea241bc04d92ebcb13e656aa7808e5/videos/2026-12-18-A-pongwar.mp4"
+  },
+  {
+    "date": "2026-12-18",
+    "slot": "B",
+    "publish_at": "2026-12-18T15:30:00-05:00",
+    "key": "rings",
+    "scene": 3,
+    "seed": 1568844157,
+    "dur": 20,
+    "video_seconds": 20.0,
+    "file": "videos/2026-12-18-B-rings.mp4",
+    "title": "11 spinning rings, 1 tiny ball: will it escape? 👇",
+    "description": "One small ball is trapped inside 11 spinning rings. Each ring has a gap, and the ball only gets out when it bounces at the exact moment its path lines up with that gap. Every escape shatters a ring. Guess how many bounces it takes before you see the counter.\n\nThe ball bounces without losing speed, while each ring turns at its own rate, so the gaps keep drifting: sometimes it slips through at once, sometimes it bounces dozens of times first.\n\nHow many bounces did you guess? 👇\n#escaperings #bouncingball #physicssimulation #satisfying",
+    "category_id": "28",
+    "hashtags": [
+      "#escaperings",
+      "#bouncingball",
+      "#physicssimulation",
+      "#satisfying"
+    ],
+    "tags": [
+      "escape the rings",
+      "ball in spinning rings",
+      "11 rings",
+      "guess the bounces",
+      "will it escape",
+      "bouncing ball",
+      "ring escape",
+      "neon rings",
+      "physics simulation",
+      "satisfying video"
+    ],
+    "video_id": "ts5qq9kHV5I",
+    "url": "https://www.youtube.com/shorts/ts5qq9kHV5I",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/5f32558197fc378d9a35a8360f3b30d5aaf93e33/videos/2026-12-18-B-rings.mp4",
+    "note": "escaped after 62 bounces; bounce counter is visible on screen the whole video"
   }
 ]
