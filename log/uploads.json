@@ -1958,5 +1958,43 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/4530adc8245e1c2cf2275f08cc6af0fef6562ccc/videos/2026-12-17-C-elim.mp4"
+  },
+  {
+    "date": "2026-12-18",
+    "slot": "A",
+    "publish_at": "2026-12-18T11:00:00-05:00",
+    "key": "pongwar",
+    "scene": 45,
+    "seed": 1143257599,
+    "dur": 30,
+    "video_seconds": 30.0,
+    "file": "videos/2026-12-18-A-pongwar.mp4",
+    "title": "USA vs Canada vs Korea vs Colombia 👇",
+    "description": "Four country flags fight over one square box in a Pong Wars battle: pick yours before it ends.\nEach flag's ball flips every square of another team it hits, and at about 60% the last-place team gets 2 extra balls for a comeback. Random physics, every run is different.\nWhich country did you pick? 👇\n#pongwars #countries #flags #whowins",
+    "category_id": "24",
+    "hashtags": [
+      "#pongwars",
+      "#countries",
+      "#flags",
+      "#whowins"
+    ],
+    "tags": [
+      "pong wars",
+      "usa vs canada",
+      "south korea vs colombia",
+      "4 countries 1 box",
+      "country battle",
+      "pick your country",
+      "comeback twist",
+      "territory war",
+      "bouncing balls",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "video_id": "Xj1L_fBdf_A",
+    "url": "https://youtube.com/shorts/Xj1L_fBdf_A",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier"
   }
 ]
