@@ -2036,5 +2036,44 @@
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/5f32558197fc378d9a35a8360f3b30d5aaf93e33/videos/2026-12-18-B-rings.mp4",
     "note": "escaped after 62 bounces; bounce counter is visible on screen the whole video"
+  },
+  {
+    "date": "2026-12-18",
+    "slot": "C",
+    "publish_at": "2026-12-18T20:30:00-05:00",
+    "scene": 38,
+    "key": "rps",
+    "seed": 1010174904,
+    "dur": 30,
+    "video_seconds": 29.8,
+    "file": "videos/2026-12-18-C-rps.mp4",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/dbe8701c06f33df9c76620933378228fc489039d/videos/2026-12-18-C-rps.mp4",
+    "title": "Water, grass or fire: who takes it? 👀",
+    "description": "150 drops, leaves and flames fight inside a closing hexagon — one element ends up owning the whole stage.\nOn contact the stronger one converts the weaker (water puts out fire, fire burns grass, grass drinks water), so the lead flips more than once. Random physics, every run is different.\nWhich element did you back from the start? 👇\n#elements #pickaside #rockpaperscissors #whowins",
+    "category_id": "24",
+    "hashtags": [
+      "#elements",
+      "#pickaside",
+      "#rockpaperscissors",
+      "#whowins"
+    ],
+    "tags": [
+      "water vs grass vs fire",
+      "elements battle",
+      "closing hexagon",
+      "pick an element",
+      "which element wins",
+      "rock paper scissors",
+      "lead changes",
+      "comeback",
+      "battle simulation",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "video_id": "qpoNM3PtvGg",
+    "url": "https://www.youtube.com/shorts/qpoNM3PtvGg",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier"
   }
 ]
