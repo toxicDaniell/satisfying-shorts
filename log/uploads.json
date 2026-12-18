@@ -1992,9 +1992,10 @@
       "oddly satisfying"
     ],
     "video_id": "Xj1L_fBdf_A",
-    "url": "https://youtube.com/shorts/Xj1L_fBdf_A",
+    "url": "https://www.youtube.com/shorts/Xj1L_fBdf_A",
     "status": "scheduled",
     "error": null,
-    "via": "zapier"
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/0f2123818aea241bc04d92ebcb13e656aa7808e5/videos/2026-12-18-A-pongwar.mp4"
   }
 ]
