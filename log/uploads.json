@@ -2075,5 +2075,43 @@
     "status": "scheduled",
     "error": null,
     "via": "zapier"
+  },
+  {
+    "date": "2026-12-19",
+    "slot": "A",
+    "publish_at": "2026-12-19T11:00:00-05:00",
+    "scene": 6,
+    "key": "split",
+    "seed": 1346838739,
+    "dur": 20,
+    "video_seconds": 20.0,
+    "file": "videos/2026-12-19-A-split.mp4",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/70cc890a029f270b768f1bee253da5820e18a35f/videos/2026-12-19-A-split.mp4",
+    "title": "How fast does 1 ball become 1024? 👀",
+    "description": "A single bouncing ball splits in two every time it hits the circle — guess how many seconds it needs to reach 1,024 balls.\nEvery ball that touches the wall splits again, so the more balls there are, the faster the count climbs: that is exponential growth.\nWhat number did you guess before the end? 👇\n#bouncingball #physics #satisfyingsounds #mesmerizing",
+    "category_id": "24",
+    "hashtags": [
+      "#bouncingball",
+      "#physics",
+      "#satisfyingsounds",
+      "#mesmerizing"
+    ],
+    "tags": [
+      "ball splits on every bounce",
+      "1 ball to 1024",
+      "exponential growth",
+      "guess the time",
+      "splitting balls",
+      "ball in a circle",
+      "bouncing ball",
+      "satisfying sounds",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "video_id": "HqNXqGVT1mA",
+    "url": "https://www.youtube.com/shorts/HqNXqGVT1mA",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier"
   }
 ]
