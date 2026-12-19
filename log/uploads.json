@@ -2113,5 +2113,44 @@
     "status": "scheduled",
     "error": null,
     "via": "zapier"
+  },
+  {
+    "date": "2026-12-19",
+    "slot": "B",
+    "publish_at": "2026-12-19T15:30:00-05:00",
+    "key": "race",
+    "scene": 13,
+    "seed": 1520782399,
+    "dur": 30,
+    "video_seconds": 27.9,
+    "file": "videos/2026-12-19-B-race.mp4",
+    "title": "8 flags, 1 marble race: who crosses first? 👀",
+    "description": "A marble race between 8 country flags (USA, Canada, Germany, Portugal, Italy, Egypt, Sweden and Australia), and the lead changes on the way down.\nRandom physics: every bounce off a peg or ramp reshuffles the order, so every run is different.\nWhich country did you pick? 👇\n#marblerace #countries #flags #whowins",
+    "category_id": "24",
+    "hashtags": [
+      "#marblerace",
+      "#countries",
+      "#flags",
+      "#whowins"
+    ],
+    "tags": [
+      "marble race",
+      "country marble race",
+      "8 countries",
+      "usa vs canada",
+      "pick your country",
+      "which country wins",
+      "lead changes",
+      "marble run",
+      "race to the finish",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "video_id": "c8EjSo180iA",
+    "url": "https://youtube.com/shorts/c8EjSo180iA",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/7aab101489ba4d669b870d90dff995d4b0e2b846/videos/2026-12-19-B-race.mp4"
   }
 ]
