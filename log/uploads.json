@@ -2152,5 +2152,42 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/7aab101489ba4d669b870d90dff995d4b0e2b846/videos/2026-12-19-B-race.mp4"
+  },
+  {
+    "date": "2026-12-19",
+    "slot": "C",
+    "publish_at": "2026-12-19T20:30:00-05:00",
+    "key": "elim",
+    "scene": 39,
+    "seed": 388220266,
+    "dur": 30,
+    "video_seconds": 29.5,
+    "file": "videos/2026-12-19-C-elim.mp4",
+    "title": "10 colors, 1 gap in the ring: pick the survivor 👇",
+    "description": "10 colored balls bounce inside a spinning ring with one small gap. Slip through the gap and you're OUT. The last ball still inside wins.\nRandom physics, every run is different. Pick your color before the end!\nWhich color did you pick? 👇\n#lastoneinside #pickacolor #ballescape #whowins",
+    "category_id": "24",
+    "hashtags": [
+      "#lastoneinside",
+      "#pickacolor",
+      "#ballescape",
+      "#whowins"
+    ],
+    "tags": [
+      "last ball inside wins",
+      "10 colors",
+      "spinning ring with a gap",
+      "pick the survivor",
+      "which color wins",
+      "ball escape",
+      "elimination game",
+      "bouncing balls",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "video_id": "j2prfInhRzU",
+    "url": "https://www.youtube.com/shorts/j2prfInhRzU",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier"
   }
 ]
