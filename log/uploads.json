@@ -2190,5 +2190,44 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/1fa369a974089d391194442f93d9a5b210adee47/videos/2026-12-19-C-elim.mp4"
+  },
+  {
+    "date": "2026-12-20",
+    "slot": "A",
+    "publish_at": "2026-12-20T11:00:00-05:00",
+    "key": "paint",
+    "scene": 26,
+    "seed": 2056611392,
+    "dur": 30,
+    "video_seconds": 29.8,
+    "file": "videos/2026-12-20-A-paint.mp4",
+    "title": "Pick a flag: who paints the most? 👇",
+    "description": "USA, Canada, UK, Brazil, Italy and Poland race to paint one box — the lead keeps flipping.\nEach ball paints every pixel it crosses in its own color; the live % shows who owns the most of the arena. Random physics, every run is different.\nWhich flag did you pick before the end? 👇\n#flags #colorbattle #countries #oddlysatisfying",
+    "category_id": "24",
+    "hashtags": [
+      "#flags",
+      "#colorbattle",
+      "#countries",
+      "#oddlysatisfying"
+    ],
+    "tags": [
+      "paint battle",
+      "territory war",
+      "6 countries",
+      "pick a flag",
+      "which country wins",
+      "usa vs canada",
+      "lead changes",
+      "bouncing balls",
+      "physics simulation",
+      "satisfying video",
+      "countryballs"
+    ],
+    "video_id": "yY2oc373DVU",
+    "url": "https://www.youtube.com/shorts/yY2oc373DVU",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/d891f0ebaeaf06a30de37de1c9df11e2ac64381f/videos/2026-12-20-A-paint.mp4"
   }
 ]
