@@ -2307,5 +2307,43 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/faa8f04c8782c585cdac01ccc0b57afb0d7ba5fe/videos/2026-12-20-C-rings.mp4"
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "A",
+    "publish_at": "2026-12-21T11:00:00-05:00",
+    "key": "rps",
+    "scene": 38,
+    "seed": 2011001373,
+    "dur": 30,
+    "video_seconds": 29.3,
+    "file": "videos/2026-12-21-A-rps.mp4",
+    "title": "Every side leads once. Who ends it? 👀",
+    "description": "Rock, paper and scissors battle inside a triangle whose walls keep closing — and the lead doesn't stay put.\nWhen two touch, the winner converts the loser (rock beats scissors, scissors beat paper, paper beats rock), so a side that's ahead feeds its own counter. Random physics, every run is different.\nWhich one did you back at the start? 👇\n#rockpaperscissors #whowins #pickaside #simulation",
+    "category_id": "24",
+    "hashtags": [
+      "#rockpaperscissors",
+      "#whowins",
+      "#pickaside",
+      "#simulation"
+    ],
+    "tags": [
+      "rock paper scissors",
+      "who ends it",
+      "lead changes",
+      "closing triangle",
+      "pick a side",
+      "rps battle",
+      "comeback",
+      "physics simulation",
+      "oddly satisfying",
+      "who wins"
+    ],
+    "video_id": "240Us2-YXfQ",
+    "url": "https://www.youtube.com/shorts/240Us2-YXfQ",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/c1e072d7deb3dde07f9c022fbaaa185788c2babb/videos/2026-12-21-A-rps.mp4"
   }
 ]
