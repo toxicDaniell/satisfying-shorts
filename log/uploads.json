@@ -2345,5 +2345,43 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/c1e072d7deb3dde07f9c022fbaaa185788c2babb/videos/2026-12-21-A-rps.mp4"
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "B",
+    "publish_at": "2026-12-21T15:30:00-05:00",
+    "key": "split",
+    "scene": 6,
+    "seed": 1307071854,
+    "dur": 20,
+    "video_seconds": 20.0,
+    "file": "videos/2026-12-21-B-split.mp4",
+    "title": "Each bounce = 2 balls. Final count? 👇",
+    "description": "One ball splits in two every time it hits the circle. How many are bouncing when the 20 seconds are up?\nEach bounce turns the ball that hit the wall into two, so the count doubles again and again: exponential growth you can watch, all the way to 1,024.\nSound on 🔊\nWhat number did you guess? 👇\n#math #physicssimulation #bouncingball #visualasmr",
+    "category_id": "24",
+    "hashtags": [
+      "#math",
+      "#physicssimulation",
+      "#bouncingball",
+      "#visualasmr"
+    ],
+    "tags": [
+      "splitting ball",
+      "one ball becomes two",
+      "guess the final count",
+      "exponential growth",
+      "ball in a circle",
+      "doubling",
+      "bouncing balls",
+      "satisfying sounds",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "video_id": "W43vbHIG0Xk",
+    "url": "https://www.youtube.com/shorts/W43vbHIG0Xk",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/121cd26b77aaccc315c46f4638e846739a4d8b27/videos/2026-12-21-B-split.mp4"
   }
 ]
