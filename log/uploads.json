@@ -2383,5 +2383,44 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/121cd26b77aaccc315c46f4638e846739a4d8b27/videos/2026-12-21-B-split.mp4"
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "C",
+    "publish_at": "2026-12-21T20:30:00-05:00",
+    "key": "race",
+    "scene": 13,
+    "seed": 637805140,
+    "dur": 30,
+    "video_seconds": 27.9,
+    "file": "videos/2026-12-21-C-race.mp4",
+    "title": "Marble race: pick your country 👇",
+    "description": "8 country marbles, one obstacle course, one finish line: Canada, the USA, the UK, Japan, Poland and more.\nGravity, ramps and a field of pegs decide every bounce. It's random physics, so every run is different.\nWhich country did you pick? 👇\n#marblerace #countries #flags #physics",
+    "category_id": "24",
+    "hashtags": [
+      "#marblerace",
+      "#countries",
+      "#flags",
+      "#physics"
+    ],
+    "tags": [
+      "marble race",
+      "country marble race",
+      "8 countries",
+      "pick your country",
+      "canada vs usa",
+      "japan vs uk",
+      "marble run",
+      "peg board",
+      "race to the finish",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "video_id": "sKF7zp7_Anc",
+    "url": "https://www.youtube.com/shorts/sKF7zp7_Anc",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/cd30c969c8a4eef18b26b95acc71d719ebf7650a/videos/2026-12-21-C-race.mp4"
   }
 ]
