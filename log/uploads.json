@@ -2500,5 +2500,44 @@
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/0b4dd653d2a0d3dfee4b8850f107538a84ebd817/videos/2026-12-22-B-elim.mp4",
     "retry": null
+  },
+  {
+    "date": "2026-12-22",
+    "slot": "C",
+    "publish_at": "2026-12-22T20:30:00-05:00",
+    "key": "pongwar",
+    "scene": 45,
+    "seed": 2098528135,
+    "dur": 30,
+    "video_seconds": 30.0,
+    "file": "videos/2026-12-22-C-pongwar.mp4",
+    "title": "5 countries in a box: who takes over? 👇",
+    "description": "Pong wars with 5 flags: Greece, Poland, Brazil, Egypt and the UK fight for one box.\nEach ball flips every square it hits, and late in the game the last-place country gets extra balls.\nRandom physics, every run is different.\nWhich country did you pick? 👇\n#pongwars #flags #countries #whowins",
+    "category_id": "24",
+    "hashtags": [
+      "#pongwars",
+      "#flags",
+      "#countries",
+      "#whowins"
+    ],
+    "tags": [
+      "pong wars",
+      "pong wars countries",
+      "country flags",
+      "flag battle",
+      "who wins",
+      "countries",
+      "comeback",
+      "color battle",
+      "physics simulation",
+      "satisfying simulation"
+    ],
+    "video_id": "GNZwbcvxhtA",
+    "url": "https://www.youtube.com/shorts/GNZwbcvxhtA",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/cdb63cc25f2c8035b866c4a5f09f8b1c5cad4cb1/videos/2026-12-22-C-pongwar.mp4",
+    "retry": null
   }
 ]
