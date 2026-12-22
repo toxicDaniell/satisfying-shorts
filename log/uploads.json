@@ -2460,5 +2460,45 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/490f7a1e6cd86555ae041a6e3a5379efa0c0a149/videos/2026-12-22-A-rings.mp4"
+  },
+  {
+    "date": "2026-12-22",
+    "slot": "B",
+    "publish_at": "2026-12-22T15:30:00-05:00",
+    "key": "elim",
+    "scene": 39,
+    "seed": 1928188633,
+    "dur": 30,
+    "video_seconds": 27.9,
+    "file": "videos/2026-12-22-B-elim.mp4",
+    "title": "Which flag stays inside the ring? 👀",
+    "description": "Spinning-ring elimination with 10 countries: USA, Canada, France, Italy, Greece, Norway, Egypt, Vietnam, South Korea and New Zealand.\nEvery flag ball bounces inside a rotating ring with one gap — slip through it and you're OUT. Random physics, every run is different.\nWho did you pick before the end? 👇\n#lastoneinside #countryballs #flags #whowins",
+    "category_id": "24",
+    "hashtags": [
+      "#lastoneinside",
+      "#countryballs",
+      "#flags",
+      "#whowins"
+    ],
+    "tags": [
+      "flag elimination",
+      "10 countries",
+      "usa vs canada",
+      "last flag inside",
+      "spinning ring",
+      "pick your country",
+      "which country survives",
+      "countryballs",
+      "ring with a gap",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "video_id": "Tec8CjnkFpI",
+    "url": "https://www.youtube.com/shorts/Tec8CjnkFpI",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/0b4dd653d2a0d3dfee4b8850f107538a84ebd817/videos/2026-12-22-B-elim.mp4",
+    "retry": null
   }
 ]
