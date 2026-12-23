@@ -2619,5 +2619,45 @@
   "via": "zapier",
   "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/93e0e0fdf24a0d1891ef487f1282bf590e007295/videos/2026-12-23-B-split.mp4",
   "retry": null
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "C",
+  "publish_at": "2026-12-23T20:30:00-05:00",
+  "key": "rps",
+  "scene": 38,
+  "seed": 1620428801,
+  "dur": 30,
+  "video_seconds": 29.5,
+  "file": "videos/2026-12-23-C-rps.mp4",
+  "title": "Rock, paper, scissors: who ends on top? 👀",
+  "description": "150 rocks, papers and scissors fight in a square arena whose walls keep closing in.\nEvery touch converts the loser: rock smashes scissors, scissors cut paper, paper covers rock. The lead changes hands more than once before one side takes the whole box.\nWhich side did you pick at the start? 👇\n#rockpaperscissors #pickaside #battle #oddlysatisfying",
+  "category_id": "24",
+  "hashtags": [
+   "#rockpaperscissors",
+   "#pickaside",
+   "#battle",
+   "#oddlysatisfying"
+  ],
+  "tags": [
+   "rock paper scissors",
+   "who ends on top",
+   "closing walls",
+   "square arena",
+   "rps battle",
+   "pick a side",
+   "lead changes",
+   "rock vs paper vs scissors",
+   "battle simulation",
+   "physics simulation",
+   "satisfying video"
+  ],
+  "video_id": "-tqSR4PfUV4",
+  "url": "https://www.youtube.com/shorts/-tqSR4PfUV4",
+  "status": "scheduled",
+  "error": null,
+  "via": "zapier",
+  "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/7e9083d020e347aa5c2a71397266a8277628dca7/videos/2026-12-23-C-rps.mp4",
+  "retry": null
  }
 ]
