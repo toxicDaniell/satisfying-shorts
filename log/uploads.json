@@ -2699,5 +2699,44 @@
   "via": "zapier",
   "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/f57911e40801044cd72acc88deb371ea2efbff6b/videos/2026-12-24-A-race.mp4",
   "retry": null
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "B",
+  "publish_at": "2026-12-24T15:30:00-05:00",
+  "key": "rings",
+  "scene": 3,
+  "seed": 2064650492,
+  "dur": 20,
+  "video_seconds": 20.0,
+  "file": "videos/2026-12-24-B-rings.mp4",
+  "title": "How many bounces to break 11 rings? 👇",
+  "description": "A single glowing ball sits trapped inside 11 nested spinning rings. Make your guess before the counter gives it away.\nEach ring turns with one gap; the ball slips out only when a bounce lines up with the opening, and every ring it escapes shatters. It speeds up as the rings disappear.\nWhat number did you guess? 👇\n#ballescape #bouncingball #mesmerizing #physics",
+  "category_id": "24",
+  "hashtags": [
+   "#ballescape",
+   "#bouncingball",
+   "#mesmerizing",
+   "#physics"
+  ],
+  "tags": [
+   "how many bounces",
+   "escape 11 rings",
+   "glowing ball",
+   "spinning rings",
+   "ring escape",
+   "guess the number",
+   "nested circles",
+   "bouncing ball physics",
+   "mesmerizing",
+   "satisfying animation"
+  ],
+  "video_id": "-azAEld5dBs",
+  "url": "https://www.youtube.com/shorts/-azAEld5dBs",
+  "status": "scheduled",
+  "error": null,
+  "via": "zapier",
+  "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/2776a6822e5d1a62438a168f2427e42fdca65ec5/videos/2026-12-24-B-rings.mp4",
+  "retry": null
  }
 ]
