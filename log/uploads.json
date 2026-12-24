@@ -2738,5 +2738,45 @@
   "via": "zapier",
   "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/2776a6822e5d1a62438a168f2427e42fdca65ec5/videos/2026-12-24-B-rings.mp4",
   "retry": null
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "C",
+  "publish_at": "2026-12-24T20:30:00-05:00",
+  "key": "elim",
+  "scene": 39,
+  "seed": 2138242732,
+  "dur": 30,
+  "video_seconds": 28.4,
+  "file": "videos/2026-12-24-C-elim.mp4",
+  "title": "10 flags, one gap: who's last inside? 👇",
+  "description": "Last flag inside the spinning ring wins: USA, Canada, Jamaica, Denmark, India, Germany, Sweden, Argentina, Belgium and New Zealand.\nThe ring turns with one gap, and the gap keeps opening wider. Bounce through it and you're OUT. Random physics, every run is different.\nNew country contest every day\nWhich country did you back? 👇\n#countryballs #lastoneinside #countries #pickaside",
+  "category_id": "24",
+  "hashtags": [
+   "#countryballs",
+   "#lastoneinside",
+   "#countries",
+   "#pickaside"
+  ],
+  "tags": [
+   "flag ring elimination",
+   "10 countries",
+   "last one inside",
+   "usa vs canada",
+   "sweden vs germany",
+   "india vs argentina",
+   "spinning ring with a gap",
+   "which flag survives",
+   "country balls",
+   "physics simulation",
+   "satisfying video"
+  ],
+  "video_id": "vPK-P0s8QH4",
+  "url": "https://www.youtube.com/shorts/vPK-P0s8QH4",
+  "status": "scheduled",
+  "error": null,
+  "via": "zapier",
+  "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/8e98d6ba20dbaf86bdbd48860ef000509aff6291/videos/2026-12-24-C-elim.mp4",
+  "retry": null
  }
 ]
