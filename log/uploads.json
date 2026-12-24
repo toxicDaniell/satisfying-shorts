@@ -2659,5 +2659,45 @@
   "via": "zapier",
   "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/7e9083d020e347aa5c2a71397266a8277628dca7/videos/2026-12-23-C-rps.mp4",
   "retry": null
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "A",
+  "publish_at": "2026-12-24T11:00:00-05:00",
+  "key": "race",
+  "scene": 13,
+  "seed": 445592354,
+  "dur": 30,
+  "video_seconds": 27.9,
+  "file": "videos/2026-12-24-A-race.mp4",
+  "title": "6 countries, 1 finish line: pick one 👇",
+  "description": "Six country marbles drop into one obstacle course: USA, Canada, Sweden, Greece, Brazil and the Philippines.\nRamps, a spinning paddle and a field of pegs decide every bounce, and the first marble across the checkered line wins. Random physics, every run is different.\nWho did you back before the finish? 👇\n#marblerace #countryballs #flags #whowins",
+  "category_id": "24",
+  "hashtags": [
+   "#marblerace",
+   "#countryballs",
+   "#flags",
+   "#whowins"
+  ],
+  "tags": [
+   "marble race",
+   "6 countries",
+   "country marbles",
+   "pick a country",
+   "usa vs canada",
+   "sweden vs greece",
+   "brazil vs philippines",
+   "obstacle course",
+   "finish line",
+   "physics simulation",
+   "satisfying video"
+  ],
+  "video_id": "SbGuodOHsyY",
+  "url": "https://www.youtube.com/shorts/SbGuodOHsyY",
+  "status": "scheduled",
+  "error": null,
+  "via": "zapier",
+  "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/f57911e40801044cd72acc88deb371ea2efbff6b/videos/2026-12-24-A-race.mp4",
+  "retry": null
  }
 ]
