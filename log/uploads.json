@@ -2818,5 +2818,44 @@
   "via": "zapier",
   "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/4b971c6aed865e4163f2c9428957297d07966ff4/videos/2026-12-25-A-pongwar.mp4",
   "retry": null
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "B",
+  "publish_at": "2026-12-25T15:30:00-05:00",
+  "key": "split",
+  "scene": 6,
+  "seed": 1282435206,
+  "dur": 20,
+  "video_seconds": 20.0,
+  "file": "videos/2026-12-25-B-split.mp4",
+  "title": "Start with 1 ball. How many at the end? 👀",
+  "description": "One ball in a circle keeps splitting, and the counter climbs fast. Lock in your guess before the last second.\nEach new ball bounces and splits again, so the number grows exponentially: 10, then 100, then past 700 in a few seconds.\nSound on 🔊\nHow close was your guess? 👇\n#exponentialgrowth #bouncingball #oddlysatisfying #simulation",
+  "category_id": "24",
+  "hashtags": [
+   "#exponentialgrowth",
+   "#bouncingball",
+   "#oddlysatisfying",
+   "#simulation"
+  ],
+  "tags": [
+   "ball splitting",
+   "1 ball to 1024",
+   "exponential growth",
+   "guess the number",
+   "bouncing balls",
+   "splitting balls",
+   "oddly satisfying",
+   "physics simulation",
+   "satisfying sounds",
+   "doubling"
+  ],
+  "video_id": "H8bTdkc1WT4",
+  "url": "https://www.youtube.com/shorts/H8bTdkc1WT4",
+  "status": "scheduled",
+  "error": null,
+  "via": "zapier",
+  "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/1605550fc695da8ff4244f4eabfa3d12055d88dc/videos/2026-12-25-B-split.mp4",
+  "retry": null
  }
 ]
