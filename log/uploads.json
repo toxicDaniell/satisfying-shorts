@@ -2896,5 +2896,45 @@
   "via": "zapier",
   "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/50cc90b74488551306963d9f7cb8b0ab4d592fc6/videos/2026-12-25-C-rps.mp4",
   "retry": null
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "A",
+  "publish_at": "2026-12-26T11:00:00-05:00",
+  "key": "paint",
+  "scene": 26,
+  "seed": 1618257450,
+  "dur": 30,
+  "video_seconds": 29.8,
+  "file": "videos/2026-12-26-A-paint.mp4",
+  "title": "5 colors paint 1 box: which one owns it at the end? 👇",
+  "description": "White, cyan, blue, yellow and purple all race to cover the same square, and the leader keeps changing until the last seconds.\nEach ball paints every cell it rolls over in its own color, so colors keep painting over each other; the live % shows who owns the most of the box right now.\nRandom physics, every run is different. Sound on 🔊\nWhich color were you rooting for? 👇\n#pickacolor #colorbattle #paint #territorywar",
+  "category_id": "24",
+  "hashtags": [
+   "#pickacolor",
+   "#colorbattle",
+   "#paint",
+   "#territorywar"
+  ],
+  "tags": [
+   "paint war",
+   "5 colors",
+   "pick a color",
+   "color battle",
+   "who owns the box",
+   "territory war",
+   "lead changes",
+   "close finish",
+   "bouncing balls",
+   "physics simulation",
+   "oddly satisfying"
+  ],
+  "video_id": "IPyoH04oxsg",
+  "url": "https://www.youtube.com/shorts/IPyoH04oxsg",
+  "status": "scheduled",
+  "error": null,
+  "via": "zapier",
+  "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/54b1365088582059fb195eb8a6d6675262cd339e/videos/2026-12-26-A-paint.mp4",
+  "retry": null
  }
 ]
