@@ -2976,5 +2976,45 @@
   "via": "zapier",
   "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/c374882ece7839502a92ff945287dad43a20970e/videos/2026-12-26-B-rings.mp4",
   "retry": null
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "C",
+  "publish_at": "2026-12-26T20:30:00-05:00",
+  "key": "race",
+  "scene": 13,
+  "seed": 1557030097,
+  "dur": 30,
+  "video_seconds": 27.9,
+  "file": "videos/2026-12-26-C-race.mp4",
+  "title": "Marble race: which flag crosses first? 👀",
+  "description": "Six country marbles race down one zigzag course: USA, Canada, France, Turkey, the Philippines and Nigeria.\nThe lead keeps changing on the ramps and the peg field, and only one marble reaches the checkered line first. Random physics, every run is different.\nPick your country before the finish 👇\n#marblerace #flags #countries #race",
+  "category_id": "24",
+  "hashtags": [
+   "#marblerace",
+   "#flags",
+   "#countries",
+   "#race"
+  ],
+  "tags": [
+   "marble race",
+   "country marbles",
+   "which flag wins",
+   "usa vs canada",
+   "france vs turkey",
+   "philippines vs nigeria",
+   "zigzag ramps",
+   "peg field",
+   "checkered finish",
+   "physics simulation",
+   "oddly satisfying"
+  ],
+  "video_id": "QKhRJEmeUCo",
+  "url": "https://www.youtube.com/shorts/QKhRJEmeUCo",
+  "status": "scheduled",
+  "error": null,
+  "via": "zapier",
+  "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/d8353e40461ed8905d565547f2b53a721a8cdce7/videos/2026-12-26-C-race.mp4",
+  "retry": null
  }
 ]
