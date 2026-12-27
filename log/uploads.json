@@ -3016,5 +3016,45 @@
   "via": "zapier",
   "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/d8353e40461ed8905d565547f2b53a721a8cdce7/videos/2026-12-26-C-race.mp4",
   "retry": null
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "A",
+  "publish_at": "2026-12-27T11:00:00-05:00",
+  "key": "split",
+  "scene": 6,
+  "seed": 1605196512,
+  "dur": 20,
+  "video_seconds": 20.0,
+  "file": "videos/2026-12-27-A-split.mp4",
+  "title": "How many balls after 20 seconds? 👇",
+  "description": "One glowing ball in a circle splits in two when it bounces, so the count keeps doubling.\nDoubling adds up fast: 10 doublings turn 1 ball into 1,024 (2 to the 10th power), and the circle fills with light. Sound on 🔊\nWhat number did you guess? 👇\n#exponentialgrowth #ballsplitting #satisfyingvideo #physics",
+  "category_id": "24",
+  "hashtags": [
+   "#exponentialgrowth",
+   "#ballsplitting",
+   "#satisfyingvideo",
+   "#physics"
+  ],
+  "tags": [
+   "ball splitting",
+   "1 ball to 1024",
+   "exponential growth",
+   "doubling balls",
+   "guess the number",
+   "bouncing ball",
+   "glowing balls",
+   "circle bounce",
+   "physics simulation",
+   "satisfying video",
+   "2 to the 10th"
+  ],
+  "video_id": "oM1IX4D1Lg8",
+  "url": "https://www.youtube.com/shorts/oM1IX4D1Lg8",
+  "status": "scheduled",
+  "error": null,
+  "via": "zapier",
+  "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/3fab39ab0e9d9db723d8a635a3af42ee379a4427/videos/2026-12-27-A-split.mp4",
+  "retry": null
  }
 ]
