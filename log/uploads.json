@@ -3134,5 +3134,43 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/eaf395290171f546b4afc3a59d7ac50df0eca360/videos/2026-12-27-C-rps.mp4"
+  },
+  {
+    "date": "2026-12-28",
+    "slot": "A",
+    "publish_at": "2026-12-28T11:00:00-05:00",
+    "key": "rings",
+    "scene": 3,
+    "seed": 312731816,
+    "dur": 20,
+    "video_seconds": 20.0,
+    "file": "videos/2026-12-28-A-rings.mp4",
+    "title": "Will this ball escape all 11 rings? 👇",
+    "description": "A glowing ball against 11 spinning rings, each with a gap: every ring it slips through shatters.\nIt only gets out when it meets a gap at the right moment, so the number of bounces changes every run.\nHow many bounces did you guess? 👇\n#ballescape #physicssimulation #satisfying #guessthenumber",
+    "category_id": "24",
+    "hashtags": [
+      "#ballescape",
+      "#physicssimulation",
+      "#satisfying",
+      "#guessthenumber"
+    ],
+    "tags": [
+      "ball escape",
+      "11 spinning rings",
+      "will it escape",
+      "guess the bounces",
+      "rings shatter",
+      "glowing ball",
+      "rings with gaps",
+      "bouncing ball",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "video_id": "7ueCgBkdVgk",
+    "url": "https://www.youtube.com/shorts/7ueCgBkdVgk",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/139da2291311ee3528847eaa039200bf57f0e7fa/videos/2026-12-28-A-rings.mp4"
   }
 ]
