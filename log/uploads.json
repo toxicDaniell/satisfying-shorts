@@ -3289,5 +3289,44 @@
     "via": "zapier",
     "video_seconds": 20.0,
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/0ac487925079da2bcab76a14891fead01c2f0077/videos/2026-12-29-A-split.mp4"
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "B",
+    "publish_at": "2026-12-29T15:30:00-05:00",
+    "key": "race",
+    "scene": 13,
+    "seed": 2008804100,
+    "dur": 30,
+    "file": "videos/2026-12-29-B-race.mp4",
+    "title": "7 country marbles race: pick yours 👇",
+    "description": "A marble race with 7 countries: USA, Canada, Mexico, Colombia, Nigeria, the Netherlands and Switzerland roll down the same course.\nSloped ramps, peg fields and spinning bars bounce every marble differently, so the leader can change on any drop. Random physics, every run is different.\nWhich country did you pick? 👇\n#marblerace #countryballs #pickaside #flags",
+    "category_id": "24",
+    "hashtags": [
+      "#marblerace",
+      "#countryballs",
+      "#pickaside",
+      "#flags"
+    ],
+    "tags": [
+      "country marble race",
+      "marble race",
+      "flags race",
+      "countryballs",
+      "pick a country",
+      "who wins",
+      "marble run",
+      "physics simulation",
+      "oddly satisfying",
+      "satisfying video",
+      "usa vs canada"
+    ],
+    "video_id": "JI0eFl_QKSo",
+    "url": "https://www.youtube.com/shorts/JI0eFl_QKSo",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "video_seconds": 27.9,
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/8d99f8939dda8d4fef25073c7833c356c4a54e1d/videos/2026-12-29-B-race.mp4"
   }
 ]
