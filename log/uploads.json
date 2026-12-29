@@ -3250,5 +3250,42 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/0c2f25bacba59f2a6a83bf23112467fe54817af0/videos/2026-12-28-C-paint.mp4"
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "A",
+    "publish_at": "2026-12-29T11:00:00-05:00",
+    "key": "split",
+    "scene": 6,
+    "seed": 436014920,
+    "dur": 20,
+    "file": "videos/2026-12-29-A-split.mp4",
+    "title": "One ball keeps splitting. Final number? 👇",
+    "description": "A lone ball bounces inside a circle and splits in two on every bounce — guess the number on the counter at the end.\nMore balls means more bounces, and more bounces means more balls: the count snowballs exponentially, past 100 and then 700 within seconds.\nSound on 🔊\nWhat was your guess? 👇\n#ballsplitting #exponentialgrowth #oddlysatisfying #simulation",
+    "category_id": "24",
+    "hashtags": [
+      "#ballsplitting",
+      "#exponentialgrowth",
+      "#oddlysatisfying",
+      "#simulation"
+    ],
+    "tags": [
+      "splitting ball",
+      "one ball keeps splitting",
+      "guess the count",
+      "exponential growth",
+      "snowball effect",
+      "ball in a circle",
+      "bouncing balls",
+      "counter challenge",
+      "physics simulation",
+      "oddly satisfying",
+      "satisfying sounds"
+    ],
+    "video_id": "9IprLyBYUOA",
+    "url": "https://youtube.com/shorts/9IprLyBYUOA",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier"
   }
 ]
