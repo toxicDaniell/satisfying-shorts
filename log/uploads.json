@@ -3283,9 +3283,11 @@
       "satisfying sounds"
     ],
     "video_id": "9IprLyBYUOA",
-    "url": "https://youtube.com/shorts/9IprLyBYUOA",
+    "url": "https://www.youtube.com/shorts/9IprLyBYUOA",
     "status": "scheduled",
     "error": null,
-    "via": "zapier"
+    "via": "zapier",
+    "video_seconds": 20.0,
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/0ac487925079da2bcab76a14891fead01c2f0077/videos/2026-12-29-A-split.mp4"
   }
 ]
