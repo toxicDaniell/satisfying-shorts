@@ -3328,5 +3328,44 @@
     "via": "zapier",
     "video_seconds": 27.9,
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/8d99f8939dda8d4fef25073c7833c356c4a54e1d/videos/2026-12-29-B-race.mp4"
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "C",
+    "publish_at": "2026-12-29T20:30:00-05:00",
+    "key": "rps",
+    "scene": 38,
+    "seed": 880338466,
+    "dur": 30,
+    "file": "videos/2026-12-29-C-rps.mp4",
+    "title": "Rock, paper or scissors: who's left? 👀",
+    "description": "Rock vs paper vs scissors in a circle that keeps closing in: 150 pieces, one rule, only one team survives.\nWhen two pieces touch, the winner of the classic game converts the loser (rock beats scissors, scissors beat paper, paper beats rock), so a team in last place can still come back.\nDid you pick the winner before the end? 👇\n#rockpaperscissors #pickaside #whowins #simulation",
+    "category_id": "24",
+    "hashtags": [
+      "#rockpaperscissors",
+      "#pickaside",
+      "#whowins",
+      "#simulation"
+    ],
+    "tags": [
+      "rock paper scissors",
+      "rock vs paper vs scissors",
+      "150 pieces",
+      "shrinking circle",
+      "pick a side",
+      "who survives",
+      "last place comeback",
+      "converts on contact",
+      "simulation battle",
+      "oddly satisfying",
+      "physics simulation"
+    ],
+    "video_id": "8y6NRF-l-3g",
+    "url": "https://www.youtube.com/shorts/8y6NRF-l-3g",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "video_seconds": 29.7,
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/526e24c2dace916386c758c5b14715c9828b3d0b/videos/2026-12-29-C-rps.mp4"
   }
 ]
