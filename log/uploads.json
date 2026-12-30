@@ -3367,5 +3367,43 @@
     "via": "zapier",
     "video_seconds": 29.7,
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/526e24c2dace916386c758c5b14715c9828b3d0b/videos/2026-12-29-C-rps.mp4"
+  },
+  {
+    "date": "2026-12-30",
+    "slot": "A",
+    "publish_at": "2026-12-30T11:00:00-05:00",
+    "key": "rings",
+    "scene": 3,
+    "seed": 22795295,
+    "dur": 20,
+    "video_seconds": 20.0,
+    "file": "videos/2026-12-30-A-rings.mp4",
+    "title": "11 rings, 1 ball: how many by the end? 👇",
+    "description": "One glowing ball vs 11 spinning rings, and every escape adds a new ball.\nEach ring a ball slips through shatters, so the balls multiply while the rings disappear.\nHow many balls did you guess? 👇\n#ballescape #bouncingball #physicssimulation #satisfyingvideo",
+    "category_id": "24",
+    "hashtags": [
+      "#ballescape",
+      "#bouncingball",
+      "#physicssimulation",
+      "#satisfyingvideo"
+    ],
+    "tags": [
+      "ball escape",
+      "every escape adds a ball",
+      "11 rings",
+      "guess the count",
+      "balls multiply",
+      "spinning rings",
+      "rings shatter",
+      "glowing balls",
+      "physics simulation",
+      "satisfying video"
+    ],
+    "video_id": "NlPKBqrZT3c",
+    "url": "https://www.youtube.com/shorts/NlPKBqrZT3c",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/5c1c22363dfd8eb3eff60ff7ff262ca9d7b56ab9/videos/2026-12-30-A-rings.mp4"
   }
 ]
