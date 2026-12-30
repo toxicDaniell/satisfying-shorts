@@ -3405,5 +3405,44 @@
     "error": null,
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/5c1c22363dfd8eb3eff60ff7ff262ca9d7b56ab9/videos/2026-12-30-A-rings.mp4"
+  },
+  {
+    "date": "2026-12-30",
+    "slot": "B",
+    "publish_at": "2026-12-30T15:30:00-05:00",
+    "key": "elim",
+    "scene": 39,
+    "seed": 1196898474,
+    "dur": 30,
+    "video_seconds": 28.7,
+    "file": "videos/2026-12-30-B-elim.mp4",
+    "title": "Pick a country before the ring drops it 👇",
+    "description": "10 country balls bounce inside a spinning ring with one gap: USA, Canada, Germany, UK, Netherlands, Poland, Portugal, Belgium, Vietnam and Switzerland.\nSlip through the gap and you're out, crossed off in the tray below. The last flag inside the ring wins. Random physics, every run is different.\nWhich country did you pick? 👇\n#countryballs #lastoneinside #flags #whowins",
+    "category_id": "24",
+    "hashtags": [
+      "#countryballs",
+      "#lastoneinside",
+      "#flags",
+      "#whowins"
+    ],
+    "tags": [
+      "country balls",
+      "spinning ring",
+      "last one inside wins",
+      "pick a country",
+      "flag elimination",
+      "usa vs canada",
+      "ball escape",
+      "who survives",
+      "physics simulation",
+      "oddly satisfying"
+    ],
+    "video_id": "-TmpocYdWyU",
+    "url": "https://www.youtube.com/shorts/-TmpocYdWyU",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/fb57f14576567a10ae745dde36a72936482bc14b/videos/2026-12-30-B-elim.mp4",
+    "winner": "Switzerland"
   }
 ]
