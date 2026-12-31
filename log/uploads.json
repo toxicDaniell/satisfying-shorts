@@ -3525,5 +3525,45 @@
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/1cd0475878dc3e6cd657124a5705c51a99b4392e/videos/2026-12-31-A-paint.mp4",
     "winner": "Canada"
+  },
+  {
+    "date": "2026-12-31",
+    "slot": "B",
+    "publish_at": "2026-12-31T15:30:00-05:00",
+    "key": "split",
+    "scene": 6,
+    "seed": 1694576586,
+    "dur": 20,
+    "video_seconds": 20.0,
+    "file": "videos/2026-12-31-B-split.mp4",
+    "title": "Every bounce splits it. Guess the end 👇",
+    "description": "A single glowing ball splits in two every time it hits the circle. Can you guess the final count?\nIt starts slow, then explodes: 10 balls, then 101, then 770, because every new ball bounces and splits too, so the number grows exponentially until the circle is full of light.\nSound on 🔊\nDid your guess come close? 👇\n#bouncingball #ballsplitting #satisfying #physicssimulation",
+    "category_id": "24",
+    "hashtags": [
+      "#bouncingball",
+      "#ballsplitting",
+      "#satisfying",
+      "#physicssimulation"
+    ],
+    "tags": [
+      "ball splits every bounce",
+      "guess the final count",
+      "exponential growth",
+      "1 ball to 1024",
+      "glowing ball",
+      "circle full of balls",
+      "doubling",
+      "bouncing ball challenge",
+      "oddly satisfying",
+      "satisfying sounds",
+      "physics simulation"
+    ],
+    "video_id": "JRNDE7YjYpU",
+    "url": "https://www.youtube.com/shorts/JRNDE7YjYpU",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/9784957256932bee36cf24b9e01788329dbb9877/videos/2026-12-31-B-split.mp4",
+    "retry": null
   }
 ]
