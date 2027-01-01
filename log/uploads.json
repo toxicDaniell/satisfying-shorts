@@ -3682,5 +3682,45 @@
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/332d066aa2899c31e527ad47385bf404af6df433/videos/2027-01-01-B-rings.mp4",
     "video_seconds": 20.0
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "C",
+    "publish_at": "2027-01-01T20:30:00-05:00",
+    "key": "elim",
+    "scene": 39,
+    "seed": 1485489420,
+    "dur": 30,
+    "video_seconds": 29.5,
+    "file": "videos/2027-01-01-C-elim.mp4",
+    "title": "10 flags, 1 leaky ring: who stays in? 👀",
+    "description": "USA, Germany, Norway, Greece, Poland, Turkey, Colombia, Nigeria, Belgium and Egypt bounce inside one spinning ring.\nThe ring has a gap: slip through it and you're out, crossed off in the tray below. The last ball inside wins. Random physics, every run is different.\nWhich flag were you backing? 👇\n#lastoneinside #countries #countryballs #pickaside",
+    "category_id": "24",
+    "hashtags": [
+      "#lastoneinside",
+      "#countries",
+      "#countryballs",
+      "#pickaside"
+    ],
+    "tags": [
+      "10 countries",
+      "flag balls",
+      "spinning ring with a gap",
+      "last ball inside",
+      "usa vs germany",
+      "norway vs greece",
+      "which country stays",
+      "elimination game",
+      "random physics",
+      "satisfying video",
+      "countryballs"
+    ],
+    "video_id": "QqBIoEAPB7g",
+    "url": "https://www.youtube.com/shorts/QqBIoEAPB7g",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/ba039c2bab755ca343af4cc210765a97f85b37cc/videos/2027-01-01-C-elim.mp4",
+    "winner": "Norway"
   }
 ]
