@@ -3605,5 +3605,44 @@
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/e89a52db98b3a089259b94d6a14d5d5c2b11e3c4/videos/2026-12-31-C-rps.mp4",
     "retry": null,
     "winner": "fire"
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "A",
+    "publish_at": "2027-01-01T11:00:00-05:00",
+    "key": "race",
+    "scene": 13,
+    "seed": 1778720606,
+    "dur": 30,
+    "file": "videos/2027-01-01-A-race.mp4",
+    "title": "Flag marbles race down: call the winner 🏁",
+    "description": "Six country marbles race down one zigzag track: Canada, the UK, the Netherlands, Poland, Chile and New Zealand.\nPeg fields and tilted ramps reshuffle the order on every drop, and the first marble across the checkered line wins. Random physics, every run is different.\nWho did you call before the finish? 👇\n#marblerace #countryballs #flags #oddlysatisfying",
+    "category_id": "24",
+    "hashtags": [
+      "#marblerace",
+      "#countryballs",
+      "#flags",
+      "#oddlysatisfying"
+    ],
+    "tags": [
+      "flag marble race",
+      "country marbles",
+      "canada vs uk",
+      "netherlands vs poland",
+      "chile",
+      "new zealand",
+      "who wins",
+      "marble run",
+      "pick a country",
+      "oddly satisfying",
+      "physics simulation"
+    ],
+    "video_id": "pJMbAvYRBeo",
+    "url": "https://www.youtube.com/shorts/pJMbAvYRBeo",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/9079b085fc05c3ec238674ee090e3c376210d2d3/videos/2027-01-01-A-race.mp4",
+    "video_seconds": 27.9
   }
 ]
