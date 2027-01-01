@@ -3644,5 +3644,43 @@
     "via": "zapier",
     "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/9079b085fc05c3ec238674ee090e3c376210d2d3/videos/2027-01-01-A-race.mp4",
     "video_seconds": 27.9
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "B",
+    "publish_at": "2027-01-01T15:30:00-05:00",
+    "key": "rings",
+    "scene": 3,
+    "seed": 575891508,
+    "dur": 20,
+    "file": "videos/2027-01-01-B-rings.mp4",
+    "title": "Escape all 11 rings? Place your bet 👇",
+    "description": "One glowing ball is locked inside 11 spinning rings, and each ring has a single gap.\nEvery time it slips through a gap, that ring shatters and the counter drops, until nothing is left to hold it.\nDid you bet it gets out? 👇\n#ballescape #bouncingball #mesmerizing #physics",
+    "category_id": "24",
+    "hashtags": [
+      "#ballescape",
+      "#bouncingball",
+      "#mesmerizing",
+      "#physics"
+    ],
+    "tags": [
+      "ball escape",
+      "escape 11 rings",
+      "spinning rings",
+      "rings with gaps",
+      "place your bet",
+      "guess the ending",
+      "glowing ball",
+      "shattering rings",
+      "bouncing ball",
+      "physics simulation"
+    ],
+    "video_id": "uE_nZuYD6Bs",
+    "url": "https://www.youtube.com/shorts/uE_nZuYD6Bs",
+    "status": "scheduled",
+    "error": null,
+    "via": "zapier",
+    "raw_url": "https://raw.githubusercontent.com/toxicDaniell/satisfying-shorts/332d066aa2899c31e527ad47385bf404af6df433/videos/2027-01-01-B-rings.mp4",
+    "video_seconds": 20.0
   }
 ]
